@@ -1,0 +1,602 @@
+[
+  {
+    "year": 2010,
+    "artist": "Brodka",
+    "title": "Granda",
+    "itunesId": 390470656
+  },
+  {
+    "year": 2010,
+    "artist": "Brodka",
+    "title": "Krzyżówka dnia",
+    "itunesId": 390470673
+  },
+  {
+    "year": 2010,
+    "artist": "Kasia Cerekwicka",
+    "title": "Wszystko czego chcę od ciebie",
+    "itunesId": 367944720
+  },
+  {
+    "year": 2010,
+    "artist": "Andrzej Piaseczny",
+    "title": "Śniadanie do łóżka",
+    "itunesId": 1630820093
+  },
+  {
+    "year": 2010,
+    "artist": "Ewa Farna",
+    "title": "Ewakuacja",
+    "itunesId": 432779183
+  },
+  {
+    "year": 2010,
+    "artist": "Natalia Kukulska",
+    "title": "Wierność jest nudna",
+    "itunesId": 763080971
+  },
+  {
+    "year": 2010,
+    "artist": "Grzegorz Markowski & Ryszard Sygitowicz",
+    "title": "To",
+    "itunesId": 689114276
+  },
+  {
+    "year": 2010,
+    "artist": "Strachy na Lachy",
+    "title": "Żyję w kraju",
+    "itunesId": 1097888425
+  },
+  {
+    "year": 2010,
+    "artist": "Lao Che",
+    "title": "Prąd stały / prąd zmienny",
+    "itunesId": 1855513767
+  },
+  {
+    "year": 2010,
+    "artist": "Pezet & Małolat",
+    "title": "Dziś w moim mieście",
+    "itunesId": 1834691921
+  },
+  {
+    "year": 2011,
+    "artist": "Sylwia Grzeszczak",
+    "title": "Małe rzeczy",
+    "itunesId": 689320929
+  },
+  {
+    "year": 2011,
+    "artist": "Zakopower",
+    "title": "Boso",
+    "itunesId": 6810748930
+  },
+  {
+    "year": 2011,
+    "artist": "Feel",
+    "title": "Cały ten świat",
+    "itunesId": 689331123
+  },
+  {
+    "year": 2011,
+    "artist": "Lady Pank",
+    "title": "Mój świat bez ciebie",
+    "itunesId": 461754185
+  },
+  {
+    "year": 2011,
+    "artist": "Kayah",
+    "title": "Za późno",
+    "itunesId": 1821191153
+  },
+  {
+    "year": 2011,
+    "artist": "Myslovitz",
+    "title": "Ukryte",
+    "itunesId": 692305213
+  },
+  {
+    "year": 2011,
+    "artist": "Coma",
+    "title": "Los, cebula i krokodyle łzy",
+    "itunesId": 475717869
+  },
+  {
+    "year": 2011,
+    "artist": "Video",
+    "title": "Papieros",
+    "itunesId": 690779954
+  },
+  {
+    "year": 2011,
+    "artist": "Pezet",
+    "title": "Co mam powiedzieć",
+    "itunesId": 692287801
+  },
+  {
+    "year": 2011,
+    "artist": "Sokół & Marysia Starosta",
+    "title": "Czysta brudna prawda",
+    "itunesId": 1567503349
+  },
+  {
+    "year": 2012,
+    "artist": "Enej",
+    "title": "Lili",
+    "itunesId": 1764943637
+  },
+  {
+    "year": 2012,
+    "artist": "Mela Koteluk",
+    "title": "Melodia ulotna",
+    "itunesId": 693557631
+  },
+  {
+    "year": 2012,
+    "artist": "LemON",
+    "title": "Napraw",
+    "itunesId": 694091891
+  },
+  {
+    "year": 2012,
+    "artist": "Maria Peszek",
+    "title": "Padam",
+    "itunesId": 1577341331
+  },
+  {
+    "year": 2012,
+    "artist": "Ania Dąbrowska",
+    "title": "Bawię się świetnie",
+    "itunesId": 763197354
+  },
+  {
+    "year": 2012,
+    "artist": "Hey",
+    "title": "Do rycerzy, do szlachty, do mieszczan",
+    "itunesId": 1501152765
+  },
+  {
+    "year": 2012,
+    "artist": "Weekend",
+    "title": "Ona tańczy dla mnie",
+    "itunesId": 596348203
+  },
+  {
+    "year": 2012,
+    "artist": "Kamil Bednarek",
+    "title": "Cisza",
+    "itunesId": 1695163716
+  },
+  {
+    "year": 2012,
+    "artist": "Ewelina Lisowska",
+    "title": "W stronę słońca",
+    "itunesId": 1444416470
+  },
+  {
+    "year": 2012,
+    "artist": "Wilki",
+    "title": "Czystego serca",
+    "itunesId": 570746801
+  },
+  {
+    "year": 2013,
+    "artist": "Dawid Podsiadło",
+    "title": "Trójkąty i kwadraty",
+    "itunesId": 646451967
+  },
+  {
+    "year": 2013,
+    "artist": "Dawid Podsiadło",
+    "title": "Nieznajomy",
+    "itunesId": 646451966
+  },
+  {
+    "year": 2013,
+    "artist": "Donatan & Cleo",
+    "title": "My Słowianie",
+    "itunesId": 738390318
+  },
+  {
+    "year": 2013,
+    "artist": "Sylwia Grzeszczak",
+    "title": "Księżniczka",
+    "itunesId": 734852631
+  },
+  {
+    "year": 2013,
+    "artist": "Liber & Natalia Szroeder",
+    "title": "Wszystkiego na raz",
+    "itunesId": 693276283
+  },
+  {
+    "year": 2013,
+    "artist": "Piersi",
+    "title": "Bałkanica",
+    "itunesId": 677635228
+  },
+  {
+    "year": 2013,
+    "artist": "Red Lips",
+    "title": "To co nam było",
+    "itunesId": 1755419062
+  },
+  {
+    "year": 2013,
+    "artist": "Igor Herbut",
+    "title": "Wkręceni – Nie ufaj mi",
+    "itunesId": 796381352
+  },
+  {
+    "year": 2013,
+    "artist": "Ewa Farna",
+    "title": "Znak",
+    "itunesId": 658806014
+  },
+  {
+    "year": 2013,
+    "artist": "Ewelina Lisowska",
+    "title": "Jutra nie będzie",
+    "itunesId": 1443555475
+  },
+  {
+    "year": 2014,
+    "artist": "Grzegorz Hyży & Tabb",
+    "title": "Na chwilę",
+    "itunesId": 840792706
+  },
+  {
+    "year": 2014,
+    "artist": "Artur Rojek",
+    "title": "Beksa",
+    "itunesId": 6812298869
+  },
+  {
+    "year": 2014,
+    "artist": "Natalia Przybysz",
+    "title": "Miód",
+    "itunesId": 936105916
+  },
+  {
+    "year": 2014,
+    "artist": "Perfect",
+    "title": "Wszystko ma swój czas",
+    "itunesId": 876352726
+  },
+  {
+    "year": 2014,
+    "artist": "Organek",
+    "title": "Głupi ja",
+    "itunesId": 870526561
+  },
+  {
+    "year": 2014,
+    "artist": "Natalia Nykiel",
+    "title": "Bądź duży",
+    "itunesId": 1442630701
+  },
+  {
+    "year": 2014,
+    "artist": "Kasia Popowska",
+    "title": "Przyjdzie taki dzień",
+    "itunesId": 1443235847
+  },
+  {
+    "year": 2014,
+    "artist": "Akcent",
+    "title": "Przez twe oczy zielone",
+    "itunesId": 923973059
+  },
+  {
+    "year": 2014,
+    "artist": "Mrozu",
+    "title": "Nic do stracenia",
+    "itunesId": 1609647595
+  },
+  {
+    "year": 2014,
+    "artist": "Kamil Bednarek",
+    "title": "Chwile jak te",
+    "itunesId": 1695082144
+  },
+  {
+    "year": 2015,
+    "artist": "Kortez",
+    "title": "Zostań",
+    "itunesId": 1038448571
+  },
+  {
+    "year": 2015,
+    "artist": "Kortez",
+    "title": "Od dawna już wiem",
+    "itunesId": 1038448570
+  },
+  {
+    "year": 2015,
+    "artist": "Dawid Podsiadło",
+    "title": "W dobrą stronę",
+    "itunesId": 1044200340
+  },
+  {
+    "year": 2015,
+    "artist": "Taco Hemingway",
+    "title": "6 zer",
+    "itunesId": 1701099422
+  },
+  {
+    "year": 2015,
+    "artist": "Sarsa",
+    "title": "Naucz mnie",
+    "itunesId": 1443146201
+  },
+  {
+    "year": 2015,
+    "artist": "Tabb & Sound'n'Grace",
+    "title": "Dach",
+    "itunesId": 977922538
+  },
+  {
+    "year": 2015,
+    "artist": "Antek Smykiewicz",
+    "title": "Pomimo burz",
+    "itunesId": 1443134251
+  },
+  {
+    "year": 2015,
+    "artist": "Lao Che",
+    "title": "Wojenka",
+    "itunesId": 971981512
+  },
+  {
+    "year": 2015,
+    "artist": "Gang Albanii",
+    "title": "Napad na bank",
+    "itunesId": 1663315307
+  },
+  {
+    "year": 2015,
+    "artist": "Lanberry",
+    "title": "Podpalimy świat",
+    "itunesId": 1445183087
+  },
+  {
+    "year": 2016,
+    "artist": "Agnieszka Chylińska",
+    "title": "Królowa łez",
+    "itunesId": 1159459102
+  },
+  {
+    "year": 2016,
+    "artist": "Sylwia Grzeszczak",
+    "title": "Tamta dziewczyna",
+    "itunesId": 1178700156
+  },
+  {
+    "year": 2016,
+    "artist": "Daria Zawiałow",
+    "title": "Kundel bury",
+    "itunesId": 1196290792
+  },
+  {
+    "year": 2016,
+    "artist": "Taco Hemingway",
+    "title": "Deszcz na betonie",
+    "itunesId": 1700978147
+  },
+  {
+    "year": 2016,
+    "artist": "Natalia Nykiel",
+    "title": "Error",
+    "itunesId": 1445293473
+  },
+  {
+    "year": 2016,
+    "artist": "Monika Lewczuk",
+    "title": "Ty i ja",
+    "itunesId": 1442938541
+  },
+  {
+    "year": 2016,
+    "artist": "Natalia Szroeder",
+    "title": "Lustra",
+    "itunesId": 1083971456
+  },
+  {
+    "year": 2016,
+    "artist": "KęKę",
+    "title": "Smutek",
+    "itunesId": 1588052071
+  },
+  {
+    "year": 2016,
+    "artist": "Krzysztof Zalewski",
+    "title": "Miłość, miłość",
+    "itunesId": 6807050152
+  },
+  {
+    "year": 2016,
+    "artist": "Organek",
+    "title": "Mississippi w ogniu",
+    "itunesId": 1169094478
+  },
+  {
+    "year": 2017,
+    "artist": "Sławomir",
+    "title": "Miłość w Zakopanem",
+    "itunesId": 1454257720
+  },
+  {
+    "year": 2017,
+    "artist": "Grzegorz Hyży",
+    "title": "O Pani!",
+    "itunesId": 1242881531
+  },
+  {
+    "year": 2017,
+    "artist": "Grzegorz Hyży",
+    "title": "Niech pomyślą, że to ja",
+    "itunesId": 1242881533
+  },
+  {
+    "year": 2017,
+    "artist": "Mateusz Ziółko",
+    "title": "Szkło",
+    "itunesId": 1235691527
+  },
+  {
+    "year": 2017,
+    "artist": "Ania Dąbrowska",
+    "title": "Porady na zdrady (Dreszcze)",
+    "itunesId": 1188834267
+  },
+  {
+    "year": 2017,
+    "artist": "Quebonafide",
+    "title": "Candy",
+    "itunesId": 1274536802
+  },
+  {
+    "year": 2017,
+    "artist": "Margaret",
+    "title": "Byle jak",
+    "itunesId": 1239852966
+  },
+  {
+    "year": 2017,
+    "artist": "Kortez",
+    "title": "Dobrze, że cię mam",
+    "itunesId": 1300222912
+  },
+  {
+    "year": 2017,
+    "artist": "Ewa Farna",
+    "title": "Bumerang",
+    "itunesId": 1239869357
+  },
+  {
+    "year": 2017,
+    "artist": "Kasia Popowska",
+    "title": "Tyle tu mam",
+    "itunesId": 1443434038
+  },
+  {
+    "year": 2018,
+    "artist": "Dawid Podsiadło",
+    "title": "Małomiasteczkowy",
+    "itunesId": 1437797165
+  },
+  {
+    "year": 2018,
+    "artist": "Paweł Domagała",
+    "title": "Weź nie pytaj",
+    "itunesId": 6826281993
+  },
+  {
+    "year": 2018,
+    "artist": "Taconafide",
+    "title": "Tamagotchi",
+    "itunesId": 1678110898
+  },
+  {
+    "year": 2018,
+    "artist": "Smolasty",
+    "title": "Uzależniony",
+    "itunesId": 1434307506
+  },
+  {
+    "year": 2018,
+    "artist": "Sylwia Grzeszczak & Liber",
+    "title": "Dobre myśli",
+    "itunesId": 1382198571
+  },
+  {
+    "year": 2018,
+    "artist": "Ania Karwan",
+    "title": "Głupcy",
+    "itunesId": 1451331275
+  },
+  {
+    "year": 2018,
+    "artist": "Tymek",
+    "title": "Język ciała",
+    "itunesId": 1439439804
+  },
+  {
+    "year": 2018,
+    "artist": "Męskie Granie Orkiestra",
+    "title": "Początek",
+    "itunesId": 1501148303
+  },
+  {
+    "year": 2018,
+    "artist": "Baranovski",
+    "title": "Luźno",
+    "itunesId": 1481409169
+  },
+  {
+    "year": 2018,
+    "artist": "Kwiat Jabłoni",
+    "title": "Dziś późno pójdę spać",
+    "itunesId": 1455999360
+  },
+  {
+    "year": 2019,
+    "artist": "Daria Zawiałow",
+    "title": "Hej Hej!",
+    "itunesId": 1451348769
+  },
+  {
+    "year": 2019,
+    "artist": "Mata",
+    "title": "Patointeligencja",
+    "itunesId": 1765742110
+  },
+  {
+    "year": 2019,
+    "artist": "Męskie Granie Orkiestra",
+    "title": "Sobie i wam",
+    "itunesId": 1501152330
+  },
+  {
+    "year": 2019,
+    "artist": "Natalia Szroeder",
+    "title": "Nie oglądam się",
+    "itunesId": 1450299855
+  },
+  {
+    "year": 2019,
+    "artist": "Baranovski",
+    "title": "Czułe miejsce",
+    "itunesId": 1481409167
+  },
+  {
+    "year": 2019,
+    "artist": "Mrozu",
+    "title": "Napad",
+    "itunesId": 1454498997
+  },
+  {
+    "year": 2019,
+    "artist": "Enej",
+    "title": "Idealny sen",
+    "itunesId": 1449698681
+  },
+  {
+    "year": 2019,
+    "artist": "Ralph Kaminski",
+    "title": "Kosmiczne energie",
+    "itunesId": 1487427062
+  },
+  {
+    "year": 2019,
+    "artist": "Margaret",
+    "title": "Serce baila",
+    "itunesId": 1460268134
+  },
+  {
+    "year": 2019,
+    "artist": "Taco Hemingway",
+    "title": "W piątki leżę w wannie",
+    "itunesId": 1700280700
+  }
+]

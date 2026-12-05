@@ -1,0 +1,212 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Picks, Settings } from "./App";
+import type { Player } from "./audio";
+import { YEARS, findSong, songsFor } from "./data";
+import { SongCard } from "./SongCard";
+
+const INTRO_MS = 1100;
+const SNIPPET_MS = 6000;
+const FAST_FORWARD_MS = 350;
+
+type Props = {
+  year: number;
+  picks: Picks;
+  settings: Settings;
+  setSettings: (s: Settings) => void;
+  player: Player;
+  onPick: (id: string) => void;
+  onPrev?: () => void;
+  onNext: () => void;
+  onJump: (year: number) => void;
+  onExit: () => void;
+};
+
+export function Game(props: Props) {
+  const { year, picks, settings, setSettings, player, onPick, onPrev, onNext, onJump, onExit } = props;
+  const songs = useMemo(() => songsFor(year, settings.perYear), [year, settings.perYear]);
+  const pickedId = picks[year];
+  const picked = pickedId ? findSong(pickedId) : undefined;
+
+  // step 0 is the year intro, step n reveals card n, step songs.length + 1 means every card is out.
+  const [step, setStep] = useState(() => (settings.fast || pickedId ? songs.length + 1 : 0));
+  const [paused, setPaused] = useState(false);
+  const [holding, setHolding] = useState(false);
+  // The timer reads the player through a ref so playback state changes don't restart the snippet.
+  const playerRef = useRef(player);
+  playerRef.current = player;
+  const revealing = step <= songs.length;
+  const index = YEARS.indexOf(year);
+  const isLast = index === YEARS.length - 1;
+
+  useEffect(() => {
+    if (!revealing || paused) return;
+    const delay = step === 0 ? INTRO_MS : holding ? FAST_FORWARD_MS : SNIPPET_MS;
+    const timer = setTimeout(() => {
+      const next = step + 1;
+      setStep(next);
+      const song = songs[next - 1];
+      if (song) playerRef.current.play(song.id, song.preview);
+      else playerRef.current.stop();
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [step, revealing, paused, holding, songs]);
+
+  const finishReveal = () => {
+    setStep(songs.length + 1);
+    setPaused(false);
+  };
+
+  const togglePause = () => {
+    if (revealing) {
+      if (paused) player.resume();
+      else player.pause();
+      setPaused(!paused);
+    } else if (player.playingId) {
+      player.pause();
+    } else {
+      player.resume();
+    }
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        togglePause();
+      } else if (e.key === "ArrowRight" && pickedId) {
+        onNext();
+      } else if (e.key === "ArrowLeft" && onPrev) {
+        onPrev();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const save = (id: string, preview: string | null) => {
+    onPick(id);
+    finishReveal();
+    player.play(id, preview);
+  };
+
+  const status = picked
+    ? `Uratowane: ${picked.artist}, „${picked.title}”.`
+    : step === 0
+      ? "Za chwilę pierwsza piosenka."
+      : revealing
+        ? `${paused ? "Pauza" : "Słuchasz"}: ${step} z ${songs.length}. Spacja zatrzymuje, przytrzymanie myszki przewija.`
+        : "Którą ratujesz? Kliknij okładkę, żeby posłuchać jeszcze raz.";
+
+  return (
+    <div
+      className="page game"
+      onPointerDown={(e) => {
+        if (e.button === 0 && revealing && !(e.target as HTMLElement).closest("button, input, label")) {
+          setHolding(true);
+        }
+      }}
+      onPointerUp={() => setHolding(false)}
+      onPointerCancel={() => setHolding(false)}
+      onPointerLeave={() => setHolding(false)}
+    >
+      <header className="game-bar">
+        <button className="icon-btn" onClick={onExit} aria-label="Wróć do menu" title="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <label className="switch">
+          <input
+            type="checkbox"
+            role="switch"
+            checked={settings.fast}
+            onChange={(e) => {
+              setSettings({ ...settings, fast: e.target.checked });
+              if (e.target.checked && revealing) {
+                finishReveal();
+                player.stop();
+              }
+            }}
+          />
+          <span className="switch-track" aria-hidden="true" />
+          Szybki tryb
+        </label>
+        <label className="volume">
+          <span className="visually-hidden">Głośność</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9h4l5-4v14l-5-4H4z" />
+            {settings.volume > 0 && <path d="M16 9a4 4 0 010 6" />}
+          </svg>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={settings.volume}
+            onChange={(e) => setSettings({ ...settings, volume: Number(e.target.value) })}
+          />
+        </label>
+      </header>
+
+      <div className="year-head">
+        <p className="year-count">
+          Rok {index + 1} z {YEARS.length}
+        </p>
+        <h1 className="year" data-intro={step === 0}>
+          {year}
+        </h1>
+        <p className="status" aria-live="polite">
+          {status}
+        </p>
+      </div>
+
+      {songs.length === 0 ? (
+        <p className="empty">Na ten rok nie mamy jeszcze piosenek.</p>
+      ) : (
+        <ol className="cards" data-count={songs.length}>
+          {songs.map((song, i) => (
+            <SongCard
+              key={song.id}
+              song={song}
+              catalog={`SX-${year}/${String(i + 1).padStart(2, "0")}`}
+              shown={i < step}
+              current={revealing && i === step - 1}
+              playing={player.playingId === song.id}
+              state={!pickedId ? "open" : pickedId === song.id ? "saved" : "lost"}
+              onPlay={() => {
+                if (revealing) finishReveal();
+                player.toggle(song.id, song.preview);
+              }}
+              onSave={() => save(song.id, song.preview)}
+            />
+          ))}
+        </ol>
+      )}
+
+      <footer className="game-foot">
+        <button className="btn btn-small" onClick={onPrev} disabled={!onPrev}>
+          ← {onPrev ? YEARS[index - 1] : "Początek"}
+        </button>
+        <ol className="ruler" aria-label="Przejdź do roku">
+          {YEARS.map((y) => (
+            <li key={y}>
+              <button
+                className="ruler-tick"
+                data-saved={Boolean(picks[y])}
+                data-decade={y % 10 === 0}
+                aria-current={y === year ? "true" : undefined}
+                aria-label={`${y}${picks[y] ? ", uratowane" : ""}`}
+                title={String(y)}
+                onClick={() => onJump(y)}
+              />
+            </li>
+          ))}
+        </ol>
+        <button className="btn btn-small btn-primary" onClick={onNext} disabled={!pickedId}>
+          {isLast ? "Moja kaseta" : `${YEARS[index + 1]} →`}
+        </button>
+      </footer>
+    </div>
+  );
+}

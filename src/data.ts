@@ -19,20 +19,17 @@ for (const song of songs) {
   byYear.set(song.year, [...(byYear.get(song.year) ?? []), song]);
 }
 
-// An artist's second song goes to the back, so the 5-per-year mode doesn't spend two slots on one band.
-for (const [year, list] of byYear) {
+// The first 10 songs of a year form the 10-song mode, so slice before reordering.
+export function songsFor(year: number, limit: number): Song[] {
   const seen = new Set<string>();
   const firsts: Song[] = [];
   const repeats: Song[] = [];
-  for (const song of list) {
+  for (const song of (byYear.get(year) ?? []).slice(0, limit)) {
+    // An artist's second song goes to the back, so one band doesn't take two cards in a row.
     (seen.has(song.artist) ? repeats : firsts).push(song);
     seen.add(song.artist);
   }
-  byYear.set(year, [...firsts, ...repeats]);
-}
-
-export function songsFor(year: number, limit: number): Song[] {
-  return (byYear.get(year) ?? []).slice(0, limit);
+  return [...firsts, ...repeats];
 }
 
 export function findSong(id: string): Song | undefined {

@@ -7,18 +7,21 @@ import { Game } from "./Game";
 import { Summary } from "./Summary";
 
 export type Picks = Record<number, string>;
-export type Settings = { perYear: 5 | 10; fast: boolean; volume: number };
+export const PER_YEAR_OPTIONS = [10, 15] as const;
+export type Settings = { perYear: (typeof PER_YEAR_OPTIONS)[number]; fast: boolean; volume: number };
 
 type Screen = { name: "menu" } | { name: "game"; year: number } | { name: "summary" };
 
 export function App() {
   const [screen, setScreen] = useState<Screen>({ name: "menu" });
   const [picks, setPicks] = useStored<Picks>("uratuj.picks", {});
-  const [settings, setSettings] = useStored<Settings>("uratuj.settings", {
+  const [stored, setSettings] = useStored<Settings>("uratuj.settings", {
     perYear: 10,
     fast: false,
     volume: 0.7,
   });
+  // Older saves may hold the removed 5-song mode.
+  const settings: Settings = PER_YEAR_OPTIONS.includes(stored.perYear) ? stored : { ...stored, perYear: 10 };
   const player = usePlayer(settings.volume);
 
   const goTo = (next: Screen) => {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Picks, Settings } from "./App";
+import { PER_YEAR_OPTIONS, type Picks, type Settings } from "./App";
 import { FIRST_YEAR, LAST_YEAR, YEARS } from "./data";
 import { YearGrid } from "./YearGrid";
 
@@ -68,7 +68,7 @@ export function Menu({ picks, settings, setSettings, onStart, onSummary }: Props
 
       <fieldset className="per-year">
         <legend>Piosenek na rok</legend>
-        {([5, 10] as const).map((n) => (
+        {PER_YEAR_OPTIONS.map((n) => (
           <label key={n} className="per-year-option">
             <input
               type="radio"

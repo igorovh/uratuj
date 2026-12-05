@@ -5,6 +5,7 @@ export type Song = {
   year: number;
   artist: string;
   title: string;
+  itunesId: number | null;
   art: string | null;
   preview: string | null;
 };

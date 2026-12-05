@@ -45,6 +45,7 @@ for (const s of raw) {
     year: s.year,
     artist: s.artist,
     title: s.title,
+    itunesId: hit?.trackId ?? null,
     art: hit?.artworkUrl100?.replace("100x100bb", "600x600bb") ?? null,
     preview: hit?.previewUrl ?? null,
   });

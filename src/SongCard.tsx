@@ -8,12 +8,14 @@ type Props = {
   shown: boolean;
   current: boolean;
   playing: boolean;
+  /** Fraction of players who saved this song; null until the player has picked. */
+  share: number | null;
   state: "open" | "saved" | "lost";
   onPlay: () => void;
   onSave: () => void;
 };
 
-export function SongCard({ song, catalog, style, shown, current, playing, state, onPlay, onSave }: Props) {
+export function SongCard({ song, catalog, style, shown, current, playing, share, state, onPlay, onSave }: Props) {
   if (!shown) {
     return (
       <li className="card card-slot" style={style} aria-hidden="true">
@@ -63,6 +65,13 @@ export function SongCard({ song, catalog, style, shown, current, playing, state,
         <strong className="card-title">{song.title}</strong>
         <span className="card-artist">{song.artist}</span>
       </div>
+      {share !== null && (
+        <div className="share" style={{ "--share": `${share * 100}%` } as CSSProperties}>
+          <span className="share-bar" aria-hidden="true" />
+          <span className="share-value">{Math.round(share * 100)}%</span>
+          <span className="visually-hidden">osób wybrało tę piosenkę</span>
+        </div>
+      )}
       <button className="save" onClick={onSave} aria-pressed={state === "saved"} aria-label={`Uratuj: ${label}`}>
         {state === "saved" ? "Uratowana" : "Uratuj"}
       </button>

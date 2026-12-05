@@ -4,6 +4,9 @@ import type { Picks, Settings } from "./App";
 import type { Player } from "./audio";
 import { YEARS, findSong, songsFor } from "./data";
 import { SongCard } from "./SongCard";
+import { PlayerBar } from "./PlayerBar";
+import { ThemeToggle } from "./ThemeToggle";
+import type { YearStats } from "./votes";
 
 const INTRO_MS = 1100;
 const SNIPPET_MS = 6000;
@@ -18,10 +21,15 @@ function turnPage(direction: "next" | "prev", go: () => void) {
   document.startViewTransition(() => flushSync(go));
 }
 
+// "z N osób" takes the genitive: "osoby" for 1, "osób" for every other count.
+const people = (n: number) => (n === 1 ? "osoby" : "osób");
+
 type Props = {
   year: number;
   picks: Picks;
+  stats?: YearStats;
   settings: Settings;
+  theme: "light" | "dark";
   setSettings: (s: Settings) => void;
   player: Player;
   onPick: (id: string) => void;
@@ -32,7 +40,7 @@ type Props = {
 };
 
 export function Game(props: Props) {
-  const { year, picks, settings, setSettings, player, onPick, onExit } = props;
+  const { year, picks, stats, settings, theme, setSettings, player, onPick, onExit } = props;
   const onNext = () => turnPage("next", props.onNext);
   const onPrev = props.onPrev && (() => turnPage("prev", props.onPrev!));
   const onJump = (y: number) => turnPage(y < year ? "prev" : "next", () => props.onJump(y));
@@ -108,8 +116,13 @@ export function Game(props: Props) {
     player.play(id, preview);
   };
 
+  const showShares = Boolean(pickedId && stats?.total);
+  const share = (id: string) => (showShares ? (stats!.counts[id] ?? 0) / stats!.total : null);
+  const sameChoice = picked && showShares ? Math.round(share(picked.id)! * 100) : null;
   const status = picked
-    ? `Uratowane: ${picked.artist}, „${picked.title}”.`
+    ? `Uratowane: ${picked.artist}, „${picked.title}”.${
+        sameChoice !== null ? ` Tak samo wybrało ${sameChoice}% z ${stats!.total} ${people(stats!.total)}.` : ""
+      }`
     : step === 0
       ? "Za chwilę pierwsza piosenka."
       : revealing
@@ -136,6 +149,11 @@ export function Game(props: Props) {
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>
+        <PlayerBar
+          player={player}
+          volume={settings.volume}
+          onVolume={(volume) => setSettings({ ...settings, volume })}
+        />
         <label className="switch">
           <input
             type="checkbox"
@@ -152,21 +170,7 @@ export function Game(props: Props) {
           <span className="switch-track" aria-hidden="true" />
           Szybki tryb
         </label>
-        <label className="volume">
-          <span className="visually-hidden">Głośność</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 9h4l5-4v14l-5-4H4z" />
-            {settings.volume > 0 && <path d="M16 9a4 4 0 010 6" />}
-          </svg>
-          <input
-            type="range"
-            min={0}
-            max={1}
-            step={0.05}
-            value={settings.volume}
-            onChange={(e) => setSettings({ ...settings, volume: Number(e.target.value) })}
-          />
-        </label>
+        <ThemeToggle theme={theme} onChange={(t) => setSettings({ ...settings, theme: t })} />
       </header>
 
       <div className="year-head">
@@ -200,6 +204,7 @@ export function Game(props: Props) {
               shown={i < step}
               current={revealing && i === step - 1}
               playing={player.playingId === song.id}
+              share={share(song.id)}
               state={!pickedId ? "open" : pickedId === song.id ? "saved" : "lost"}
               onPlay={() => {
                 if (revealing) finishReveal();

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { PER_YEAR_OPTIONS, type Picks, type Settings } from "./App";
 import { FIRST_YEAR, LAST_YEAR, YEARS } from "./data";
 import { YearGrid } from "./YearGrid";
+import { ThemeToggle } from "./ThemeToggle";
 
 const EDITIONS = [
   { label: "Piosenki", ready: true },
@@ -13,18 +14,20 @@ const EDITIONS = [
 type Props = {
   picks: Picks;
   settings: Settings;
+  theme: "light" | "dark";
   setSettings: (s: Settings) => void;
   onStart: (year: number) => void;
   onSummary: () => void;
 };
 
-export function Menu({ picks, settings, setSettings, onStart, onSummary }: Props) {
+export function Menu({ picks, settings, theme, setSettings, onStart, onSummary }: Props) {
   const [choosingYear, setChoosingYear] = useState(false);
   const saved = Object.keys(picks).length;
   const nextYear = YEARS.find((y) => !picks[y]);
 
   return (
     <div className="page menu">
+      <div className="menu-top">
       <nav className="editions" aria-label="Co ratujesz">
         {EDITIONS.map((e) => (
           <button
@@ -39,6 +42,8 @@ export function Menu({ picks, settings, setSettings, onStart, onSummary }: Props
           </button>
         ))}
       </nav>
+        <ThemeToggle theme={theme} onChange={(t) => setSettings({ ...settings, theme: t })} />
+      </div>
 
       <header className="poster">
         <p className="poster-kicker">
@@ -82,7 +87,11 @@ export function Menu({ picks, settings, setSettings, onStart, onSummary }: Props
       </fieldset>
 
       <footer className="credits">
-        Próbki i okładki: Apple Music. Pomysł: saveonegame.com.
+        <nav className="credits-links" aria-label="Informacje">
+          <a href="#/jak-to-dziala">Jak to działa</a>
+          <a href="#/prywatnosc">Prywatność</a>
+        </nav>
+        <p>Próbki i okładki: Apple Music. Pomysł: saveonegame.com.</p>
       </footer>
     </div>
   );

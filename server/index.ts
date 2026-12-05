@@ -1,0 +1,185 @@
+import { Database } from "bun:sqlite";
+import { join, normalize } from "node:path";
+import songs from "../src/data/songs.json";
+
+const PORT = Number(process.env.PORT ?? 3000);
+const DIST = join(import.meta.dir, "..", "dist");
+const DB_PATH = process.env.DB_PATH ?? join(import.meta.dir, "..", "data", "votes.sqlite");
+
+const songYear = new Map(songs.map((s) => [s.id, s.year]));
+const VOTER_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+
+const db = new Database(DB_PATH, { create: true });
+db.run("PRAGMA journal_mode = WAL");
+db.run(`CREATE TABLE IF NOT EXISTS votes (
+  voter TEXT NOT NULL,
+  year INTEGER NOT NULL,
+  song TEXT NOT NULL,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (voter, year)
+)`);
+const upsertVote = db.prepare(
+  `INSERT INTO votes (voter, year, song, updated_at) VALUES (?, ?, ?, ?)
+   ON CONFLICT (voter, year) DO UPDATE SET song = excluded.song, updated_at = excluded.updated_at`,
+);
+const countVotes = db.prepare<{ year: number; song: string; n: number }, []>(
+  "SELECT year, song, COUNT(*) AS n FROM votes GROUP BY year, song",
+);
+const saveVotes = db.transaction((voter: string, votes: { year: number; songId: string }[]) => {
+  const now = Date.now();
+  for (const v of votes) upsertVote.run(voter, v.year, v.songId, now);
+});
+
+type YearStats = { total: number; counts: Record<string, number> };
+let statsCache: { at: number; years: Record<number, YearStats> } | null = null;
+
+function stats() {
+  if (statsCache && Date.now() - statsCache.at < 5000) return statsCache.years;
+  const years: Record<number, YearStats> = {};
+  for (const { year, song, n } of countVotes.all()) {
+    const y = (years[year] ??= { total: 0, counts: {} });
+    y.counts[song] = n;
+    y.total += n;
+  }
+  statsCache = { at: Date.now(), years };
+  return years;
+}
+
+// Rate limits live only in memory and key on a salted IP hash, so no IP ever reaches disk.
+const SALT = crypto.randomUUID();
+const buckets = new Map<string, { count: number; resetAt: number }>();
+const votersPerIp = new Map<string, { voters: Set<string>; resetAt: number }>();
+
+function hash(text: string) {
+  return new Bun.CryptoHasher("sha256").update(text).digest("hex");
+}
+
+function limited(key: string, max: number, windowMs: number) {
+  const now = Date.now();
+  const bucket = buckets.get(key);
+  if (!bucket || bucket.resetAt < now) {
+    buckets.set(key, { count: 1, resetAt: now + windowMs });
+    return false;
+  }
+  return ++bucket.count > max;
+}
+
+function tooManyVoters(ipKey: string, voter: string) {
+  const now = Date.now();
+  let entry = votersPerIp.get(ipKey);
+  if (!entry || entry.resetAt < now) {
+    entry = { voters: new Set(), resetAt: now + 24 * 60 * 60 * 1000 };
+    votersPerIp.set(ipKey, entry);
+  }
+  entry.voters.add(voter);
+  // Households and schools share an IP; a script minting fresh IDs blows past this quickly.
+  return entry.voters.size > 25;
+}
+
+setInterval(() => {
+  const now = Date.now();
+  for (const [k, v] of buckets) if (v.resetAt < now) buckets.delete(k);
+  for (const [k, v] of votersPerIp) if (v.resetAt < now) votersPerIp.delete(k);
+}, 60_000);
+
+const json = (data: unknown, status = 200) =>
+  Response.json(data, { status, headers: { "cache-control": "no-store" } });
+
+function clientKey(req: Request, server: Bun.Server<unknown>) {
+  // Behind Cloudflare, X-Real-IP from Traefik is a Cloudflare edge, so the visitor's IP comes from CF-Connecting-IP.
+  const ip =
+    req.headers.get("cf-connecting-ip") ??
+    req.headers.get("x-real-ip") ??
+    server.requestIP(req)?.address ??
+    "unknown";
+  return hash(SALT + ip);
+}
+
+function sameOrigin(req: Request) {
+  const origin = req.headers.get("origin");
+  if (!origin) return false;
+  const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+  return new URL(origin).host === host;
+}
+
+async function handleVote(req: Request, server: Bun.Server<unknown>) {
+  if (!sameOrigin(req)) return json({ error: "origin" }, 403);
+  const ipKey = clientKey(req, server);
+  if (limited(`vote:${ipKey}`, 60, 10 * 60 * 1000)) return json({ error: "rate" }, 429);
+
+  const raw = await req.text();
+  if (raw.length > 8192) return json({ error: "size" }, 413);
+  let body: { voterId?: unknown; votes?: unknown };
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return json({ error: "json" }, 400);
+  }
+
+  const { voterId, votes } = body;
+  if (typeof voterId !== "string" || !VOTER_ID.test(voterId)) return json({ error: "voter" }, 400);
+  if (!Array.isArray(votes) || votes.length === 0 || votes.length > 46) return json({ error: "votes" }, 400);
+  const valid = votes.every(
+    (v) => v && typeof v.songId === "string" && Number.isInteger(v.year) && songYear.get(v.songId) === v.year,
+  );
+  if (!valid) return json({ error: "song" }, 400);
+
+  const voter = hash(voterId);
+  if (tooManyVoters(ipKey, voter)) return json({ error: "rate" }, 429);
+  saveVotes(voter, votes);
+  statsCache = null;
+  return json({ ok: true, years: stats() });
+}
+
+const SECURITY_HEADERS = {
+  "content-security-policy": [
+    "default-src 'self'",
+    "img-src 'self' data: https://*.mzstatic.com",
+    "media-src https://*.itunes.apple.com https://*.apple.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self' data:",
+    "connect-src 'self'",
+    "frame-ancestors 'none'",
+  ].join("; "),
+  "referrer-policy": "no-referrer",
+  "x-content-type-options": "nosniff",
+};
+
+async function serveStatic(pathname: string) {
+  const path = normalize(join(DIST, decodeURIComponent(pathname)));
+  if (path.startsWith(DIST)) {
+    const file = Bun.file(path);
+    if (pathname !== "/" && (await file.exists())) {
+      const immutable = pathname.startsWith("/assets/");
+      return new Response(file, {
+        headers: {
+          ...SECURITY_HEADERS,
+          "cache-control": immutable ? "public, max-age=31536000, immutable" : "public, max-age=3600",
+        },
+      });
+    }
+  }
+  return new Response(Bun.file(join(DIST, "index.html")), {
+    headers: { ...SECURITY_HEADERS, "cache-control": "no-cache" },
+  });
+}
+
+const server = Bun.serve({
+  port: PORT,
+  routes: {
+    "/api/health": new Response("ok"),
+    "/api/stats": {
+      GET: (req, srv) => {
+        if (limited(`stats:${clientKey(req, srv)}`, 120, 60 * 1000)) return json({ error: "rate" }, 429);
+        return json({ years: stats() });
+      },
+    },
+    "/api/votes": { POST: handleVote },
+    "/api/*": json({ error: "not found" }, 404),
+  },
+  fetch(req) {
+    return serveStatic(new URL(req.url).pathname);
+  },
+});
+
+console.log(`Listening on ${server.url}`);

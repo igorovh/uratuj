@@ -1,0 +1,6 @@
+node_modules
+dist
+data/votes.sqlite*
+.git
+.github
+*.log

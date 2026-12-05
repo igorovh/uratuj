@@ -1,20 +1,26 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 export type Player = {
+  /** Song that is audible right now. */
   playingId: string | null;
+  /** Song loaded in the player, playing or paused. */
+  loadedId: string | null;
+  element: HTMLAudioElement;
   play: (id: string, url: string | null) => void;
   toggle: (id: string, url: string | null) => void;
   pause: () => void;
   resume: () => void;
   stop: () => void;
+  seek: (seconds: number) => void;
 };
 
 export function usePlayer(volume: number): Player {
   const audio = useRef<HTMLAudioElement | null>(null);
   const [playingId, setPlayingId] = useState<string | null>(null);
+  const [loadedId, setLoadedId] = useState<string | null>(null);
   const currentId = useRef<string | null>(null);
 
-  if (!audio.current && typeof Audio !== "undefined") {
+  if (!audio.current) {
     audio.current = new Audio();
     audio.current.preload = "auto";
   }
@@ -33,34 +39,29 @@ export function usePlayer(volume: number): Player {
     audio.current!.volume = volume;
   }, [volume]);
 
+  const load = useCallback((id: string | null) => {
+    currentId.current = id;
+    setLoadedId(id);
+  }, []);
+
   const stop = useCallback(() => {
     audio.current!.pause();
-    currentId.current = null;
+    load(null);
     setPlayingId(null);
-  }, []);
+  }, [load]);
 
-  const play = useCallback((id: string, url: string | null) => {
-    const el = audio.current!;
-    if (!url) {
-      el.pause();
-      currentId.current = null;
-      setPlayingId(null);
-      return;
-    }
-    if (el.src !== url) el.src = url;
-    el.currentTime = 0;
-    currentId.current = id;
-    setPlayingId(id);
-    // Rejected when the browser blocks autoplay; the card still shows, the user can press play.
-    el.play().catch(() => setPlayingId(null));
-  }, []);
-
-  const toggle = useCallback(
+  const play = useCallback(
     (id: string, url: string | null) => {
-      if (currentId.current === id && !audio.current!.paused) stop();
-      else play(id, url);
+      const el = audio.current!;
+      if (!url) return stop();
+      if (el.src !== url) el.src = url;
+      el.currentTime = 0;
+      load(id);
+      setPlayingId(id);
+      // Rejected when the browser blocks autoplay; the card still shows, the user can press play.
+      el.play().catch(() => setPlayingId(null));
     },
-    [play, stop],
+    [load, stop],
   );
 
   const pause = useCallback(() => {
@@ -75,8 +76,21 @@ export function usePlayer(volume: number): Player {
     audio.current!.play().catch(() => setPlayingId(null));
   }, []);
 
+  const toggle = useCallback(
+    (id: string, url: string | null) => {
+      if (currentId.current !== id) play(id, url);
+      else if (audio.current!.paused) resume();
+      else pause();
+    },
+    [play, pause, resume],
+  );
+
+  const seek = useCallback((seconds: number) => {
+    audio.current!.currentTime = seconds;
+  }, []);
+
   return useMemo(
-    () => ({ playingId, play, toggle, pause, resume, stop }),
-    [playingId, play, toggle, pause, resume, stop],
+    () => ({ playingId, loadedId, element: audio.current!, play, toggle, pause, resume, stop, seek }),
+    [playingId, loadedId, play, toggle, pause, resume, stop, seek],
   );
 }

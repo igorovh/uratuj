@@ -2,16 +2,21 @@ import { type CSSProperties, useState } from "react";
 import type { Picks } from "./App";
 import type { Player } from "./audio";
 import { YEARS, findSong } from "./data";
+import { PlayerBar } from "./PlayerBar";
+import type { Stats } from "./votes";
 
 type Props = {
   picks: Picks;
+  stats: Stats | null;
   player: Player;
+  volume: number;
+  onVolume: (volume: number) => void;
   onRestart: () => void;
   onJump: (year: number) => void;
   onExit: () => void;
 };
 
-export function Summary({ picks, player, onRestart, onJump, onExit }: Props) {
+export function Summary({ picks, stats, player, volume, onVolume, onRestart, onJump, onExit }: Props) {
   const [copied, setCopied] = useState(false);
   const rows = YEARS.map((year) => ({ year, song: picks[year] ? findSong(picks[year]) : undefined }));
   const saved = rows.filter((r) => r.song).length;
@@ -27,6 +32,9 @@ export function Summary({ picks, player, onRestart, onJump, onExit }: Props) {
 
   return (
     <div className="page summary">
+      <header className="game-bar">
+        <PlayerBar player={player} volume={volume} onVolume={onVolume} />
+      </header>
       <header className="poster poster-small">
         <p className="poster-kicker">
           Uratowane: {saved} z {YEARS.length} lat
@@ -72,6 +80,11 @@ export function Summary({ picks, player, onRestart, onJump, onExit }: Props) {
                   <strong>{song.title}</strong>
                   <span>{song.artist}</span>
                 </span>
+                {stats?.[year]?.total ? (
+                  <span className="track-share" title="Tyle osób uratowało tę samą piosenkę">
+                    {Math.round(((stats[year].counts[song.id] ?? 0) / stats[year].total) * 100)}%
+                  </span>
+                ) : null}
               </>
             ) : (
               <button className="track-missing" onClick={() => onJump(year)}>

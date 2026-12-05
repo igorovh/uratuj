@@ -90,6 +90,12 @@
     "itunesId": 1250036794
   },
   {
+    "year": 1990,
+    "artist": "Tilt",
+    "title": "Jeszcze będzie przepięknie",
+    "itunesId": 1482935241
+  },
+  {
     "year": 1991,
     "artist": "T.Love",
     "title": "Warszawa",
@@ -178,6 +184,12 @@
     "artist": "T.Love",
     "title": "Na bruku",
     "itunesId": 1496226092
+  },
+  {
+    "year": 1991,
+    "artist": "Armia",
+    "title": "Niezwyciężony",
+    "itunesId": 1507209140
   },
   {
     "year": 1992,
@@ -270,6 +282,12 @@
     "itunesId": 1469027987
   },
   {
+    "year": 1992,
+    "artist": "T.Love",
+    "title": "Stany",
+    "itunesId": 1496225042
+  },
+  {
     "year": 1993,
     "artist": "Hey",
     "title": "Teksański",
@@ -358,6 +376,12 @@
     "artist": "Bayer Full",
     "title": "Wakacyjna dziewczyna",
     "itunesId": 1653600926
+  },
+  {
+    "year": 1993,
+    "artist": "Golden Life",
+    "title": "Oprócz błękitnego nieba",
+    "itunesId": 1450447338
   },
   {
     "year": 1994,
@@ -450,6 +474,12 @@
     "itunesId": 1395971074
   },
   {
+    "year": 1994,
+    "artist": "Kasia Kowalska",
+    "title": "Wyznanie",
+    "itunesId": 1443827024
+  },
+  {
     "year": 1995,
     "artist": "Edyta Bartosiewicz",
     "title": "Szał",
@@ -538,6 +568,12 @@
     "artist": "Edyta Bartosiewicz",
     "title": "Ostatni",
     "itunesId": 1443398839
+  },
+  {
+    "year": 1995,
+    "artist": "Robert Chojnacki i Andrzej Piaseczny",
+    "title": "Prawie do nieba",
+    "itunesId": 1781629499
   },
   {
     "year": 1996,
@@ -630,6 +666,12 @@
     "itunesId": 1584907323
   },
   {
+    "year": 1996,
+    "artist": "Maanam",
+    "title": "Łóżko",
+    "itunesId": 693092912
+  },
+  {
     "year": 1997,
     "artist": "Budka Suflera",
     "title": "Takie tango",
@@ -718,6 +760,12 @@
     "artist": "Justyna Steczkowska",
     "title": "Za dużo wiesz",
     "itunesId": 691581358
+  },
+  {
+    "year": 1997,
+    "artist": "Elektryczne Gitary",
+    "title": "Kiler",
+    "itunesId": 881449262
   },
   {
     "year": 1998,
@@ -810,6 +858,12 @@
     "itunesId": 688290473
   },
   {
+    "year": 1998,
+    "artist": "Stachursky",
+    "title": "Zostańmy razem",
+    "itunesId": 1442590071
+  },
+  {
     "year": 1999,
     "artist": "Kayah i Goran Bregović",
     "title": "Śpij kochanie, śpij",
@@ -898,5 +952,11 @@
     "artist": "Hey",
     "title": "4 pory",
     "itunesId": 1455625358
+  },
+  {
+    "year": 1999,
+    "artist": "Kasia Kowalska",
+    "title": "To, co może przyjść",
+    "itunesId": 1443398922
   }
 ]

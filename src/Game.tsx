@@ -44,7 +44,7 @@ export function Game(props: Props) {
   const onNext = () => turnPage("next", props.onNext);
   const onPrev = props.onPrev && (() => turnPage("prev", props.onPrev!));
   const onJump = (y: number) => turnPage(y < year ? "prev" : "next", () => props.onJump(y));
-  const songs = useMemo(() => songsFor(year, settings.perYear), [year, settings.perYear]);
+  const songs = useMemo(() => songsFor(year), [year]);
   const pickedId = picks[year];
   const picked = pickedId ? findSong(pickedId) : undefined;
 

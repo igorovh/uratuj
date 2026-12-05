@@ -19,8 +19,9 @@ for (const song of songs) {
   byYear.set(song.year, [...(byYear.get(song.year) ?? []), song]);
 }
 
-// The first 10 songs of a year form the 10-song mode, so slice before reordering.
-export function songsFor(year: number, limit: number): Song[] {
+export const SONGS_PER_YEAR = 16;
+
+export function songsFor(year: number, limit = SONGS_PER_YEAR): Song[] {
   const seen = new Set<string>();
   const firsts: Song[] = [];
   const repeats: Song[] = [];

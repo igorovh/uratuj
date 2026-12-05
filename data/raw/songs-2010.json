@@ -90,6 +90,12 @@
     "itunesId": 1764943360
   },
   {
+    "year": 2010,
+    "artist": "Patrycja Markowska",
+    "title": "Księżycowy",
+    "itunesId": 688434216
+  },
+  {
     "year": 2011,
     "artist": "Sylwia Grzeszczak",
     "title": "Małe rzeczy",
@@ -178,6 +184,12 @@
     "artist": "Mezo feat. Ewa Jach",
     "title": "Kryzys",
     "itunesId": 638719089
+  },
+  {
+    "year": 2011,
+    "artist": "PIN",
+    "title": "Na pustej drodze",
+    "itunesId": 692604537
   },
   {
     "year": 2012,
@@ -270,6 +282,12 @@
     "itunesId": 647232822
   },
   {
+    "year": 2012,
+    "artist": "Pectus",
+    "title": "Barcelona",
+    "itunesId": 1457732834
+  },
+  {
     "year": 2013,
     "artist": "Dawid Podsiadło",
     "title": "Trójkąty i kwadraty",
@@ -358,6 +376,12 @@
     "artist": "Red Lips",
     "title": "Czarne i białe",
     "itunesId": 1414931103
+  },
+  {
+    "year": 2013,
+    "artist": "Dawid Kwiatkowski",
+    "title": "Na zawsze",
+    "itunesId": 815013655
   },
   {
     "year": 2014,
@@ -450,6 +474,12 @@
     "itunesId": 890638335
   },
   {
+    "year": 2014,
+    "artist": "Anna Wyszkoni",
+    "title": "Biegnij przed siebie",
+    "itunesId": 1592290278
+  },
+  {
     "year": 2015,
     "artist": "Kortez",
     "title": "Zostań",
@@ -538,6 +568,12 @@
     "artist": "Liber feat. Mateusz Ziółko",
     "title": "7 rzeczy",
     "itunesId": 1051050887
+  },
+  {
+    "year": 2015,
+    "artist": "Ewa Farna",
+    "title": "Tu",
+    "itunesId": 1056202381
   },
   {
     "year": 2016,
@@ -630,6 +666,12 @@
     "itunesId": 1159459103
   },
   {
+    "year": 2016,
+    "artist": "Grzegorz Hyży",
+    "title": "Pod wiatr",
+    "itunesId": 1242881542
+  },
+  {
     "year": 2017,
     "artist": "Sławomir",
     "title": "Miłość w Zakopanem",
@@ -718,6 +760,12 @@
     "artist": "Kamil Bednarek",
     "title": "Talizman",
     "itunesId": 1695160451
+  },
+  {
+    "year": 2017,
+    "artist": "Blue Café",
+    "title": "Między nami",
+    "itunesId": 1445046188
   },
   {
     "year": 2018,
@@ -810,6 +858,12 @@
     "itunesId": 1438904298
   },
   {
+    "year": 2018,
+    "artist": "Roksana Węgiel",
+    "title": "Żyj",
+    "itunesId": 1465205843
+  },
+  {
     "year": 2019,
     "artist": "Daria Zawiałow",
     "title": "Hej Hej!",
@@ -898,5 +952,11 @@
     "artist": "Cleo",
     "title": "Dom",
     "itunesId": 1485436579
+  },
+  {
+    "year": 2019,
+    "artist": "Natalia Zastępa",
+    "title": "Nie żałuję",
+    "itunesId": 1468880990
   }
 ]

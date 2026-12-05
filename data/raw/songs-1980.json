@@ -90,6 +90,12 @@
     "itunesId": 1737489910
   },
   {
+    "year": 1980,
+    "artist": "Krystyna Prońko",
+    "title": "Opadają mi ręce",
+    "itunesId": 1779540931
+  },
+  {
     "year": 1981,
     "artist": "Perfect",
     "title": "Nie płacz Ewka",
@@ -178,6 +184,12 @@
     "artist": "Mech",
     "title": "TV Super Star",
     "itunesId": 1838845718
+  },
+  {
+    "year": 1981,
+    "artist": "Majka Jeżowska",
+    "title": "Najpiękniejsza w klasie",
+    "itunesId": 1688557405
   },
   {
     "year": 1982,
@@ -270,6 +282,12 @@
     "itunesId": 1456381488
   },
   {
+    "year": 1982,
+    "artist": "Urszula",
+    "title": "Luz-blues, w niebie same dziury",
+    "itunesId": 1456381490
+  },
+  {
     "year": 1983,
     "artist": "Lady Pank",
     "title": "Kryzysowa narzeczona",
@@ -358,6 +376,12 @@
     "artist": "TSA",
     "title": "Trzy zapałki",
     "itunesId": 1099465576
+  },
+  {
+    "year": 1983,
+    "artist": "Perfect",
+    "title": "Zamieniam się w psa",
+    "itunesId": 1814474440
   },
   {
     "year": 1984,
@@ -450,6 +474,12 @@
     "itunesId": 1456380324
   },
   {
+    "year": 1984,
+    "artist": "2 plus 1",
+    "title": "Wielki mały człowiek",
+    "itunesId": 1485452815
+  },
+  {
     "year": 1985,
     "artist": "Zbigniew Wodecki",
     "title": "Chałupy welcome to",
@@ -538,6 +568,12 @@
     "artist": "Rendez-Vous",
     "title": "Przez auta szybę",
     "itunesId": 1485523604
+  },
+  {
+    "year": 1985,
+    "artist": "Dżem",
+    "title": "Skazany na bluesa",
+    "itunesId": 688410836
   },
   {
     "year": 1986,
@@ -630,6 +666,12 @@
     "itunesId": 1485674028
   },
   {
+    "year": 1986,
+    "artist": "Maanam",
+    "title": "Jesteśmy ze stali",
+    "itunesId": 693099022
+  },
+  {
     "year": 1987,
     "artist": "Sztywny Pal Azji",
     "title": "Wieża radości, wieża samotności",
@@ -718,6 +760,12 @@
     "artist": "Kobranocka",
     "title": "Biedna pani",
     "itunesId": 1484081829
+  },
+  {
+    "year": 1987,
+    "artist": "Voo Voo",
+    "title": "Gdy będę miał dzwon",
+    "itunesId": 1814639864
   },
   {
     "year": 1988,
@@ -810,6 +858,12 @@
     "itunesId": 1496966039
   },
   {
+    "year": 1988,
+    "artist": "Urszula",
+    "title": "Czy to miłość to co czuję",
+    "itunesId": 1733697060
+  },
+  {
     "year": 1989,
     "artist": "Wojciech Gąssowski",
     "title": "Gdzie się podziały tamte prywatki",
@@ -898,5 +952,11 @@
     "artist": "Kobranocka",
     "title": "Zataczówka",
     "itunesId": 1485672139
+  },
+  {
+    "year": 1989,
+    "artist": "Bajm",
+    "title": "Biała armia",
+    "itunesId": 689331594
   }
 ]

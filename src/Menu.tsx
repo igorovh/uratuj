@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PER_YEAR_OPTIONS, type Picks, type Settings } from "./App";
+import type { Picks, Settings } from "./App";
 import { FIRST_YEAR, LAST_YEAR, YEARS } from "./data";
 import { YearGrid } from "./YearGrid";
 import { ThemeToggle } from "./ThemeToggle";
@@ -71,20 +71,6 @@ export function Menu({ picks, settings, theme, setSettings, onStart, onSummary }
 
       {choosingYear && <YearGrid picks={picks} onPick={onStart} />}
 
-      <fieldset className="per-year">
-        <legend>Piosenek na rok</legend>
-        {PER_YEAR_OPTIONS.map((n) => (
-          <label key={n} className="per-year-option">
-            <input
-              type="radio"
-              name="per-year"
-              checked={settings.perYear === n}
-              onChange={() => setSettings({ ...settings, perYear: n })}
-            />
-            {n}
-          </label>
-        ))}
-      </fieldset>
 
       <footer className="credits">
         <nav className="credits-links" aria-label="Informacje">

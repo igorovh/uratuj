@@ -10,9 +10,7 @@ import { InfoPage, type InfoTopic } from "./InfoPage";
 import { useTheme } from "./ThemeToggle";
 
 export type Picks = Record<number, string>;
-export const PER_YEAR_OPTIONS = [10, 15] as const;
 export type Settings = {
-  perYear: (typeof PER_YEAR_OPTIONS)[number];
   fast: boolean;
   volume: number;
   /** Missing means "follow the system setting". */
@@ -36,13 +34,10 @@ function useHashTopic() {
 export function App() {
   const [screen, setScreen] = useState<Screen>({ name: "menu" });
   const [picks, setPicks] = useStored<Picks>("uratuj.picks", {});
-  const [stored, setSettings] = useStored<Settings>("uratuj.settings", {
-    perYear: 10,
+  const [settings, setSettings] = useStored<Settings>("uratuj.settings", {
     fast: false,
     volume: 0.7,
   });
-  // Older saves may hold the removed 5-song mode.
-  const settings: Settings = PER_YEAR_OPTIONS.includes(stored.perYear) ? stored : { ...stored, perYear: 10 };
   const player = usePlayer(settings.volume);
   const theme = useTheme(settings.theme);
   const stats = useVotes(picks);

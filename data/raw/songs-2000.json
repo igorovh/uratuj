@@ -90,6 +90,12 @@
     "itunesId": 456542904
   },
   {
+    "year": 2000,
+    "artist": "Sami",
+    "title": "Lato 2000",
+    "itunesId": 1515887652
+  },
+  {
     "year": 2001,
     "artist": "Kult",
     "title": "Brooklyńska Rada Żydów",
@@ -178,6 +184,12 @@
     "artist": "Pidżama Porno",
     "title": "Tom Petty spotyka Debbie Harry",
     "itunesId": 1098852698
+  },
+  {
+    "year": 2001,
+    "artist": "T.Love",
+    "title": "Nie, nie, nie",
+    "itunesId": 692038757
   },
   {
     "year": 2002,
@@ -270,6 +282,12 @@
     "itunesId": 1568160234
   },
   {
+    "year": 2002,
+    "artist": "Blue Café",
+    "title": "You May Be in Love",
+    "itunesId": 690793353
+  },
+  {
     "year": 2003,
     "artist": "Ewelina Flinta",
     "title": "Żałuję",
@@ -358,6 +376,12 @@
     "artist": "Smolik",
     "title": "Kremowa rewolucja",
     "itunesId": 1360496724
+  },
+  {
+    "year": 2003,
+    "artist": "Marcin Rozynek",
+    "title": "Siłacz",
+    "itunesId": 965841351
   },
   {
     "year": 2004,
@@ -450,6 +474,12 @@
     "itunesId": 1097930204
   },
   {
+    "year": 2004,
+    "artist": "Sistars",
+    "title": "Sutra",
+    "itunesId": 1509312967
+  },
+  {
     "year": 2005,
     "artist": "Hey",
     "title": "Mimo wszystko",
@@ -538,6 +568,12 @@
     "artist": "Jamal",
     "title": "Policeman",
     "itunesId": 692568005
+  },
+  {
+    "year": 2005,
+    "artist": "Andrzej Piaseczny",
+    "title": "Z głębi duszy",
+    "itunesId": 767782008
   },
   {
     "year": 2006,
@@ -630,6 +666,12 @@
     "itunesId": 688327638
   },
   {
+    "year": 2006,
+    "artist": "Virgin",
+    "title": "Szansa",
+    "itunesId": 1443009440
+  },
+  {
     "year": 2007,
     "artist": "Doda",
     "title": "Katharsis",
@@ -718,6 +760,12 @@
     "artist": "Łukasz Zagrobelny",
     "title": "Życie na czekanie",
     "itunesId": 1710127888
+  },
+  {
+    "year": 2007,
+    "artist": "Kombii",
+    "title": "Ślad",
+    "itunesId": 1443803503
   },
   {
     "year": 2008,
@@ -810,6 +858,12 @@
     "itunesId": 767893436
   },
   {
+    "year": 2008,
+    "artist": "Doda",
+    "title": "Nie daj się",
+    "itunesId": 1444030889
+  },
+  {
     "year": 2009,
     "artist": "Agnieszka Chylińska",
     "title": "Nie mogę cię zapomnieć",
@@ -898,5 +952,11 @@
     "artist": "Grubson",
     "title": "Na szczycie",
     "itunesId": 633589134
+  },
+  {
+    "year": 2009,
+    "artist": "Mrozu",
+    "title": "Miliony monet",
+    "itunesId": 1503176416
   }
 ]

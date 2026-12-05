@@ -14,6 +14,7 @@
   { "year": 2020, "artist": "Kwiat Jabłoni", "title": "Mogło być nic", "itunesId": 1537371068 },
   { "year": 2020, "artist": "Smolasty i Szpaku", "title": "Tequila", "itunesId": 1540597407 },
   { "year": 2020, "artist": "Quebonafide i Taco Hemingway", "title": "Tokyo2020", "itunesId": 1633288962 },
+  { "year": 2020, "artist": "Marcin Maciejczak", "title": "Jak gdyby nic", "itunesId": 1499860561 },
 
   { "year": 2021, "artist": "sanah i Vito Bambino", "title": "Ale jazz!", "itunesId": 1547656609 },
   { "year": 2021, "artist": "Daria Zawiałow i Dawid Podsiadło", "title": "Za krótki sen", "itunesId": 1560407459 },
@@ -30,6 +31,7 @@
   { "year": 2021, "artist": "Dawid Kwiatkowski", "title": "Proste", "itunesId": 1570464795 },
   { "year": 2021, "artist": "Natalia Szroeder", "title": "Powinnam?", "itunesId": 1556681799 },
   { "year": 2021, "artist": "Kwiat Jabłoni", "title": "Buka", "itunesId": 1549242212 },
+  { "year": 2021, "artist": "Roksana Węgiel", "title": "Korona", "itunesId": 1571104548 },
 
   { "year": 2022, "artist": "Dawid Podsiadło", "title": "Post", "itunesId": 1630621575 },
   { "year": 2022, "artist": "sanah i Kwiat Jabłoni", "title": "Szary świat", "itunesId": 1614280917 },
@@ -46,6 +48,7 @@
   { "year": 2022, "artist": "Dawid Podsiadło", "title": "To co masz Ty!", "itunesId": 1647750455 },
   { "year": 2022, "artist": "Figo i Samogony", "title": "Erotyczne pif-paf", "itunesId": 1727166540 },
   { "year": 2022, "artist": "Natalia Szroeder i Vito Bambino", "title": "Późne godziny", "itunesId": 1611164662 },
+  { "year": 2022, "artist": "Viki Gabor", "title": "Napad na serce", "itunesId": 1607383173 },
 
   { "year": 2023, "artist": "sanah", "title": "Marcepan", "itunesId": 1681811928 },
   { "year": 2023, "artist": "Kizo i Bletka", "title": "Taxi", "itunesId": 1677636923 },
@@ -62,6 +65,7 @@
   { "year": 2023, "artist": "Bambi i Young Leosia", "title": "BFF", "itunesId": 1703460336 },
   { "year": 2023, "artist": "Daria Zawiałow", "title": "Z Tobą na chacie", "itunesId": 1701891916 },
   { "year": 2023, "artist": "Kortez", "title": "Nie było to pisane nam", "itunesId": 1711612083 },
+  { "year": 2023, "artist": "PRO8L3M", "title": "Nicea", "itunesId": 1704393695 },
 
   { "year": 2024, "artist": "Modelki i Vłodarski", "title": "Chyba że z Tobą", "itunesId": 1738221063 },
   { "year": 2024, "artist": "sanah", "title": "Hip hip hura!", "itunesId": 1730531434 },
@@ -78,6 +82,7 @@
   { "year": 2024, "artist": "Sylwia Grzeszczak", "title": "Och i ach", "itunesId": 1743417058 },
   { "year": 2024, "artist": "Young Multi i Szpaku", "title": "Młody Manson", "itunesId": 1724756554 },
   { "year": 2024, "artist": "Kuqe 2115", "title": "Taki mały ja", "itunesId": 1762626144 },
+  { "year": 2024, "artist": "Kubi Producent, Bambi, Fukaj i stickxr", "title": "Woda księżycowa", "itunesId": 1735352811 },
 
   { "year": 2025, "artist": "Oskar Cyms", "title": "Co noc", "itunesId": 1790445013 },
   { "year": 2025, "artist": "Sobel", "title": "Cha cha", "itunesId": 1808938644 },
@@ -93,5 +98,6 @@
   { "year": 2025, "artist": "Bungee", "title": "Fiku miku", "itunesId": 1840632906 },
   { "year": 2025, "artist": "Ekipa, Modelki, Qry i Wersow", "title": "Santa Cruz", "itunesId": 1818657638 },
   { "year": 2025, "artist": "Bedoes 2115 i Kubi Producent", "title": "Kamień z serca", "itunesId": 1856758808 },
-  { "year": 2025, "artist": "Mata", "title": "Up! Up! Up!", "itunesId": 1789786360 }
+  { "year": 2025, "artist": "Mata", "title": "Up! Up! Up!", "itunesId": 1789786360 },
+  { "year": 2025, "artist": "Męskie Granie Orkiestra 2025", "title": "To bardzo ziemskie", "itunesId": 1817628232 }
 ]

@@ -62,7 +62,7 @@ function About() {
 
       <h2>Zasady</h2>
       <p>
-        Przechodzisz przez lata od 1980 do 2025. W każdym roku słuchasz kilku polskich piosenek i ratujesz jedną. Reszta
+        Przechodzisz przez lata od 1980 do 2025. W każdym roku słuchasz 16 polskich piosenek i ratujesz jedną. Reszta
         przepada. Wybór możesz zmienić: wróć do roku i uratuj inną.
       </p>
       <p>
@@ -78,7 +78,7 @@ function About() {
 
       <h2>Skąd te piosenki</h2>
       <p>
-        Na każdy rok wybraliśmy 15 polskich przebojów, które były wtedy popularne i ludzie dalej je pamiętają. Mieszamy
+        Na każdy rok wybraliśmy 16 polskich przebojów, które były wtedy popularne i ludzie dalej je pamiętają. Mieszamy
         gatunki: pop, rock, hip-hop, disco polo i alternatywę. Jeden wykonawca ma najwyżej 2 piosenki w roku.
       </p>
       <p>
@@ -86,7 +86,7 @@ function About() {
         Wikipedii. Piosenka musi być w Apple Music, bo stamtąd są okładki i próbki. Dlatego brakuje kilku klasyków.
       </p>
       <p>
-        To nie jest oficjalne notowanie, tylko nasz wybór. W trybie 10 piosenek widzisz pierwszą dziesiątkę z listy.
+        To nie jest oficjalne notowanie, tylko nasz wybór.
       </p>
       <p>
         Brakuje Ci jakiejś piosenki albo rok się nie zgadza? Daj znać na <a href={ISSUES}>GitHubie</a>.

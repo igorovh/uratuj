@@ -3,7 +3,7 @@ import type { Song } from "./data";
 
 type Props = {
   song: Song;
-  catalog: string;
+  rubric: string;
   style: CSSProperties;
   shown: boolean;
   current: boolean;
@@ -13,23 +13,29 @@ type Props = {
   onSave: () => void;
 };
 
-export function SongCard({ song, catalog, style, shown, current, playing, state, onPlay, onSave }: Props) {
+export function SongCard({ song, rubric, style, shown, current, playing, state, onPlay, onSave }: Props) {
   if (!shown) {
     return (
-      <li className="card card-slot" style={style} aria-hidden="true">
-        <div className="sleeve sleeve-empty">
-          <span className="slot-disc" />
+      <li className="article article-slot" style={style} aria-hidden="true">
+        <p className="rubric">{rubric}</p>
+        <div className="photo photo-empty">
+          <span>W druku</span>
         </div>
-        <span className="card-cat">{catalog}</span>
+        <span className="greek" />
+        <span className="greek greek-short" />
       </li>
     );
   }
 
   const label = `${song.artist}, ${song.title}`;
   return (
-    <li className="card" style={style} data-state={state} data-current={current}>
+    <li className="article" style={style} data-state={state} data-current={current} data-playing={playing}>
+      <p className="rubric">
+        <span>{rubric}</span>
+        {playing && <span className="on-air">Na antenie</span>}
+      </p>
       <button
-        className="sleeve"
+        className="photo halftone"
         onClick={onPlay}
         aria-pressed={playing}
         aria-label={`${playing ? "Zatrzymaj" : "Posłuchaj"}: ${label}`}
@@ -38,10 +44,9 @@ export function SongCard({ song, catalog, style, shown, current, playing, state,
         {song.art ? (
           <img src={song.art} alt="" loading="lazy" />
         ) : (
-          <span className="sleeve-fallback">{song.artist}</span>
+          <span className="photo-fallback">{song.artist}</span>
         )}
-        <span className="disc" data-spinning={playing} aria-hidden="true" />
-        <span className="sleeve-play" aria-hidden="true">
+        <span className="photo-play" aria-hidden="true">
           {playing ? (
             <svg viewBox="0 0 24 24">
               <path d="M7 5h4v14H7zM13 5h4v14h-4z" />
@@ -54,15 +59,19 @@ export function SongCard({ song, catalog, style, shown, current, playing, state,
         </span>
         {state === "saved" && (
           <span className="stamp" aria-hidden="true">
-            Uratowane
+            <small>Express Przebojów</small>
+            Uratowano
+            <small>{song.year}</small>
           </span>
         )}
       </button>
-      <div className="card-label">
-        <span className="card-cat">{catalog}</span>
-        <strong className="card-title">{song.title}</strong>
-        <span className="card-artist">{song.artist}</span>
-      </div>
+      <h2 className="article-title">{song.title}</h2>
+      <p className="byline">Wyk. {song.artist}</p>
+      {state === "lost" && (
+        <p className="lost-note" aria-hidden="true">
+          Zdjęto z druku
+        </p>
+      )}
       <button className="save" onClick={onSave} aria-pressed={state === "saved"} aria-label={`Uratuj: ${label}`}>
         {state === "saved" ? "Uratowana" : "Uratuj"}
       </button>

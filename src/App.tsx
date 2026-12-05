@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { YEARS } from "./data";
 import { useStored } from "./storage";
 import { usePlayer } from "./audio";
@@ -23,6 +23,11 @@ export function App() {
   // Older saves may hold the removed 5-song mode.
   const settings: Settings = PER_YEAR_OPTIONS.includes(stored.perYear) ? stored : { ...stored, perYear: 10 };
   const player = usePlayer(settings.volume);
+
+  // Every screen and issue opens at its masthead; this also runs inside the page-turn transition.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [screen]);
 
   const goTo = (next: Screen) => {
     player.stop();

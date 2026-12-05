@@ -1,8 +1,10 @@
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { Picks, Settings } from "./App";
+import { YearStrip } from "./Archive";
 import type { Player } from "./audio";
 import { YEARS, findSong, songsFor } from "./data";
+import { PAPER_NAME, datelineFor, priceFor, roman, rubricFor } from "./paper";
 import { SongCard } from "./SongCard";
 
 const INTRO_MS = 1100;
@@ -53,6 +55,19 @@ export function Game(props: Props) {
   const revealing = step <= songs.length;
   const index = YEARS.indexOf(year);
   const isLast = index === YEARS.length - 1;
+  const savedCount = Object.keys(picks).length;
+  const list = useRef<HTMLOListElement>(null);
+
+  // On a short screen the next article may be printed below the fold, so bring it up.
+  useEffect(() => {
+    if (step < 1 || !revealing) return;
+    const card = list.current?.children[step - 1] as HTMLElement | undefined;
+    const box = card?.getBoundingClientRect();
+    const foot = document.querySelector<HTMLElement>(".game-foot")?.offsetHeight ?? 0;
+    if (!card || !box || (box.top >= 0 && box.bottom <= innerHeight - foot)) return;
+    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.scrollIntoView({ block: "nearest", behavior: smooth ? "smooth" : "instant" });
+  }, [step, revealing]);
 
   useEffect(() => {
     if (!revealing || paused) return;
@@ -116,13 +131,14 @@ export function Game(props: Props) {
         ? `${paused ? "Pauza" : "Słuchasz"}: ${step} z ${songs.length}. Spacja zatrzymuje, przytrzymanie myszki przewija.`
         : "Którą ratujesz? Kliknij okładkę, żeby posłuchać jeszcze raz.";
   const savedIndex = songs.findIndex((s) => s.id === pickedId);
+  const dateline = datelineFor(year);
 
   return (
     <div
       className="page game"
       data-just-saved={savedHere}
       onPointerDown={(e) => {
-        if (e.button === 0 && revealing && !(e.target as HTMLElement).closest("button, input, label")) {
+        if (e.button === 0 && revealing && !(e.target as HTMLElement).closest("button, input, label, a")) {
           setHolding(true);
         }
       }}
@@ -136,6 +152,9 @@ export function Game(props: Props) {
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>
+        <p className="bar-title" aria-hidden="true">
+          <span className="bar-name">{PAPER_NAME}</span> {year}
+        </p>
         <label className="switch">
           <input
             type="checkbox"
@@ -169,69 +188,82 @@ export function Game(props: Props) {
         </label>
       </header>
 
-      <div className="year-head">
-        <p className="year-count">
-          Rok {index + 1} z {YEARS.length}
+      <article className="issue">
+        <header className="masthead">
+          <p className="ear">
+            Wydanie
+            <strong>
+              {index + 1} z {YEARS.length}
+            </strong>
+          </p>
+          <p className="masthead-title">{PAPER_NAME}</p>
+          <p className="ear">
+            Uratowane
+            <strong>
+              {savedCount} z {YEARS.length}
+            </strong>
+          </p>
+        </header>
+        <p className="dateline">
+          <span>Rok {roman(index + 1)}</span>
+          <span>{dateline.date}</span>
+          <span>
+            Nr {dateline.issue} ({year})
+          </span>
+          <span>Cena {priceFor(year)}</span>
         </p>
-        <h1 className="year">
-          {year}
-        </h1>
-        <p className="status" aria-live="polite">
-          {status}
-        </p>
-      </div>
 
-      {songs.length === 0 ? (
-        <p className="empty">Na ten rok nie mamy jeszcze piosenek.</p>
-      ) : (
-        <ol className="cards" data-count={songs.length}>
-          {songs.map((song, i) => (
-            <SongCard
-              key={song.id}
-              song={song}
-              catalog={`SX-${year}/${String(i + 1).padStart(2, "0")}`}
-              style={
-                {
-                  "--i": i,
-                  "--enter": `${Math.max(0, i - burstFrom) * CASCADE_MS}ms`,
-                  "--lose": `${Math.abs(i - savedIndex) * LOSE_STEP_MS}ms`,
-                } as CSSProperties
-              }
-              shown={i < step}
-              current={revealing && i === step - 1}
-              playing={player.playingId === song.id}
-              state={!pickedId ? "open" : pickedId === song.id ? "saved" : "lost"}
-              onPlay={() => {
-                if (revealing) finishReveal();
-                player.toggle(song.id, song.preview);
-              }}
-              onSave={() => save(song.id, song.preview)}
-            />
-          ))}
-        </ol>
-      )}
+        <div className="year-head">
+          <h1 className="year">{year}</h1>
+          <p className="status" aria-live="polite">
+            {status}
+          </p>
+        </div>
+
+        {songs.length === 0 ? (
+          <p className="empty">Na ten rok nie mamy jeszcze piosenek.</p>
+        ) : (
+          <ol className="articles" data-count={songs.length} ref={list}>
+            {songs.map((song, i) => (
+              <SongCard
+                key={song.id}
+                song={song}
+                rubric={rubricFor(i)}
+                style={
+                  {
+                    "--i": i,
+                    "--enter": `${Math.max(0, i - burstFrom) * CASCADE_MS}ms`,
+                    "--lose": `${Math.abs(i - savedIndex) * LOSE_STEP_MS}ms`,
+                  } as CSSProperties
+                }
+                shown={i < step}
+                current={revealing && i === step - 1}
+                playing={player.playingId === song.id}
+                state={!pickedId ? "open" : pickedId === song.id ? "saved" : "lost"}
+                onPlay={() => {
+                  if (revealing) finishReveal();
+                  player.toggle(song.id, song.preview);
+                }}
+                onSave={() => save(song.id, song.preview)}
+              />
+            ))}
+          </ol>
+        )}
+      </article>
 
       <footer className="game-foot">
-        <button className="btn btn-small" onClick={onPrev} disabled={!onPrev}>
-          ← {onPrev ? YEARS[index - 1] : "Początek"}
+        <button
+          className="btn btn-small"
+          onClick={onPrev}
+          disabled={!onPrev}
+          aria-label={onPrev ? `Poprzedni rok: ${YEARS[index - 1]}` : "Początek"}
+        >
+          <span aria-hidden="true">←</span>{" "}
+          <span className="foot-label">{onPrev ? YEARS[index - 1] : "Początek"}</span>
         </button>
-        <ol className="ruler" aria-label="Przejdź do roku">
-          {YEARS.map((y) => (
-            <li key={y}>
-              <button
-                className="ruler-tick"
-                data-saved={Boolean(picks[y])}
-                data-decade={y % 10 === 0}
-                aria-current={y === year ? "true" : undefined}
-                aria-label={`${y}${picks[y] ? ", uratowane" : ""}`}
-                title={String(y)}
-                onClick={() => onJump(y)}
-              />
-            </li>
-          ))}
-        </ol>
+        <YearStrip picks={picks} current={year} onPick={onJump} />
         <button className="btn btn-small btn-primary" onClick={onNext} disabled={!pickedId}>
-          {isLast ? "Moja kaseta" : `${YEARS[index + 1]} →`}
+          {isLast ? "Moja kaseta" : YEARS[index + 1]} <span aria-hidden="true">→</span>
         </button>
       </footer>
     </div>

@@ -19,7 +19,11 @@ export type Settings = {
 
 type Screen = { name: "menu" } | { name: "game"; year: number } | { name: "summary" };
 
-const INFO_ROUTES: Record<string, InfoTopic> = { "#/prywatnosc": "privacy", "#/jak-to-dziala": "about" };
+const INFO_ROUTES: Record<string, InfoTopic> = {
+  "#/prywatnosc": "privacy",
+  "#/jak-to-dziala": "about",
+  "#/regulamin": "terms",
+};
 
 function useHashTopic() {
   const [hash, setHash] = useState(location.hash);

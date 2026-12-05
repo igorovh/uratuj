@@ -81,11 +81,18 @@ export function Menu({ picks, settings, theme, setSettings, onStart, onSummary }
       )}
 
       <footer className="colophon">
-        <nav className="colophon-links" aria-label="Informacje">
-          <a href="#/jak-to-dziala">Jak to działa</a>
-          <a href="#/prywatnosc">Prywatność</a>
-        </nav>
-        <p>Próbki i okładki: Apple Music. Pomysł: saveonegame.com.</p>
+        <p className="colophon-original">
+          To polska wersja <a href="https://saveonegame.com">Save One Game</a>. W oryginale ratujesz gry, filmy, seriale i
+          muzykę z całego świata. Zagraj też tam.
+        </p>
+        <div className="colophon-meta">
+          <nav className="colophon-links" aria-label="Informacje">
+            <a href="#/jak-to-dziala">Jak to działa</a>
+            <a href="#/prywatnosc">Prywatność</a>
+            <a href="#/regulamin">Regulamin</a>
+          </nav>
+          <p>Okładki i próbki: Apple Music.</p>
+        </div>
       </footer>
     </div>
   );

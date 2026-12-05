@@ -134,11 +134,12 @@ async function handleVote(req: Request, server: Bun.Server<unknown>) {
 const SECURITY_HEADERS = {
   "content-security-policy": [
     "default-src 'self'",
+    "script-src 'self' https://umami.igor.ovh",
     "img-src 'self' data: https://*.mzstatic.com",
     "media-src https://*.itunes.apple.com https://*.apple.com",
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self' data:",
-    "connect-src 'self'",
+    "connect-src 'self' https://umami.igor.ovh",
     "frame-ancestors 'none'",
   ].join("; "),
   "referrer-policy": "no-referrer",

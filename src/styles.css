@@ -561,10 +561,8 @@ h3 {
 }
 
 .colophon {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-xs) var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
   padding-top: var(--space-md);
   border-top: var(--rule-hair) solid var(--color-rule);
   font-size: var(--text-sm);
@@ -573,7 +571,21 @@ h3 {
 
 .colophon-links {
   display: flex;
-  gap: var(--space-lg);
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+}
+
+.colophon-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-lg);
+}
+
+.colophon-original {
+  max-width: none;
+  font-size: var(--text-md);
+  color: var(--color-ink);
 }
 
 .colophon a,
@@ -608,7 +620,7 @@ h3 {
 .year-head {
   grid-area: head;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: var(--space-xl);
   padding-block: var(--space-md);
 }
@@ -1438,9 +1450,10 @@ h3 {
     width: min(78%, 20rem);
   }
 
+  /* On narrow screens the year navigation sits on top, where it is seen before the list. */
   .year-sheet {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "head" "spot" "list" "nav";
+    grid-template-areas: "head" "nav" "picker" "spot" "list";
     grid-template-rows: auto;
   }
 
@@ -1460,6 +1473,7 @@ h3 {
 
   .spotlight > .player,
   .spotlight > .spot-full,
+  .spotlight > .reveal-controls,
   .spotlight > .btn {
     grid-column: 1 / -1;
   }
@@ -1470,9 +1484,10 @@ h3 {
   }
 
   .year-sheet > .year-picker {
+    grid-area: picker;
     position: static;
     width: auto;
-    margin-block: var(--space-lg) 0;
+    margin-block: 0 var(--space-md);
   }
 
   .spot-play {
@@ -1482,18 +1497,19 @@ h3 {
 
   .tracklist {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-xl);
+  }
+
+  /* The two halves read as one continuous list. */
+  .side + .side .rows {
+    border-top: 0;
   }
 
   .year-nav {
-    position: sticky;
-    bottom: 0;
-    z-index: var(--z-sticky);
     justify-content: space-between;
-    padding-block: var(--space-sm);
-    margin-top: var(--space-lg);
-    background: var(--color-paper);
-    border-top: var(--rule-hair) solid var(--color-rule-2);
+    align-self: auto;
+    padding-block: 0 var(--space-md);
+    margin-bottom: var(--space-md);
+    border-bottom: var(--rule-hair) solid var(--color-rule-2);
   }
 
   .decade {
@@ -1543,8 +1559,41 @@ h3 {
 
   .year-head {
     flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-sm);
+    align-items: center;
+    gap: var(--space-xs);
+    text-align: center;
+  }
+
+  .spotlight {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .spot-cover {
+    width: min(72vw, 18rem);
+  }
+
+  .spot-text {
+    align-self: auto;
+    justify-items: center;
+  }
+
+  .spot-title {
+    white-space: normal;
+  }
+
+  .reveal-controls,
+  .spot-full {
+    justify-content: center;
+  }
+
+  .spotlight > .player {
+    width: 100%;
+  }
+
+  .spotlight > .btn {
+    justify-self: center;
   }
 
   .status {
@@ -1555,10 +1604,6 @@ h3 {
     font-size: var(--text-lg);
   }
 
-  .spotlight {
-    grid-template-columns: 7rem minmax(0, 1fr);
-  }
-
   .spot-title {
     font-size: var(--text-xl);
   }
@@ -1567,8 +1612,14 @@ h3 {
     width: 4rem;
   }
 
-  .year-nav > .btn:last-child {
+  .year-nav {
+    flex-wrap: nowrap;
+    gap: var(--space-xs);
+  }
+
+  .year-nav > .btn {
     min-width: 0;
+    padding-inline: var(--space-sm);
   }
 
   .tape-row {

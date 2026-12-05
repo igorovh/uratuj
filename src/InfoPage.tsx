@@ -1,6 +1,8 @@
-export type InfoTopic = "privacy" | "about";
+export type InfoTopic = "privacy" | "about" | "terms";
 
 const ISSUES = "https://github.com/igorovh/uratuj/issues";
+const AUTHOR = "https://github.com/igorovh";
+const ORIGINAL = "https://saveonegame.com";
 
 type Props = { topic: InfoTopic; onBack: () => void };
 
@@ -12,7 +14,7 @@ export function InfoPage({ topic, onBack }: Props) {
           Wróć
         </button>
       </header>
-      <main>{topic === "privacy" ? <Privacy /> : <About />}</main>
+      <main>{topic === "privacy" ? <Privacy /> : topic === "terms" ? <Terms /> : <About />}</main>
     </div>
   );
 }
@@ -21,7 +23,15 @@ function Privacy() {
   return (
     <article className="info-body">
       <h1 className="cover-title">Prywatność</h1>
-      <p className="standfirst">Krótko: nie zbieramy o Tobie nic. Nie ma kont, ciasteczek, reklam ani śledzenia.</p>
+      <p className="standfirst">
+        Krótko: nie zbieramy danych, po których da się Cię rozpoznać. Nie ma kont, ciasteczek ani reklam. Liczymy tylko
+        anonimowe odwiedziny.
+      </p>
+
+      <h2>Kto prowadzi stronę</h2>
+      <p>
+        Stronę prowadzi <a href={AUTHOR}>igorovh</a>. Pytania i prośby zgłoś na <a href={ISSUES}>GitHubie</a>.
+      </p>
 
       <h2>Co zostaje w Twojej przeglądarce</h2>
       <p>
@@ -33,25 +43,78 @@ function Privacy() {
       <p>
         Żeby pokazać, ile osób wybrało daną piosenkę, wysyłamy tylko: rok, wybraną piosenkę i losowy numer wygenerowany w
         Twojej przeglądarce. Z tego numeru nie da się ustalić, kim jesteś. Służy tylko do tego, żeby jedna osoba miała
-        jeden głos na rok.
+        jeden głos na rok. Głosy trzymamy, dopóki działa gra.
       </p>
       <p>
-        Adres IP serwer widzi tylko przez chwilę, żeby blokować boty. Nie zapisujemy go.
-      </p>
-
-      <h2>Apple</h2>
-      <p>
-        Okładki i 30-sekundowe próbki ładują się prosto z serwerów Apple Music. Apple widzi wtedy Twój adres IP, jak przy
-        każdej stronie z obrazkiem z ich serwera. Zasady Apple:{" "}
-        <a href="https://www.apple.com/pl/legal/privacy/" rel="noreferrer">
-          apple.com/pl/legal/privacy
-        </a>
-        .
+        Adres IP serwer widzi tylko przez chwilę, żeby blokować boty. Nie zapisujemy go. Robimy to w naszym uzasadnionym
+        interesie: żeby statystyki były uczciwe (art. 6 ust. 1 lit. f RODO).
       </p>
 
-      <h2>Kontakt</h2>
+      <h2>Statystyki odwiedzin</h2>
       <p>
-        Pytania i prośby zgłoś na <a href={ISSUES}>GitHubie</a>.
+        Odwiedziny liczymy narzędziem <a href="https://umami.is" rel="noreferrer">Umami</a> na naszym własnym serwerze. Nie
+        używa ciasteczek i nie zapisuje adresu IP. Zapisuje, którą stronę otwierasz, skąd przychodzisz, jaką masz
+        przeglądarkę, system i urządzenie oraz przybliżoną lokalizację (kraj, region, miasto). Żeby odróżnić odwiedzających,
+        Umami tworzy skrót z adresu IP i przeglądarki, który zmienia się co miesiąc. Jeśli w przeglądarce masz włączone „Do
+        Not Track”, nic nie liczymy. Robimy to w uzasadnionym interesie: żeby wiedzieć, ile osób gra (art. 6 ust. 1 lit. f
+        RODO).
+      </p>
+
+      <h2>Kto jeszcze widzi Twój adres IP</h2>
+      <p>
+        Ruch do strony przechodzi przez Cloudflare, który chroni ją przed atakami i przyspiesza ładowanie. Okładki i
+        30-sekundowe próbki ładują się prosto z serwerów Apple Music. Obie firmy widzą Twój adres IP, jak przy każdej
+        stronie, która z nich korzysta. Ich zasady:{" "}
+        <a href="https://www.cloudflare.com/pl-pl/privacypolicy/" rel="noreferrer">Cloudflare</a> i{" "}
+        <a href="https://www.apple.com/pl/legal/privacy/" rel="noreferrer">Apple</a>.
+      </p>
+      <p>
+        Linki do Spotify, YouTube, Apple Music i Tidala otwierają ich strony. Od tej chwili obowiązują już ich zasady.
+      </p>
+
+      <h2>Twoje prawa</h2>
+      <p>
+        Możesz poprosić o usunięcie swoich głosów. Podaj wtedy losowy numer z pamięci przeglądarki, bo tylko po nim
+        możemy je znaleźć. Jeśli uważasz, że naruszamy Twoją prywatność, możesz złożyć skargę do Prezesa UODO.
+      </p>
+    </article>
+  );
+}
+
+function Terms() {
+  return (
+    <article className="info-body">
+      <h1 className="cover-title">Regulamin</h1>
+      <p className="standfirst">Gra jest darmowa i nie wymaga konta. Kilka zasad poniżej.</p>
+
+      <h2>Czym jest strona</h2>
+      <p>
+        „Uratuj jedną piosenkę” to darmowa gra przeglądarkowa. Prowadzi ją <a href={AUTHOR}>igorovh</a>. Do grania
+        wystarczy aktualna przeglądarka z włączonym JavaScriptem.
+      </p>
+
+      <h2>Zasady</h2>
+      <p>
+        Grasz dla zabawy. Nie wolno zawyżać statystyk botami ani skryptami. Takie głosy możemy usunąć, a ruch zablokować.
+      </p>
+      <p>
+        Gra może się zmieniać, mieć przerwy albo zostać wyłączona. Listę piosenek i statystyki podajemy bez gwarancji, że
+        są kompletne i bezbłędne.
+      </p>
+
+      <h2>Muzyka i znaki towarowe</h2>
+      <p>
+        Okładki i 30-sekundowe próbki udostępnia Apple Music. Prawa do nich mają ich właściciele. Nazwy Spotify, YouTube,
+        Apple Music i Tidal należą do ich właścicieli. Strona nie jest z nimi powiązana.
+      </p>
+      <p>
+        Pomysł pochodzi z <a href={ORIGINAL}>Save One Game</a>. To nieoficjalna, polska wersja, niezwiązana z jej
+        autorami.
+      </p>
+
+      <h2>Zgłoszenia</h2>
+      <p>
+        Błędy, uwagi i reklamacje zgłaszaj na <a href={ISSUES}>GitHubie</a>. Odpowiadamy najszybciej, jak się da.
       </p>
     </article>
   );
@@ -90,6 +153,12 @@ function About() {
       </p>
       <p>
         To nie jest oficjalne notowanie, tylko nasz wybór.
+      </p>
+
+      <h2>Skąd pomysł</h2>
+      <p>
+        Gra to polska wersja <a href={ORIGINAL}>Save One Game</a>. W oryginale ratujesz gry, filmy, seriale i muzykę z
+        całego świata. Zagraj też tam, warto.
       </p>
       <p>
         Brakuje Ci jakiejś piosenki albo rok się nie zgadza? Daj znać na <a href={ISSUES}>GitHubie</a>.

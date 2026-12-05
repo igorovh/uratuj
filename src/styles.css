@@ -13,6 +13,8 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --print-shadow: 4px 4px 0 var(--ink);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --turn: 1;
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   color: var(--ink);
@@ -134,6 +136,9 @@ button:disabled {
   border: 2px solid var(--ink);
   border-radius: 50%;
   background: var(--paper);
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
 .icon-btn svg,
@@ -147,9 +152,17 @@ button:disabled {
   stroke-linejoin: round;
 }
 
+.icon-btn svg {
+  transition: rotate 0.25s var(--ease-out);
+}
+
 .icon-btn:hover {
   background: var(--ink);
   color: var(--paper);
+}
+
+.icon-btn:hover svg {
+  rotate: 90deg;
 }
 
 /* ---------- Menu ---------- */
@@ -179,7 +192,33 @@ button:disabled {
   background:
     radial-gradient(circle, var(--paper) 0 2.2%, var(--red) 2.4% 17%, transparent 17.2%),
     repeating-radial-gradient(circle, #221e1a 0 1.4px, #120f0d 1.6px 3.2px);
-  animation: spin 9s linear infinite;
+  animation:
+    record-in 0.9s var(--ease-out) backwards,
+    spin 9s linear infinite;
+}
+
+.menu > *,
+.summary > * {
+  animation: rise 0.5s var(--ease-out) backwards;
+}
+
+.menu > :nth-child(2),
+.summary > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.menu > :nth-child(3),
+.summary > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.menu > :nth-child(n + 4) {
+  animation-delay: 0.18s;
+}
+
+.poster-red {
+  display: inline-block;
+  animation: misprint 0.7s 0.15s var(--ease-out) backwards;
 }
 
 .editions {
@@ -392,6 +431,7 @@ button:disabled {
   border: 2px solid var(--ink);
   border-radius: 13px;
   background: var(--paper);
+  transition: background 0.15s;
 }
 
 .switch-track::after {
@@ -403,7 +443,9 @@ button:disabled {
   height: 16px;
   border-radius: 50%;
   background: var(--ink);
-  transition: translate 0.15s;
+  transition:
+    translate 0.2s cubic-bezier(0.3, 1.5, 0.5, 1),
+    background 0.15s;
 }
 
 .switch input:checked + .switch-track {
@@ -444,6 +486,7 @@ button:disabled {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  animation: rise 0.4s 0.1s var(--ease-out) backwards;
 }
 
 /* Red ink printed slightly off a black plate, as on cheap poster runs. */
@@ -455,10 +498,8 @@ button:disabled {
   line-height: 0.85;
   color: var(--red);
   text-shadow: 5px 4px 0 rgb(26 23 20 / 0.85);
-}
-
-.year[data-intro="true"] {
-  animation: year-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  view-transition-name: year;
+  animation: year-print 0.8s var(--ease-out);
 }
 
 .status {
@@ -470,6 +511,7 @@ button:disabled {
 .empty {
   text-align: center;
   font-size: 1.2rem;
+  view-transition-name: scene;
 }
 
 .cards {
@@ -479,6 +521,7 @@ button:disabled {
   margin: 0;
   padding: 0;
   list-style: none;
+  view-transition-name: scene;
 }
 
 .card {
@@ -486,19 +529,66 @@ button:disabled {
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-  animation: card-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
   transition:
     opacity 0.3s,
-    filter 0.3s;
+    filter 0.3s,
+    translate 0.3s;
 }
 
 .card-slot {
-  animation: none;
+  animation: slot-in 0.3s calc(var(--i) * 25ms) ease-out backwards;
+}
+
+/* The sleeve rises out of the label below it, as if pulled from an envelope. */
+.card:not(.card-slot) .sleeve {
+  animation: sleeve-out 0.5s var(--enter) var(--ease-out) backwards;
+}
+
+.card:not(.card-slot) {
+  position: relative;
+}
+
+/* The empty slot lingers while the sleeve comes out of it. */
+.card:not(.card-slot)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1;
+  border: 2px dashed var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  animation: slot-out 0.5s var(--enter) ease-in backwards;
+}
+
+.card:not(.card-slot) .card-label,
+.card:not(.card-slot) .save {
+  animation: rise 0.35s calc(var(--enter) + 0.15s) var(--ease-out) backwards;
 }
 
 .card[data-state="lost"] {
   opacity: 0.42;
   filter: grayscale(1);
+  translate: 0 6px;
+}
+
+.game[data-just-saved="true"] .card[data-state="lost"] {
+  animation: lose 0.5s calc(var(--lose) + 0.2s) ease-in backwards;
+}
+
+.game[data-just-saved="true"] .card[data-state="saved"] .sleeve {
+  animation: thud 0.4s 0.15s;
+}
+
+/* Ink bleeding out from under the stamp. */
+.game[data-just-saved="true"] .card[data-state="saved"] .sleeve::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgb(210 35 42 / 0.5), transparent 62%);
+  mix-blend-mode: multiply;
+  opacity: 0;
+  pointer-events: none;
+  animation: ink 0.6s 0.15s ease-out;
 }
 
 .card[data-state="lost"]:hover,
@@ -516,6 +606,13 @@ button:disabled {
   border: 2px solid var(--ink);
   background: var(--ink);
   box-shadow: var(--print-shadow);
+  transition:
+    box-shadow 0.2s,
+    translate 0.12s;
+}
+
+.sleeve:active:not(:disabled) {
+  translate: 2px 2px;
 }
 
 .sleeve img {
@@ -639,11 +736,20 @@ button:disabled {
   font-size: 1.1rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  transition:
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s,
+    translate 0.1s;
 }
 
 .save:hover {
   background: var(--ink);
   color: var(--paper);
+}
+
+.save:active {
+  translate: 0 2px;
 }
 
 .save[aria-pressed="true"] {
@@ -672,7 +778,7 @@ button:disabled {
   translate: -50% -50%;
   rotate: -14deg;
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2 2.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: stamp 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
+  animation: stamp 0.3s ease-in;
 }
 
 .game-foot {
@@ -708,6 +814,11 @@ button:disabled {
   border: 0;
   background: var(--ink-soft);
   opacity: 0.45;
+  transform-origin: bottom;
+  transition:
+    scale 0.15s var(--ease-out),
+    opacity 0.15s,
+    background 0.3s;
 }
 
 .ruler-tick[data-decade="true"] {
@@ -723,10 +834,21 @@ button:disabled {
   height: 30px;
   background: var(--ink);
   opacity: 1;
+  animation: tick-in 0.45s 0.1s var(--ease-out) backwards;
 }
 
 .ruler-tick:hover {
   opacity: 1;
+  scale: 1 1.3;
+}
+
+.ruler-tick[aria-current="true"]:hover {
+  scale: 1;
+}
+
+/* Once a song is saved, the next-year button nudges forward. */
+.game[data-just-saved="true"] .game-foot .btn-primary {
+  animation: nudge 0.6s 0.5s ease-in-out;
 }
 
 /* ---------- Summary ---------- */
@@ -755,6 +877,11 @@ button:disabled {
   min-height: 72px;
   padding: 8px 0;
   border-bottom: 1px solid var(--line);
+  animation: rise 0.4s calc(0.15s + min(var(--i), 30) * 18ms) var(--ease-out) backwards;
+}
+
+.summary > .tracklist {
+  animation: none;
 }
 
 .track-year {
@@ -814,26 +941,181 @@ button:disabled {
   }
 }
 
-@keyframes year-in {
+@keyframes rise {
   from {
     opacity: 0;
-    scale: 1.25;
-    letter-spacing: 0.1em;
+    translate: 0 12px;
   }
 }
 
-@keyframes card-in {
+@keyframes record-in {
+  from {
+    right: -80vw;
+  }
+}
+
+@keyframes misprint {
   from {
     opacity: 0;
-    translate: 0 14px;
+    translate: 14px -8px;
+  }
+}
+
+/* The red and black plates start out of register and lock together. */
+@keyframes year-print {
+  0% {
+    opacity: 0;
+    translate: -18px 0;
+    scale: 1.06;
+    text-shadow: 40px 10px 0 rgb(26 23 20 / 0);
+  }
+  35% {
+    opacity: 1;
+    text-shadow: 26px 8px 0 rgb(26 23 20 / 0.85);
+  }
+  75% {
+    translate: 1px 0;
+    scale: 1;
+    text-shadow: 3px 3px 0 rgb(26 23 20 / 0.85);
+  }
+}
+
+@keyframes slot-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slot-out {
+  from {
+    opacity: 1;
+  }
+}
+
+/* Translate and clip move together, so the cover seems to emerge from a fixed edge. */
+@keyframes sleeve-out {
+  from {
+    translate: 0 100%;
+    clip-path: inset(-8px -8px 100% -8px);
+  }
+  to {
+    translate: 0 0;
+    clip-path: inset(-8px -8px -8px -8px);
+  }
+}
+
+@keyframes lose {
+  from {
+    opacity: 1;
+    filter: grayscale(0);
+    translate: 0 0;
   }
 }
 
 @keyframes stamp {
+  0% {
+    opacity: 0;
+    scale: 2.4;
+    rotate: -4deg;
+  }
+  55% {
+    opacity: 1;
+    scale: 0.94;
+    rotate: -15deg;
+  }
+  80% {
+    scale: 1.03;
+  }
+}
+
+@keyframes thud {
+  20% {
+    translate: 3px 3px;
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  45% {
+    translate: -2px 1px;
+    rotate: -0.8deg;
+  }
+  70% {
+    translate: 1px -1px;
+    rotate: 0.4deg;
+  }
+}
+
+@keyframes ink {
+  15% {
+    opacity: 1;
+    scale: 0.8;
+  }
+  to {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+
+@keyframes tick-in {
+  from {
+    scale: 1 0.4;
+    background: var(--ink-soft);
+  }
+}
+
+@keyframes nudge {
+  30%,
+  70% {
+    translate: 5px 0;
+  }
+  50% {
+    translate: 0 0;
+  }
+}
+
+@keyframes turn-out {
+  to {
+    opacity: 0;
+    translate: calc(var(--turn) * -60px) 10px;
+    rotate: calc(var(--turn) * -2deg);
+  }
+}
+
+@keyframes turn-in {
   from {
     opacity: 0;
-    scale: 1.8;
+    translate: calc(var(--turn) * 60px) 0;
   }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Year change: the old scene slides off like a turned poster, the new year prints itself. */
+:root[data-turn="prev"] {
+  --turn: -1;
+}
+
+::view-transition-old(scene),
+::view-transition-new(scene) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(scene) {
+  animation: turn-out 0.28s ease-in both;
+}
+
+::view-transition-new(scene) {
+  animation: turn-in 0.4s 0.08s var(--ease-out) both;
+}
+
+::view-transition-old(year) {
+  animation: fade-out 0.15s both;
+}
+
+::view-transition-new(year) {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

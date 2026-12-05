@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import type { Picks } from "./App";
 import type { Player } from "./audio";
 import { YEARS, findSong } from "./data";
@@ -54,8 +54,8 @@ export function Summary({ picks, player, onRestart, onJump, onExit }: Props) {
       </div>
 
       <ol className="tracklist">
-        {rows.map(({ year, song }) => (
-          <li key={year} className="track" data-empty={!song}>
+        {rows.map(({ year, song }, i) => (
+          <li key={year} className="track" data-empty={!song} style={{ "--i": i } as CSSProperties}>
             <span className="track-year">{year}</span>
             {song ? (
               <>

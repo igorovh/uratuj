@@ -1,8 +1,10 @@
+import type { CSSProperties } from "react";
 import type { Song } from "./data";
 
 type Props = {
   song: Song;
   catalog: string;
+  style: CSSProperties;
   shown: boolean;
   current: boolean;
   playing: boolean;
@@ -11,10 +13,10 @@ type Props = {
   onSave: () => void;
 };
 
-export function SongCard({ song, catalog, shown, current, playing, state, onPlay, onSave }: Props) {
+export function SongCard({ song, catalog, style, shown, current, playing, state, onPlay, onSave }: Props) {
   if (!shown) {
     return (
-      <li className="card card-slot" aria-hidden="true">
+      <li className="card card-slot" style={style} aria-hidden="true">
         <div className="sleeve sleeve-empty">
           <span className="slot-disc" />
         </div>
@@ -25,7 +27,7 @@ export function SongCard({ song, catalog, shown, current, playing, state, onPlay
 
   const label = `${song.artist}, ${song.title}`;
   return (
-    <li className="card" data-state={state} data-current={current}>
+    <li className="card" style={style} data-state={state} data-current={current}>
       <button
         className="sleeve"
         onClick={onPlay}

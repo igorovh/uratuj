@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import type { Picks, Settings } from "./App";
 import type { Player } from "./audio";
 import { YEARS, findSong, songsFor } from "./data";
@@ -7,6 +8,15 @@ import { SongCard } from "./SongCard";
 const INTRO_MS = 1100;
 const SNIPPET_MS = 6000;
 const FAST_FORWARD_MS = 350;
+const CASCADE_MS = 40;
+const LOSE_STEP_MS = 40;
+
+// Swaps the year inside a view transition; the page turn itself lives in styles.css.
+function turnPage(direction: "next" | "prev", go: () => void) {
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return go();
+  document.documentElement.dataset.turn = direction;
+  document.startViewTransition(() => flushSync(go));
+}
 
 type Props = {
   year: number;
@@ -22,13 +32,19 @@ type Props = {
 };
 
 export function Game(props: Props) {
-  const { year, picks, settings, setSettings, player, onPick, onPrev, onNext, onJump, onExit } = props;
+  const { year, picks, settings, setSettings, player, onPick, onExit } = props;
+  const onNext = () => turnPage("next", props.onNext);
+  const onPrev = props.onPrev && (() => turnPage("prev", props.onPrev!));
+  const onJump = (y: number) => turnPage(y < year ? "prev" : "next", () => props.onJump(y));
   const songs = useMemo(() => songsFor(year, settings.perYear), [year, settings.perYear]);
   const pickedId = picks[year];
   const picked = pickedId ? findSong(pickedId) : undefined;
 
   // step 0 is the year intro, step n reveals card n, step songs.length + 1 means every card is out.
   const [step, setStep] = useState(() => (settings.fast || pickedId ? songs.length + 1 : 0));
+  // Cards from this index on appear together (fast mode, skip, save), so they enter in a cascade.
+  const [burstFrom, setBurstFrom] = useState(() => (step === 0 ? songs.length : 0));
+  const [savedHere, setSavedHere] = useState(false);
   const [paused, setPaused] = useState(false);
   const [holding, setHolding] = useState(false);
   // The timer reads the player through a ref so playback state changes don't restart the snippet.
@@ -52,6 +68,7 @@ export function Game(props: Props) {
   }, [step, revealing, paused, holding, songs]);
 
   const finishReveal = () => {
+    if (revealing) setBurstFrom(step);
     setStep(songs.length + 1);
     setPaused(false);
   };
@@ -86,6 +103,7 @@ export function Game(props: Props) {
 
   const save = (id: string, preview: string | null) => {
     onPick(id);
+    setSavedHere(true);
     finishReveal();
     player.play(id, preview);
   };
@@ -97,10 +115,12 @@ export function Game(props: Props) {
       : revealing
         ? `${paused ? "Pauza" : "Słuchasz"}: ${step} z ${songs.length}. Spacja zatrzymuje, przytrzymanie myszki przewija.`
         : "Którą ratujesz? Kliknij okładkę, żeby posłuchać jeszcze raz.";
+  const savedIndex = songs.findIndex((s) => s.id === pickedId);
 
   return (
     <div
       className="page game"
+      data-just-saved={savedHere}
       onPointerDown={(e) => {
         if (e.button === 0 && revealing && !(e.target as HTMLElement).closest("button, input, label")) {
           setHolding(true);
@@ -153,7 +173,7 @@ export function Game(props: Props) {
         <p className="year-count">
           Rok {index + 1} z {YEARS.length}
         </p>
-        <h1 className="year" data-intro={step === 0}>
+        <h1 className="year">
           {year}
         </h1>
         <p className="status" aria-live="polite">
@@ -170,6 +190,13 @@ export function Game(props: Props) {
               key={song.id}
               song={song}
               catalog={`SX-${year}/${String(i + 1).padStart(2, "0")}`}
+              style={
+                {
+                  "--i": i,
+                  "--enter": `${Math.max(0, i - burstFrom) * CASCADE_MS}ms`,
+                  "--lose": `${Math.abs(i - savedIndex) * LOSE_STEP_MS}ms`,
+                } as CSSProperties
+              }
               shown={i < step}
               current={revealing && i === step - 1}
               playing={player.playingId === song.id}

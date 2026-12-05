@@ -11,8 +11,8 @@ import { ThemeToggle } from "./ThemeToggle";
 import type { YearStats } from "./votes";
 
 const INTRO_MS = 1100;
-const SNIPPET_MS = 6000;
-const FAST_FORWARD_MS = 350;
+// Songs without a preview, or a preview the browser refused to autoplay, still move on.
+const NO_AUDIO_MS = 6000;
 const CASCADE_MS = 40;
 
 // Swaps the year inside a view transition; the page turn itself lives in styles.css.
@@ -55,7 +55,6 @@ export function Game(props: Props) {
   const [burstFrom, setBurstFrom] = useState(() => (step === 0 ? songs.length : 0));
   const [savedHere, setSavedHere] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [holding, setHolding] = useState(false);
   const [focusId, setFocusId] = useState<string | null>(null);
   const [choosingYear, setChoosingYear] = useState(false);
   // The timer reads the player through a ref so playback state changes don't restart the snippet.
@@ -65,26 +64,57 @@ export function Game(props: Props) {
   const index = YEARS.indexOf(year);
   const isLast = index === YEARS.length - 1;
 
+  const advance = (from: number) => {
+    const next = from + 1;
+    setStep(next);
+    const song = songs[next - 1];
+    if (song) {
+      setFocusId(song.id);
+      playerRef.current.play(song.id, song.preview);
+    } else playerRef.current.stop();
+  };
+  const advanceRef = useRef(advance);
+  advanceRef.current = advance;
+
+  // Each song plays its whole preview, and the next one starts as soon as it ends.
   useEffect(() => {
     if (!revealing || paused) return;
-    const delay = step === 0 ? INTRO_MS : holding ? FAST_FORWARD_MS : SNIPPET_MS;
-    const timer = setTimeout(() => {
-      const next = step + 1;
-      setStep(next);
-      const song = songs[next - 1];
-      if (song) {
-        setFocusId(song.id);
-        playerRef.current.play(song.id, song.preview);
-      }
-      else playerRef.current.stop();
-    }, delay);
-    return () => clearTimeout(timer);
-  }, [step, revealing, paused, holding, songs]);
+    if (step === 0) {
+      const timer = setTimeout(() => advanceRef.current(0), INTRO_MS);
+      return () => clearTimeout(timer);
+    }
+    const onEnded = () => advanceRef.current(step);
+    const el = playerRef.current.element;
+    el.addEventListener("ended", onEnded);
+    // A preview paused by the listener waits; one the browser never started moves on.
+    const fallback = setTimeout(() => {
+      if (!songs[step - 1]?.preview || (el.paused && el.currentTime === 0)) onEnded();
+    }, NO_AUDIO_MS);
+    return () => {
+      el.removeEventListener("ended", onEnded);
+      clearTimeout(fallback);
+    };
+  }, [step, revealing, paused, songs]);
 
   const finishReveal = () => {
     if (revealing) setBurstFrom(step);
     setStep(songs.length + 1);
     setPaused(false);
+  };
+
+  // Reveals every song up to `n` at once and plays song `n`; the timer carries on from there.
+  const jumpTo = (n: number) => {
+    const song = songs[n - 1];
+    if (!song) {
+      finishReveal();
+      player.stop();
+      return;
+    }
+    setBurstFrom(step);
+    setStep(n);
+    setPaused(false);
+    setFocusId(song.id);
+    player.play(song.id, song.preview);
   };
 
   const togglePause = () => {
@@ -133,27 +163,48 @@ export function Game(props: Props) {
     : step === 0
       ? "Za chwilę pierwsza piosenka."
       : revealing
-        ? `${paused ? "Pauza" : "Słuchasz"}: ${step} z ${songs.length}. Spacja zatrzymuje, przytrzymanie myszki przewija.`
+        ? `${paused ? "Pauza" : "Słuchasz"}: ${step} z ${songs.length}.`
         : "Którą ratujesz? Kliknij okładkę, żeby posłuchać jeszcze raz.";
   const focus =
     songs.find((s) => s.id === focusId) ?? picked ?? (step >= 1 ? songs[revealing ? step - 1 : 0] : undefined);
   const focusPlaying = Boolean(focus) && player.playingId === focus?.id;
+  const focusIndex = focus ? songs.indexOf(focus) : -1;
+
+  const playAt = (i: number) => {
+    setFocusId(songs[i].id);
+    player.play(songs[i].id, songs[i].preview);
+  };
+
+  // Next reveals a hidden song; otherwise both directions just play a revealed one and hold the reveal.
+  const goNext = () => {
+    const i = focusIndex + 1;
+    if (i >= songs.length) return;
+    if (revealing && i >= step) return jumpTo(i + 1);
+    if (revealing) {
+        setPaused(true);
+    }
+    playAt(i);
+  };
+
+  const goPrev = () => {
+    const i = focusIndex - 1;
+    if (i < 0) return;
+    if (revealing) {
+        setPaused(true);
+    }
+    playAt(i);
+  };
+
+  const onPlayPause = () => {
+    if (!revealing && !player.loadedId && focus) return playAt(focusIndex);
+    togglePause();
+  };
+  const showPause = revealing ? !paused : focusPlaying;
   const half = Math.ceil(songs.length / 2);
   const sides = [songs.slice(0, half), songs.slice(half)];
 
   return (
-    <div
-      className="page game"
-      data-just-saved={savedHere}
-      onPointerDown={(e) => {
-        if (e.button === 0 && revealing && !(e.target as HTMLElement).closest("button, input, label")) {
-          setHolding(true);
-        }
-      }}
-      onPointerUp={() => setHolding(false)}
-      onPointerCancel={() => setHolding(false)}
-      onPointerLeave={() => setHolding(false)}
-    >
+    <div className="page game" data-just-saved={savedHere}>
       <header className="topbar">
         <button type="button" className="btn btn-text" onClick={onExit}>
           Menu
@@ -185,9 +236,11 @@ export function Game(props: Props) {
       <main className="year-sheet">
         <div className="year-head">
           <h1 className="year">{year}</h1>
-          <p className="status" aria-live="polite">
-            {status}
-          </p>
+          <div className="head-text">
+            <p className="status" aria-live="polite">
+              {status}
+            </p>
+          </div>
         </div>
 
         <section className="spotlight" aria-label="Wybrana piosenka">
@@ -219,6 +272,52 @@ export function Game(props: Props) {
                   <p className="spot-share">
                     Uratowało ją <span className="num">{Math.round(share(focus.id)! * 100)}%</span> osób.
                   </p>
+                )}
+              </div>
+              <div className="reveal-controls" role="group" aria-label="Sterowanie piosenkami">
+                <button
+                  type="button"
+                  className="btn btn-icon"
+                  onClick={goPrev}
+                  disabled={focusIndex <= 0}
+                  aria-label="Poprzednia piosenka"
+                  title="Poprzednia piosenka"
+                >
+                  <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 4L9 12l10 8zM5 4h3v16H5z" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-icon"
+                  onClick={onPlayPause}
+                  aria-label={showPause ? "Pauza" : "Odtwórz"}
+                  title={showPause ? "Pauza" : "Odtwórz"}
+                >
+                  <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    {showPause ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M7 4l13 8-13 8z" />}
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-icon"
+                  onClick={goNext}
+                  disabled={focusIndex >= songs.length - 1}
+                  aria-label="Następna piosenka"
+                  title="Następna piosenka"
+                >
+                  <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 4l10 8-10 8zM16 4h3v16h-3z" />
+                  </svg>
+                </button>
+                {revealing && (
+                  <button
+                    type="button"
+                    className="btn btn-text"
+                    onClick={finishReveal}
+                  >
+                    Pokaż wszystkie
+                  </button>
                 )}
               </div>
               <PlayerBar
@@ -258,10 +357,7 @@ export function Game(props: Props) {
         ) : (
           <div className="tracklist">
             {sides.map((side, s) => (
-              <section key={s} className="side" aria-labelledby={`side-${s}`}>
-                <h3 className="side-name" id={`side-${s}`}>
-                  {s === 0 ? "Strona A" : "Strona B"}
-                </h3>
+              <section key={s} className="side" aria-label={s === 0 ? "Piosenki 1–8" : "Piosenki 9–16"}>
                 <ol className="rows" start={s * half + 1}>
                   {side.map((song, j) => {
                     const i = s * half + j;
@@ -278,10 +374,12 @@ export function Game(props: Props) {
                         share={share(song.id)}
                         state={!pickedId ? "open" : pickedId === song.id ? "saved" : "lost"}
                         onPlay={() => {
-                          if (revealing) finishReveal();
+                          // Listening again mid-reveal pauses the reveal instead of skipping to the end.
+                          if (revealing) setPaused(true);
                           setFocusId(song.id);
                           if (song.preview) player.toggle(song.id, song.preview);
                         }}
+                        onReveal={() => jumpTo(i + 1)}
                       />
                     );
                   })}

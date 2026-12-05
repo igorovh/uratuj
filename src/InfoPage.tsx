@@ -69,8 +69,8 @@ function About() {
         przepada. Wybór możesz zmienić: wróć do roku i uratuj inną.
       </p>
       <p>
-        Spacja zatrzymuje muzykę, przytrzymanie myszki przyspiesza odsłanianie, a szybki tryb pokazuje wszystkie piosenki
-        od razu.
+        Piosenki odsłaniają się po kolei. Możesz je zatrzymać, przejść do następnej albo kliknąć dowolną, także
+        nieodkrytą. Szybki tryb pokazuje wszystkie od razu.
       </p>
 
       <h2>Statystyki</h2>

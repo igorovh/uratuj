@@ -13,15 +13,28 @@ type Props = {
   share: number | null;
   state: "open" | "saved" | "lost";
   onPlay: () => void;
+  onReveal: () => void;
 };
 
-export function SongRow({ song, number, style, shown, current, focused, playing, share, state, onPlay }: Props) {
+export function SongRow(props: Props) {
+  const { song, number, style, shown, current, focused, playing, share, state, onPlay, onReveal } = props;
   if (!shown) {
     return (
-      <li className="row row-hidden" style={style} aria-hidden="true">
-        <span className="row-num num">{number}</span>
-        <span className="row-thumb" />
-        <span className="row-blank" />
+      <li className="row row-hidden" style={style}>
+        <button type="button" className="row-btn" onClick={onReveal} aria-label={`Odsłoń piosenkę ${number}`}>
+          <span className="row-num num" aria-hidden="true">
+            {number}
+          </span>
+          <span className="row-thumb" aria-hidden="true" />
+          {/* Placeholder bars stand in for the title and artist; widths vary so rows don't look stamped. */}
+          <span className="row-text row-mock" aria-hidden="true">
+            <span className="mock" style={{ "--w": `${45 + ((number * 37) % 40)}%` } as CSSProperties} />
+            <span className="mock mock-sub" style={{ "--w": `${25 + ((number * 53) % 25)}%` } as CSSProperties} />
+          </span>
+          <span className="row-blank" aria-hidden="true">
+            Odsłoń
+          </span>
+        </button>
       </li>
     );
   }

@@ -3,15 +3,84 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Uratuj jedną piosenkę</title>
+    <title>Uratuj jedną piosenkę – gra z polskimi przebojami 1980–2025</title>
     <meta
       name="description"
-      content="Z każdego roku od 1980 do 2025 uratuj jedną polską piosenkę. Reszta przepada."
+      content="Gra muzyczna z polskimi piosenkami. Z każdego roku 1980–2025 posłuchaj 16 przebojów lat 80., 90. i nowszych, uratuj jedną i zobacz, co wybrali inni."
     />
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="canonical" href="https://uratuj.igor.ovh/" />
+    <meta name="theme-color" content="#f7f5f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f0d08" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="Uratuj jedną piosenkę" />
+    <meta property="og:title" content="Uratuj jedną piosenkę – polskie przeboje 1980–2025" />
+    <meta
+      property="og:description"
+      content="Z każdego roku słuchasz 16 polskich przebojów i ratujesz tylko jeden. Sprawdź, co wybrali inni gracze, i złóż swoją kasetę."
+    />
+    <meta property="og:url" content="https://uratuj.igor.ovh/" />
+    <meta property="og:image" content="https://uratuj.igor.ovh/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Płyta winylowa i napis „Uratuj jedną piosenkę. Polskie przeboje 1980–2025”" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Uratuj jedną piosenkę – polskie przeboje 1980–2025" />
+    <meta
+      name="twitter:description"
+      content="Z każdego roku słuchasz 16 polskich przebojów i ratujesz tylko jeden. Sprawdź, co wybrali inni gracze, i złóż swoją kasetę."
+    />
+    <meta name="twitter:image" content="https://uratuj.igor.ovh/og-image.png" />
+    <meta name="twitter:image:alt" content="Płyta winylowa i napis „Uratuj jedną piosenkę. Polskie przeboje 1980–2025”" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://uratuj.igor.ovh/#website",
+            "url": "https://uratuj.igor.ovh/",
+            "name": "Uratuj jedną piosenkę",
+            "inLanguage": "pl"
+          },
+          {
+            "@type": "VideoGame",
+            "@id": "https://uratuj.igor.ovh/#game",
+            "name": "Uratuj jedną piosenkę",
+            "url": "https://uratuj.igor.ovh/",
+            "description": "Przeglądarkowa gra muzyczna z polskimi przebojami. Z każdego roku od 1980 do 2025 słuchasz 16 piosenek i ratujesz jedną, a na koniec dostajesz swoją kasetę.",
+            "inLanguage": "pl",
+            "genre": ["Gra muzyczna", "Quiz"],
+            "gamePlatform": "Przeglądarka internetowa",
+            "applicationCategory": "Game",
+            "operatingSystem": "Dowolny",
+            "image": "https://uratuj.igor.ovh/og-image.png",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+            "isPartOf": { "@id": "https://uratuj.igor.ovh/#website" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Uratuj jedną piosenkę</h1>
+      <p>
+        Gra muzyczna z polskimi przebojami z lat 1980–2025. Z każdego roku słuchasz 16 polskich piosenek i ratujesz
+        jedną. Widzisz, jaki procent graczy wybrał każdą piosenkę, a na koniec dostajesz podsumowanie „Moja kaseta”.
+      </p>
+      <p>Do gry potrzebny jest JavaScript. Włącz go w przeglądarce.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -30,7 +30,7 @@ export function Summary({ picks, stats, player, volume, onVolume, onRestart, onJ
       .filter((r) => r.song)
       .map((r) => `${r.year}: ${r.song!.artist}, ${r.song!.title}`)
       .join("\n");
-    await navigator.clipboard.writeText(`Moja kaseta: uratowane polskie piosenki\n\n${text}`);
+    await navigator.clipboard.writeText(`Moja kaseta z uratuj.igor.ovh\n\n${text}\n\nTwoja kolej: https://uratuj.igor.ovh`);
     setCopied(true);
   };
 

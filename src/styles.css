@@ -37,7 +37,6 @@ h3 {
 .edition,
 .folio,
 .switch,
-.side-name,
 .tag,
 .year-cell,
 .player-time,
@@ -619,6 +618,30 @@ h3 {
   line-height: 0.82;
 }
 
+.head-text {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.reveal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.btn-icon {
+  width: var(--control);
+  padding: 0;
+}
+
+.reveal-controls .icon {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
 .status {
   max-width: 44ch;
   font-size: var(--text-lg);
@@ -638,7 +661,7 @@ h3 {
 .spot-cover {
   position: relative;
   display: block;
-  width: min(100%, calc(100dvh - 420px));
+  width: min(100%, calc(100dvh - 472px));
   min-width: 12rem;
   aspect-ratio: 1;
   padding: 0;
@@ -751,19 +774,11 @@ h3 {
   min-width: 0;
 }
 
-.side-name {
-  max-width: none;
-  padding-bottom: var(--space-xs);
-  border-bottom: var(--rule-hair) solid var(--color-rule-2);
-  font-size: var(--text-sm);
-  line-height: 1.2;
-  color: var(--color-muted);
-}
-
 .rows {
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: var(--rule-hair) solid var(--color-rule-2);
 }
 
 .row {
@@ -775,8 +790,34 @@ h3 {
   animation: none;
 }
 
-.row-btn,
-.row-hidden {
+.row-blank {
+  color: transparent;
+  font-size: var(--text-sm);
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.row-mock {
+  gap: var(--space-xs);
+}
+
+.mock {
+  display: block;
+  width: var(--w);
+  height: 11px;
+  background: var(--color-paper-3);
+}
+
+.mock-sub {
+  height: 8px;
+  background: var(--color-paper-2);
+}
+
+.row-hidden .row-btn:hover .row-blank,
+.row-hidden .row-btn:focus-visible .row-blank {
+  color: var(--color-muted);
+}
+
+.row-btn {
   display: grid;
   grid-template-columns: 1.75rem 44px minmax(0, 1fr) auto auto;
   align-items: center;

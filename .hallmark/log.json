@@ -1,0 +1,29 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "editorial",
+  "axes": "light/display-condensed/chromatic-green",
+  "hero": "none (app); cover: title left, 3D record right",
+  "nav": "masthead bar over heavy ink rule",
+  "footer": "colophon line",
+  "imagery": "album covers from data",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "spotlight+tracklist A/B",
+  "sections": [
+   "cover",
+   "game: year head, spotlight, side A, side B, year nav",
+   "summary: decades as tape rows",
+   "info"
+  ],
+  "signature": "the year as an LP: 3D record on the cover, side A and B tracklist",
+  "waived": [
+   "80"
+  ],
+  "prompt": "Uratuj jedna piosenke: save one Polish song per year 1980-2025, editorial",
+  "date": "2026-12-05"
+ }
+]

@@ -3,6 +3,7 @@ import type { Picks, Settings } from "./App";
 import { FIRST_YEAR, LAST_YEAR, YEARS } from "./data";
 import { YearGrid } from "./YearGrid";
 import { ThemeToggle } from "./ThemeToggle";
+import { Record } from "./Record";
 
 const EDITIONS = [
   { label: "Piosenki", ready: true },
@@ -27,53 +28,60 @@ export function Menu({ picks, settings, theme, setSettings, onStart, onSummary }
 
   return (
     <div className="page menu">
-      <div className="menu-top">
-      <nav className="editions" aria-label="Co ratujesz">
-        {EDITIONS.map((e) => (
-          <button
-            key={e.label}
-            className="edition"
-            aria-pressed={e.ready}
-            disabled={!e.ready}
-            title={e.ready ? undefined : "Wkrótce"}
-          >
-            {e.label}
-            {!e.ready && <span className="edition-soon">wkrótce</span>}
-          </button>
-        ))}
-      </nav>
+      <header className="topbar">
+        <nav className="editions" aria-label="Co ratujesz">
+          {EDITIONS.map((e) => (
+            <button
+              key={e.label}
+              type="button"
+              className="edition"
+              aria-pressed={e.ready}
+              disabled={!e.ready}
+              title={e.ready ? undefined : "Wkrótce"}
+            >
+              {e.label}
+              {!e.ready && <span className="edition-soon">wkrótce</span>}
+            </button>
+          ))}
+        </nav>
         <ThemeToggle theme={theme} onChange={(t) => setSettings({ ...settings, theme: t })} />
-      </div>
-
-      <header className="poster">
-        <p className="poster-kicker">
-          Polskie przeboje {FIRST_YEAR}–{LAST_YEAR}
-        </p>
-        <h1 className="poster-title">
-          Uratuj <span className="poster-red">jedną</span> piosenkę
-        </h1>
-        <p className="poster-lede">
-          Z każdego roku ocalisz tylko jedną. Posłuchaj, wybierz, a reszta przepada.
-        </p>
       </header>
 
-      <div className="menu-actions">
-        <button className="btn btn-primary" onClick={() => onStart(nextYear ?? FIRST_YEAR)}>
-          {saved === 0 ? "Zaczynamy" : nextYear ? `Graj dalej od ${nextYear}` : "Zagraj jeszcze raz"}
-        </button>
-        <button className="btn" aria-expanded={choosingYear} onClick={() => setChoosingYear((v) => !v)}>
-          Wybierz rok
-        </button>
-        <button className="btn" onClick={onSummary} disabled={saved === 0}>
-          Moja kaseta <span className="btn-count">{saved}/{YEARS.length}</span>
-        </button>
-      </div>
+      <main className="cover">
+        <div className="cover-text">
+          <h1 className="cover-title">Uratuj jedną piosenkę</h1>
+          <p className="standfirst">
+            Polskie przeboje z lat {FIRST_YEAR} do {LAST_YEAR}. Z każdego roku ocalisz tylko jedną. Posłuchaj,
+            wybierz, a reszta przepada.
+          </p>
+          <div className="actions">
+            <button type="button" className="btn btn-primary" onClick={() => onStart(nextYear ?? FIRST_YEAR)}>
+              {saved === 0 ? "Zaczynamy" : nextYear ? `Graj dalej od ${nextYear}` : "Zagraj jeszcze raz"}
+            </button>
+            <button
+              type="button"
+              className="btn"
+              aria-expanded={choosingYear}
+              onClick={() => setChoosingYear((v) => !v)}
+            >
+              Wybierz rok
+            </button>
+            <button type="button" className="btn btn-text" onClick={onSummary} disabled={saved === 0}>
+              Moja kaseta <span className="btn-count">{saved} z {YEARS.length}</span>
+            </button>
+          </div>
+        </div>
+        <Record year={nextYear ?? FIRST_YEAR} />
+      </main>
 
-      {choosingYear && <YearGrid picks={picks} onPick={onStart} />}
+      {choosingYear && (
+        <section className="year-picker" aria-label="Wybierz rok">
+          <YearGrid picks={picks} onPick={onStart} />
+        </section>
+      )}
 
-
-      <footer className="credits">
-        <nav className="credits-links" aria-label="Informacje">
+      <footer className="colophon">
+        <nav className="colophon-links" aria-label="Informacje">
           <a href="#/jak-to-dziala">Jak to działa</a>
           <a href="#/prywatnosc">Prywatność</a>
         </nav>

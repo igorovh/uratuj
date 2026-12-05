@@ -3,7 +3,9 @@ import { flushSync } from "react-dom";
 import type { Picks, Settings } from "./App";
 import type { Player } from "./audio";
 import { YEARS, findSong, songsFor } from "./data";
-import { SongCard } from "./SongCard";
+import { SongRow } from "./SongCard";
+import { YearGrid } from "./YearGrid";
+import { StreamingLinks } from "./Streaming";
 import { PlayerBar } from "./PlayerBar";
 import { ThemeToggle } from "./ThemeToggle";
 import type { YearStats } from "./votes";
@@ -12,7 +14,6 @@ const INTRO_MS = 1100;
 const SNIPPET_MS = 6000;
 const FAST_FORWARD_MS = 350;
 const CASCADE_MS = 40;
-const LOSE_STEP_MS = 40;
 
 // Swaps the year inside a view transition; the page turn itself lives in styles.css.
 function turnPage(direction: "next" | "prev", go: () => void) {
@@ -55,6 +56,8 @@ export function Game(props: Props) {
   const [savedHere, setSavedHere] = useState(false);
   const [paused, setPaused] = useState(false);
   const [holding, setHolding] = useState(false);
+  const [focusId, setFocusId] = useState<string | null>(null);
+  const [choosingYear, setChoosingYear] = useState(false);
   // The timer reads the player through a ref so playback state changes don't restart the snippet.
   const playerRef = useRef(player);
   playerRef.current = player;
@@ -69,7 +72,10 @@ export function Game(props: Props) {
       const next = step + 1;
       setStep(next);
       const song = songs[next - 1];
-      if (song) playerRef.current.play(song.id, song.preview);
+      if (song) {
+        setFocusId(song.id);
+        playerRef.current.play(song.id, song.preview);
+      }
       else playerRef.current.stop();
     }, delay);
     return () => clearTimeout(timer);
@@ -99,7 +105,7 @@ export function Game(props: Props) {
       if (e.code === "Space") {
         e.preventDefault();
         togglePause();
-      } else if (e.key === "ArrowRight" && pickedId) {
+      } else if (e.key === "ArrowRight") {
         onNext();
       } else if (e.key === "ArrowLeft" && onPrev) {
         onPrev();
@@ -111,6 +117,7 @@ export function Game(props: Props) {
 
   const save = (id: string, preview: string | null) => {
     onPick(id);
+    setFocusId(id);
     setSavedHere(true);
     finishReveal();
     player.play(id, preview);
@@ -128,7 +135,11 @@ export function Game(props: Props) {
       : revealing
         ? `${paused ? "Pauza" : "Słuchasz"}: ${step} z ${songs.length}. Spacja zatrzymuje, przytrzymanie myszki przewija.`
         : "Którą ratujesz? Kliknij okładkę, żeby posłuchać jeszcze raz.";
-  const savedIndex = songs.findIndex((s) => s.id === pickedId);
+  const focus =
+    songs.find((s) => s.id === focusId) ?? picked ?? (step >= 1 ? songs[revealing ? step - 1 : 0] : undefined);
+  const focusPlaying = Boolean(focus) && player.playingId === focus?.id;
+  const half = Math.ceil(songs.length / 2);
+  const sides = [songs.slice(0, half), songs.slice(half)];
 
   return (
     <div
@@ -143,102 +154,182 @@ export function Game(props: Props) {
       onPointerCancel={() => setHolding(false)}
       onPointerLeave={() => setHolding(false)}
     >
-      <header className="game-bar">
-        <button className="icon-btn" onClick={onExit} aria-label="Wróć do menu" title="Menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
+      <header className="topbar">
+        <button type="button" className="btn btn-text" onClick={onExit}>
+          Menu
         </button>
-        <PlayerBar
-          player={player}
-          volume={settings.volume}
-          onVolume={(volume) => setSettings({ ...settings, volume })}
-        />
-        <label className="switch">
-          <input
-            type="checkbox"
-            role="switch"
-            checked={settings.fast}
-            onChange={(e) => {
-              setSettings({ ...settings, fast: e.target.checked });
-              if (e.target.checked && revealing) {
-                finishReveal();
-                player.stop();
-              }
-            }}
-          />
-          <span className="switch-track" aria-hidden="true" />
-          Szybki tryb
-        </label>
-        <ThemeToggle theme={theme} onChange={(t) => setSettings({ ...settings, theme: t })} />
-      </header>
-
-      <div className="year-head">
-        <p className="year-count">
+        <p className="folio">
           Rok {index + 1} z {YEARS.length}
         </p>
-        <h1 className="year">
-          {year}
-        </h1>
-        <p className="status" aria-live="polite">
-          {status}
-        </p>
-      </div>
-
-      {songs.length === 0 ? (
-        <p className="empty">Na ten rok nie mamy jeszcze piosenek.</p>
-      ) : (
-        <ol className="cards" data-count={songs.length}>
-          {songs.map((song, i) => (
-            <SongCard
-              key={song.id}
-              song={song}
-              catalog={`SX-${year}/${String(i + 1).padStart(2, "0")}`}
-              style={
-                {
-                  "--i": i,
-                  "--enter": `${Math.max(0, i - burstFrom) * CASCADE_MS}ms`,
-                  "--lose": `${Math.abs(i - savedIndex) * LOSE_STEP_MS}ms`,
-                } as CSSProperties
-              }
-              shown={i < step}
-              current={revealing && i === step - 1}
-              playing={player.playingId === song.id}
-              share={share(song.id)}
-              state={!pickedId ? "open" : pickedId === song.id ? "saved" : "lost"}
-              onPlay={() => {
-                if (revealing) finishReveal();
-                player.toggle(song.id, song.preview);
+        <div className="topbar-end">
+          <label className="switch">
+            <input
+              type="checkbox"
+              role="switch"
+              checked={settings.fast}
+              onChange={(e) => {
+                setSettings({ ...settings, fast: e.target.checked });
+                if (e.target.checked && revealing) {
+                  finishReveal();
+                  player.stop();
+                }
               }}
-              onSave={() => save(song.id, song.preview)}
             />
-          ))}
-        </ol>
-      )}
+            <span className="switch-track" aria-hidden="true" />
+            Szybki tryb
+          </label>
+          <ThemeToggle theme={theme} onChange={(t) => setSettings({ ...settings, theme: t })} />
+        </div>
+      </header>
 
-      <footer className="game-foot">
-        <button className="btn btn-small" onClick={onPrev} disabled={!onPrev}>
-          ← {onPrev ? YEARS[index - 1] : "Początek"}
-        </button>
-        <ol className="ruler" aria-label="Przejdź do roku">
-          {YEARS.map((y) => (
-            <li key={y}>
+      <main className="year-sheet">
+        <div className="year-head">
+          <h1 className="year">{year}</h1>
+          <p className="status" aria-live="polite">
+            {status}
+          </p>
+        </div>
+
+        <section className="spotlight" aria-label="Wybrana piosenka">
+          {focus ? (
+            <>
               <button
-                className="ruler-tick"
-                data-saved={Boolean(picks[y])}
-                data-decade={y % 10 === 0}
-                aria-current={y === year ? "true" : undefined}
-                aria-label={`${y}${picks[y] ? ", uratowane" : ""}`}
-                title={String(y)}
-                onClick={() => onJump(y)}
+                type="button"
+                className="spot-cover"
+                onClick={() => player.toggle(focus.id, focus.preview)}
+                aria-pressed={focusPlaying}
+                aria-label={`${focusPlaying ? "Zatrzymaj" : "Posłuchaj"}: ${focus.artist}, ${focus.title}`}
+                disabled={!focus.preview}
+              >
+                {focus.art ? (
+                  <img src={focus.art} alt="" width={600} height={600} fetchPriority="high" />
+                ) : (
+                  <span className="spot-fallback">{focus.artist}</span>
+                )}
+                <span className="spot-play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    {focusPlaying ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M7 4l13 8-13 8z" />}
+                  </svg>
+                </span>
+              </button>
+              <div className="spot-text">
+                <h2 className="spot-title">{focus.title}</h2>
+                <p className="spot-artist">{focus.artist}</p>
+                {showShares && (
+                  <p className="spot-share">
+                    Uratowało ją <span className="num">{Math.round(share(focus.id)! * 100)}%</span> osób.
+                  </p>
+                )}
+              </div>
+              <PlayerBar
+                player={player}
+                volume={settings.volume}
+                onVolume={(volume) => setSettings({ ...settings, volume })}
+                variant="spot"
               />
-            </li>
-          ))}
-        </ol>
-        <button className="btn btn-small btn-primary" onClick={onNext} disabled={!pickedId}>
-          {isLast ? "Moja kaseta" : `${YEARS[index + 1]} →`}
-        </button>
-      </footer>
+              <div className="spot-full">
+                <span>Cała piosenka</span>
+                <StreamingLinks song={focus} />
+              </div>
+              {focus.id === pickedId ? (
+                <button type="button" className="btn btn-saved" aria-pressed="true" disabled>
+                  Uratowana
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className={pickedId ? "btn" : "btn btn-primary"}
+                  aria-label={`Uratuj: ${focus.artist}, ${focus.title}`}
+                  onClick={() => save(focus.id, focus.preview)}
+                >
+                  {pickedId ? "Uratuj tę zamiast" : "Uratuj tę piosenkę"}
+                </button>
+              )}
+            </>
+          ) : (
+            <div className="spot-cover spot-waiting">
+              <span>Piosenka 1 z {songs.length}</span>
+            </div>
+          )}
+        </section>
+
+        {songs.length === 0 ? (
+          <p className="empty">Na ten rok nie mamy jeszcze piosenek.</p>
+        ) : (
+          <div className="tracklist">
+            {sides.map((side, s) => (
+              <section key={s} className="side" aria-labelledby={`side-${s}`}>
+                <h3 className="side-name" id={`side-${s}`}>
+                  {s === 0 ? "Strona A" : "Strona B"}
+                </h3>
+                <ol className="rows" start={s * half + 1}>
+                  {side.map((song, j) => {
+                    const i = s * half + j;
+                    return (
+                      <SongRow
+                        key={song.id}
+                        song={song}
+                        number={i + 1}
+                        style={{ "--enter": `${Math.max(0, i - burstFrom) * CASCADE_MS}ms` } as CSSProperties}
+                        shown={i < step}
+                        current={revealing && i === step - 1}
+                        focused={focus?.id === song.id}
+                        playing={player.playingId === song.id}
+                        share={share(song.id)}
+                        state={!pickedId ? "open" : pickedId === song.id ? "saved" : "lost"}
+                        onPlay={() => {
+                          if (revealing) finishReveal();
+                          setFocusId(song.id);
+                          if (song.preview) player.toggle(song.id, song.preview);
+                        }}
+                      />
+                    );
+                  })}
+                </ol>
+              </section>
+            ))}
+          </div>
+        )}
+
+        <nav className="year-nav" aria-label="Lata">
+          <button
+            type="button"
+            className="btn"
+            onClick={onPrev}
+            disabled={!onPrev}
+            aria-label={onPrev ? `Poprzedni rok: ${YEARS[index - 1]}` : undefined}
+          >
+            <svg className="chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+            {onPrev ? YEARS[index - 1] : "Początek"}
+          </button>
+          <button
+            type="button"
+            className="btn btn-text"
+            aria-expanded={choosingYear}
+            onClick={() => setChoosingYear((v) => !v)}
+          >
+            Wszystkie lata
+          </button>
+          <button
+            type="button"
+            className={pickedId ? "btn btn-primary" : "btn"}
+            onClick={onNext}
+            aria-label={isLast ? undefined : `Następny rok: ${YEARS[index + 1]}`}
+          >
+            {isLast ? "Moja kaseta" : YEARS[index + 1]}
+            <svg className="chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </nav>
+        {choosingYear && (
+          <section className="year-picker" aria-label="Przejdź do roku">
+            <YearGrid picks={picks} current={year} onPick={onJump} />
+          </section>
+        )}
+      </main>
     </div>
   );
 }

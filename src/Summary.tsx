@@ -1,8 +1,9 @@
-import { type CSSProperties, useState } from "react";
+import { useState } from "react";
 import type { Picks } from "./App";
 import type { Player } from "./audio";
 import { YEARS, findSong } from "./data";
 import { PlayerBar } from "./PlayerBar";
+import { StreamingLinks } from "./Streaming";
 import type { Stats } from "./votes";
 
 type Props = {
@@ -15,6 +16,9 @@ type Props = {
   onJump: (year: number) => void;
   onExit: () => void;
 };
+
+const DECADES = [1980, 1990, 2000, 2010, 2020];
+const decadeName = (d: number) => `Lata ${String(d).slice(2)}.`;
 
 export function Summary({ picks, stats, player, volume, onVolume, onRestart, onJump, onExit }: Props) {
   const [copied, setCopied] = useState(false);
@@ -32,68 +36,82 @@ export function Summary({ picks, stats, player, volume, onVolume, onRestart, onJ
 
   return (
     <div className="page summary">
-      <header className="game-bar">
-        <PlayerBar player={player} volume={volume} onVolume={onVolume} />
-      </header>
-      <header className="poster poster-small">
-        <p className="poster-kicker">
-          Uratowane: {saved} z {YEARS.length} lat
-        </p>
-        <h1 className="poster-title">
-          Moja <span className="poster-red">kaseta</span>
-        </h1>
-      </header>
-
-      <div className="menu-actions">
-        <button className="btn btn-primary" onClick={copy} disabled={saved === 0}>
-          {copied ? "Skopiowano" : "Kopiuj listę"}
-        </button>
-        <button className="btn" onClick={onExit}>
+      <header className="topbar topbar-player">
+        <button type="button" className="btn btn-text" onClick={onExit}>
           Menu
         </button>
-        <button
-          className="btn"
-          onClick={() => {
-            if (confirm("Wyczyścić wszystkie uratowane piosenki i zacząć od 1980?")) onRestart();
-          }}
-        >
-          Od nowa
-        </button>
-      </div>
+        <PlayerBar player={player} volume={volume} onVolume={onVolume} />
+      </header>
 
-      <ol className="tracklist">
-        {rows.map(({ year, song }, i) => (
-          <li key={year} className="track" data-empty={!song} style={{ "--i": i } as CSSProperties}>
-            <span className="track-year">{year}</span>
-            {song ? (
-              <>
-                <button
-                  className="track-art"
-                  onClick={() => player.toggle(song.id, song.preview)}
-                  aria-label={`${player.playingId === song.id ? "Zatrzymaj" : "Posłuchaj"}: ${song.artist}, ${song.title}`}
-                  aria-pressed={player.playingId === song.id}
-                  disabled={!song.preview}
-                >
-                  {song.art && <img src={song.art.replace("600x600", "120x120")} alt="" loading="lazy" />}
-                </button>
-                <span className="track-text">
-                  <strong>{song.title}</strong>
-                  <span>{song.artist}</span>
-                </span>
-                {stats?.[year]?.total ? (
-                  <span className="track-share" title="Tyle osób uratowało tę samą piosenkę">
-                    {Math.round(((stats[year].counts[song.id] ?? 0) / stats[year].total) * 100)}%
-                  </span>
-                ) : null}
-              </>
-            ) : (
-              <button className="track-missing" onClick={() => onJump(year)}>
-                Jeszcze pusto. Wybierz piosenkę
-              </button>
-            )}
-          </li>
+      <main>
+        <div className="summary-head">
+          <h1 className="cover-title">Moja kaseta</h1>
+          <p className="standfirst">
+            Uratowane: {saved} z {YEARS.length} lat.
+          </p>
+          <div className="actions">
+            <button type="button" className="btn btn-primary" onClick={copy} disabled={saved === 0}>
+              {copied ? "Skopiowano" : "Kopiuj listę"}
+            </button>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                if (confirm("Wyczyścić wszystkie uratowane piosenki i zacząć od 1980?")) onRestart();
+              }}
+            >
+              Od nowa
+            </button>
+          </div>
+        </div>
+
+        {DECADES.map((decade) => (
+          <section key={decade} className="decade" aria-labelledby={`decade-${decade}`}>
+            <h2 className="decade-name" id={`decade-${decade}`}>
+              {decadeName(decade)}
+            </h2>
+            <ol className="tape">
+              {rows
+                .filter(({ year }) => year >= decade && year < decade + 10)
+                .map(({ year, song }) => (
+                  <li key={year} className="tape-row" data-empty={!song} data-loaded={Boolean(song) && player.loadedId === song?.id}>
+                    <span className="tape-year num">{year}</span>
+                    {song ? (
+                      <>
+                        <button
+                          type="button"
+                          className="tape-art"
+                          onClick={() => player.toggle(song.id, song.preview)}
+                          aria-label={`${player.playingId === song.id ? "Zatrzymaj" : "Posłuchaj"}: ${song.artist}, ${song.title}`}
+                          aria-pressed={player.playingId === song.id}
+                          disabled={!song.preview}
+                        >
+                          {song.art && (
+                            <img src={song.art.replace("600x600", "120x120")} alt="" width={120} height={120} loading="lazy" />
+                          )}
+                        </button>
+                        <span className="tape-text">
+                          <span className="tape-title">{song.title}</span>
+                          <span className="tape-artist">{song.artist}</span>
+                        </span>
+                        {player.loadedId === song.id && <StreamingLinks song={song} />}
+                        {stats?.[year]?.total ? (
+                          <span className="tape-share num" title="Tyle osób uratowało tę samą piosenkę">
+                            {Math.round(((stats[year].counts[song.id] ?? 0) / stats[year].total) * 100)}%
+                          </span>
+                        ) : null}
+                      </>
+                    ) : (
+                      <button type="button" className="link-btn tape-missing" onClick={() => onJump(year)}>
+                        Wybierz piosenkę
+                      </button>
+                    )}
+                  </li>
+                ))}
+            </ol>
+          </section>
         ))}
-      </ol>
+      </main>
     </div>
   );
 }

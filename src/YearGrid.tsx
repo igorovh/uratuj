@@ -9,6 +9,7 @@ export function YearGrid({ picks, current, onPick }: Props) {
       {YEARS.map((year) => (
         <li key={year}>
           <button
+            type="button"
             className="year-cell"
             data-saved={Boolean(picks[year])}
             aria-current={year === current ? "true" : undefined}

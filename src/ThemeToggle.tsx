@@ -24,6 +24,7 @@ export function ThemeToggle({ theme, onChange }: Props) {
   const dark = theme === "dark";
   return (
     <button
+      type="button"
       className="icon-btn theme-toggle"
       onClick={() => onChange(dark ? "light" : "dark")}
       aria-pressed={dark}

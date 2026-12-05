@@ -3,77 +3,60 @@ import type { Song } from "./data";
 
 type Props = {
   song: Song;
-  catalog: string;
+  number: number;
   style: CSSProperties;
   shown: boolean;
   current: boolean;
+  focused: boolean;
   playing: boolean;
   /** Fraction of players who saved this song; null until the player has picked. */
   share: number | null;
   state: "open" | "saved" | "lost";
   onPlay: () => void;
-  onSave: () => void;
 };
 
-export function SongCard({ song, catalog, style, shown, current, playing, share, state, onPlay, onSave }: Props) {
+export function SongRow({ song, number, style, shown, current, focused, playing, share, state, onPlay }: Props) {
   if (!shown) {
     return (
-      <li className="card card-slot" style={style} aria-hidden="true">
-        <div className="sleeve sleeve-empty">
-          <span className="slot-disc" />
-        </div>
-        <span className="card-cat">{catalog}</span>
+      <li className="row row-hidden" style={style} aria-hidden="true">
+        <span className="row-num num">{number}</span>
+        <span className="row-thumb" />
+        <span className="row-blank" />
       </li>
     );
   }
 
-  const label = `${song.artist}, ${song.title}`;
   return (
-    <li className="card" style={style} data-state={state} data-current={current}>
+    <li className="row" style={style} data-state={state} data-current={current} data-focused={focused}>
       <button
-        className="sleeve"
+        type="button"
+        className="row-btn"
         onClick={onPlay}
         aria-pressed={playing}
-        aria-label={`${playing ? "Zatrzymaj" : "Posłuchaj"}: ${label}`}
-        disabled={!song.preview}
+        aria-label={`${playing ? "Zatrzymaj" : "Posłuchaj"}: ${song.artist}, ${song.title}`}
       >
-        {song.art ? (
-          <img src={song.art} alt="" loading="lazy" />
-        ) : (
-          <span className="sleeve-fallback">{song.artist}</span>
-        )}
-        <span className="disc" data-spinning={playing} aria-hidden="true" />
-        <span className="sleeve-play" aria-hidden="true">
+        <span className="row-num num" aria-hidden="true">
           {playing ? (
             <svg viewBox="0 0 24 24">
               <path d="M7 5h4v14H7zM13 5h4v14h-4z" />
             </svg>
           ) : (
-            <svg viewBox="0 0 24 24">
-              <path d="M7 4l13 8-13 8z" />
-            </svg>
+            number
           )}
         </span>
-        {state === "saved" && (
-          <span className="stamp" aria-hidden="true">
-            Uratowane
+        <span className="row-thumb">
+          {song.art && <img src={song.art.replace("600x600", "120x120")} alt="" width={120} height={120} />}
+        </span>
+        <span className="row-text">
+          <span className="row-title">{song.title}</span>
+          <span className="row-artist">{song.artist}</span>
+        </span>
+        {state === "saved" && <span className="tag">uratowana</span>}
+        {share !== null && (
+          <span className="row-share num">
+            {Math.round(share * 100)}%<span className="visually-hidden"> osób wybrało tę piosenkę</span>
           </span>
         )}
-      </button>
-      <div className="card-label">
-        <span className="card-cat">{catalog}</span>
-        <strong className="card-title">{song.title}</strong>
-        <span className="card-artist">{song.artist}</span>
-      </div>
-      {share !== null && (
-        <div className="share" style={{ "--share": `${share * 100}%` } as CSSProperties}>
-          <span className="share-bar" aria-hidden="true" />
-          <span className="share-value">{Math.round(share * 100)}%</span>
-          <span className="visually-hidden">osób wybrało tę piosenkę</span>
-        </div>
-      )}
-      <button className="save" onClick={onSave} aria-pressed={state === "saved"} aria-label={`Uratuj: ${label}`}>
-        {state === "saved" ? "Uratowana" : "Uratuj"}
       </button>
     </li>
   );

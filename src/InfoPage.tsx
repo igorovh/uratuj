@@ -7,10 +7,12 @@ type Props = { topic: InfoTopic; onBack: () => void };
 export function InfoPage({ topic, onBack }: Props) {
   return (
     <div className="page info">
-      <button className="btn btn-small" onClick={onBack}>
-        ← Wróć
-      </button>
-      {topic === "privacy" ? <Privacy /> : <About />}
+      <header className="topbar">
+        <button type="button" className="btn btn-text" onClick={onBack}>
+          Wróć
+        </button>
+      </header>
+      <main>{topic === "privacy" ? <Privacy /> : <About />}</main>
     </div>
   );
 }
@@ -18,8 +20,8 @@ export function InfoPage({ topic, onBack }: Props) {
 function Privacy() {
   return (
     <article className="info-body">
-      <h1 className="poster-title">Prywatność</h1>
-      <p className="info-lede">Krótko: nie zbieramy o Tobie nic. Nie ma kont, ciasteczek, reklam ani śledzenia.</p>
+      <h1 className="cover-title">Prywatność</h1>
+      <p className="standfirst">Krótko: nie zbieramy o Tobie nic. Nie ma kont, ciasteczek, reklam ani śledzenia.</p>
 
       <h2>Co zostaje w Twojej przeglądarce</h2>
       <p>
@@ -58,7 +60,8 @@ function Privacy() {
 function About() {
   return (
     <article className="info-body">
-      <h1 className="poster-title">Jak to działa</h1>
+      <h1 className="cover-title">Jak to działa</h1>
+      <p className="standfirst">Z każdego roku od 1980 do 2025 ratujesz jedną polską piosenkę. Reszta przepada.</p>
 
       <h2>Zasady</h2>
       <p>

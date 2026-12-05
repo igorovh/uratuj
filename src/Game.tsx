@@ -49,10 +49,15 @@ export function Game(props: Props) {
   const pickedId = picks[year];
   const picked = pickedId ? findSong(pickedId) : undefined;
 
-  // step 0 is the year intro, step n reveals card n, step songs.length + 1 means every card is out.
-  const [step, setStep] = useState(() => (settings.fast || pickedId ? songs.length + 1 : 0));
-  // Cards from this index on appear together (fast mode, skip, save), so they enter in a cascade.
-  const [burstFrom, setBurstFrom] = useState(() => (step === 0 ? songs.length : 0));
+  const allShown = () => songs.map(() => true);
+  // Which songs are uncovered; clicking a hidden one uncovers only that one.
+  const [revealed, setRevealed] = useState<boolean[]>(() =>
+    settings.fast || pickedId ? allShown() : songs.map(() => false),
+  );
+  // Song the automatic reveal is on; -1 during the year intro.
+  const [current, setCurrent] = useState(-1);
+  // Songs uncovered together (fast mode, "show all", save) enter in this order.
+  const [burst, setBurst] = useState<number[]>([]);
   const [savedHere, setSavedHere] = useState(false);
   const [paused, setPaused] = useState(false);
   const [focusId, setFocusId] = useState<string | null>(null);
@@ -60,61 +65,60 @@ export function Game(props: Props) {
   // The timer reads the player through a ref so playback state changes don't restart the snippet.
   const playerRef = useRef(player);
   playerRef.current = player;
-  const revealing = step <= songs.length;
+  const shownCount = revealed.filter(Boolean).length;
+  const revealing = shownCount < songs.length;
   const index = YEARS.indexOf(year);
   const isLast = index === YEARS.length - 1;
 
-  const advance = (from: number) => {
-    const next = from + 1;
-    setStep(next);
-    const song = songs[next - 1];
-    if (song) {
-      setFocusId(song.id);
-      playerRef.current.play(song.id, song.preview);
-    } else playerRef.current.stop();
+  const reveal = (i: number) => {
+    setRevealed((r) => r.map((v, j) => v || j === i));
+    setCurrent(i);
+    setPaused(false);
+    setFocusId(songs[i].id);
+    playerRef.current.play(songs[i].id, songs[i].preview);
   };
-  const advanceRef = useRef(advance);
-  advanceRef.current = advance;
+  const revealRef = useRef(reveal);
+  revealRef.current = reveal;
 
-  // Each song plays its whole preview, and the next one starts as soon as it ends.
+  // The next hidden song after `from`, wrapping round to fill the gaps; -1 when none are left.
+  const nextHidden = (from: number) => {
+    for (let k = 1; k <= songs.length; k++) {
+      const j = (from + k) % songs.length;
+      if (!revealed[j]) return j;
+    }
+    return -1;
+  };
+  const nextHiddenRef = useRef(nextHidden);
+  nextHiddenRef.current = nextHidden;
+
+  // Each song plays its whole preview, and the next hidden one starts as soon as it ends.
   useEffect(() => {
     if (!revealing || paused) return;
-    if (step === 0) {
-      const timer = setTimeout(() => advanceRef.current(0), INTRO_MS);
+    if (current === -1) {
+      const timer = setTimeout(() => revealRef.current(nextHiddenRef.current(-1)), INTRO_MS);
       return () => clearTimeout(timer);
     }
-    const onEnded = () => advanceRef.current(step);
+    const onEnded = () => {
+      const j = nextHiddenRef.current(current);
+      if (j === -1) playerRef.current.stop();
+      else revealRef.current(j);
+    };
     const el = playerRef.current.element;
     el.addEventListener("ended", onEnded);
     // A preview paused by the listener waits; one the browser never started moves on.
     const fallback = setTimeout(() => {
-      if (!songs[step - 1]?.preview || (el.paused && el.currentTime === 0)) onEnded();
+      if (!songs[current]?.preview || (el.paused && el.currentTime === 0)) onEnded();
     }, NO_AUDIO_MS);
     return () => {
       el.removeEventListener("ended", onEnded);
       clearTimeout(fallback);
     };
-  }, [step, revealing, paused, songs]);
+  }, [current, revealing, paused, songs]);
 
   const finishReveal = () => {
-    if (revealing) setBurstFrom(step);
-    setStep(songs.length + 1);
+    setBurst(revealed.flatMap((v, i) => (v ? [] : [i])));
+    setRevealed(allShown());
     setPaused(false);
-  };
-
-  // Reveals every song up to `n` at once and plays song `n`; the timer carries on from there.
-  const jumpTo = (n: number) => {
-    const song = songs[n - 1];
-    if (!song) {
-      finishReveal();
-      player.stop();
-      return;
-    }
-    setBurstFrom(step);
-    setStep(n);
-    setPaused(false);
-    setFocusId(song.id);
-    player.play(song.id, song.preview);
   };
 
   const togglePause = () => {
@@ -160,13 +164,13 @@ export function Game(props: Props) {
     ? `Uratowane: ${picked.artist}, „${picked.title}”.${
         sameChoice !== null ? ` Tak samo wybrało ${sameChoice}% z ${stats!.total} ${people(stats!.total)}.` : ""
       }`
-    : step === 0
+    : shownCount === 0
       ? "Za chwilę pierwsza piosenka."
       : revealing
-        ? `${paused ? "Pauza" : "Słuchasz"}: ${step} z ${songs.length}.`
+        ? `${paused ? "Pauza. " : ""}Odkryte: ${shownCount} z ${songs.length}.`
         : "Którą ratujesz? Kliknij okładkę, żeby posłuchać jeszcze raz.";
   const focus =
-    songs.find((s) => s.id === focusId) ?? picked ?? (step >= 1 ? songs[revealing ? step - 1 : 0] : undefined);
+    songs.find((s) => s.id === focusId) ?? picked ?? (current >= 0 ? songs[current] : revealing ? undefined : songs[0]);
   const focusPlaying = Boolean(focus) && player.playingId === focus?.id;
   const focusIndex = focus ? songs.indexOf(focus) : -1;
 
@@ -179,7 +183,7 @@ export function Game(props: Props) {
   const goNext = () => {
     const i = focusIndex + 1;
     if (i >= songs.length) return;
-    if (revealing && i >= step) return jumpTo(i + 1);
+    if (!revealed[i]) return reveal(i);
     if (revealing) {
         setPaused(true);
     }
@@ -189,6 +193,7 @@ export function Game(props: Props) {
   const goPrev = () => {
     const i = focusIndex - 1;
     if (i < 0) return;
+    if (!revealed[i]) return reveal(i);
     if (revealing) {
         setPaused(true);
     }
@@ -366,9 +371,9 @@ export function Game(props: Props) {
                         key={song.id}
                         song={song}
                         number={i + 1}
-                        style={{ "--enter": `${Math.max(0, i - burstFrom) * CASCADE_MS}ms` } as CSSProperties}
-                        shown={i < step}
-                        current={revealing && i === step - 1}
+                        style={{ "--enter": `${Math.max(0, burst.indexOf(i)) * CASCADE_MS}ms` } as CSSProperties}
+                        shown={revealed[i]}
+                        current={revealing && i === current}
                         focused={focus?.id === song.id}
                         playing={player.playingId === song.id}
                         share={share(song.id)}
@@ -379,7 +384,7 @@ export function Game(props: Props) {
                           setFocusId(song.id);
                           if (song.preview) player.toggle(song.id, song.preview);
                         }}
-                        onReveal={() => jumpTo(i + 1)}
+                        onReveal={() => reveal(i)}
                       />
                     );
                   })}

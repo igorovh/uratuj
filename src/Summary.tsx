@@ -3,6 +3,7 @@ import type { Picks } from "./App";
 import type { Player } from "./audio";
 import { YEARS, findSong } from "./data";
 import { PlayerBar } from "./PlayerBar";
+import { sharePath } from "./share";
 import { StreamingLinks } from "./Streaming";
 import type { Stats } from "./votes";
 
@@ -12,26 +13,38 @@ type Props = {
   player: Player;
   volume: number;
   onVolume: (volume: number) => void;
-  onRestart: () => void;
-  onJump: (year: number) => void;
   onExit: () => void;
-};
+} & (
+  | { shared?: false; onRestart: () => void; onJump: (year: number) => void }
+  | { shared: true; onOwn: () => void }
+);
 
 const DECADES = [1980, 1990, 2000, 2010, 2020];
 const decadeName = (d: number) => `Lata ${String(d).slice(2)}.`;
 
-export function Summary({ picks, stats, player, volume, onVolume, onRestart, onJump, onExit }: Props) {
+export function Summary(props: Props) {
+  const { picks, stats, player, volume, onVolume, onExit } = props;
   const [copied, setCopied] = useState(false);
   const rows = YEARS.map((year) => ({ year, song: picks[year] ? findSong(picks[year]) : undefined }));
   const saved = rows.filter((r) => r.song).length;
 
-  const copy = async () => {
-    const text = rows
-      .filter((r) => r.song)
-      .map((r) => `${r.year}: ${r.song!.artist}, ${r.song!.title}`)
-      .join("\n");
-    await navigator.clipboard.writeText(`Moja kaseta z uratuj.igor.ovh\n\n${text}\n\nTwoja kolej: https://uratuj.igor.ovh`);
-    setCopied(true);
+  const share = async () => {
+    const url = location.origin + sharePath(picks);
+    // Phones get the system share sheet; desktops just copy the link.
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      try {
+        await navigator.share({ title: "Moja kaseta", text: "Moja kaseta z polskimi przebojami", url });
+      } catch {
+        // Closing the share sheet throws; nothing to do.
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+    } catch {
+      prompt("Skopiuj link do kasety:", url);
+    }
   };
 
   return (
@@ -45,23 +58,31 @@ export function Summary({ picks, stats, player, volume, onVolume, onRestart, onJ
 
       <main>
         <div className="summary-head">
-          <h1 className="cover-title">Moja kaseta</h1>
+          <h1 className="cover-title">{props.shared ? "Czyjaś kaseta" : "Moja kaseta"}</h1>
           <p className="standfirst">
             Uratowane: {saved} z {YEARS.length} lat.
           </p>
           <div className="actions">
-            <button type="button" className="btn btn-primary" onClick={copy} disabled={saved === 0}>
-              {copied ? "Skopiowano" : "Kopiuj listę"}
-            </button>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                if (confirm("Wyczyścić wszystkie uratowane piosenki i zacząć od 1980?")) onRestart();
-              }}
-            >
-              Od nowa
-            </button>
+            {props.shared ? (
+              <button type="button" className="btn btn-primary" onClick={props.onOwn}>
+                Złóż swoją kasetę
+              </button>
+            ) : (
+              <>
+                <button type="button" className="btn btn-primary" onClick={share} disabled={saved === 0}>
+                  {copied ? "Skopiowano link" : "Udostępnij kasetę"}
+                </button>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => {
+                    if (confirm("Wyczyścić wszystkie uratowane piosenki i zacząć od 1980?")) props.onRestart();
+                  }}
+                >
+                  Od nowa
+                </button>
+              </>
+            )}
           </div>
         </div>
 
@@ -101,8 +122,10 @@ export function Summary({ picks, stats, player, volume, onVolume, onRestart, onJ
                           </span>
                         ) : null}
                       </>
+                    ) : props.shared ? (
+                      <span className="tape-missing">Bez wyboru</span>
                     ) : (
-                      <button type="button" className="link-btn tape-missing" onClick={() => onJump(year)}>
+                      <button type="button" className="link-btn tape-missing" onClick={() => props.onJump(year)}>
                         Wybierz piosenkę
                       </button>
                     )}

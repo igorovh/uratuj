@@ -1,6 +1,8 @@
 import { Database } from "bun:sqlite";
 import { join, normalize } from "node:path";
 import songs from "../src/data/songs.json";
+import { SHARE_CODE } from "../src/share";
+import { sharedHtml, sharedImage } from "./share";
 
 const PORT = Number(process.env.PORT ?? 3000);
 const DIST = join(import.meta.dir, "..", "dist");
@@ -165,6 +167,35 @@ async function serveStatic(pathname: string) {
   });
 }
 
+// Built images stay in memory; a link always maps to the same picture.
+const images = new Map<string, Uint8Array<ArrayBuffer>>();
+
+async function handleShareImage(req: Request, srv: Bun.Server<unknown>) {
+  const code = new URL(req.url).pathname.slice("/og/k/".length).replace(/\.jpg$/, "");
+  if (!SHARE_CODE.test(code)) return new Response("not found", { status: 404 });
+  let image = images.get(code);
+  if (!image) {
+    if (limited(`og:${clientKey(req, srv)}`, 30, 60 * 1000)) return new Response("rate", { status: 429 });
+    const built = await sharedImage(code);
+    if (!built) return new Response("not found", { status: 404 });
+    image = new Uint8Array(built);
+    if (images.size >= 500) images.delete(images.keys().next().value!);
+    images.set(code, image);
+  }
+  return new Response(image, {
+    headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=604800, immutable" },
+  });
+}
+
+async function handleSharePage(req: Request) {
+  const code = new URL(req.url).pathname.slice("/k/".length);
+  const html = SHARE_CODE.test(code) ? sharedHtml(await Bun.file(join(DIST, "index.html")).text(), code) : null;
+  if (!html) return serveStatic("/");
+  return new Response(html, {
+    headers: { ...SECURITY_HEADERS, "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" },
+  });
+}
+
 const server = Bun.serve({
   port: PORT,
   routes: {
@@ -177,6 +208,8 @@ const server = Bun.serve({
     },
     "/api/votes": { POST: handleVote },
     "/api/*": json({ error: "not found" }, 404),
+    "/og/k/*": { GET: handleShareImage },
+    "/k/*": { GET: handleSharePage },
   },
   fetch(req) {
     return serveStatic(new URL(req.url).pathname);

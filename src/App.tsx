@@ -8,6 +8,7 @@ import { Game } from "./Game";
 import { Summary } from "./Summary";
 import { InfoPage, type InfoTopic } from "./InfoPage";
 import { useTheme } from "./ThemeToggle";
+import { decodePicks } from "./share";
 
 export type Picks = Record<number, string>;
 export type Settings = {
@@ -46,6 +47,8 @@ export function App() {
   const theme = useTheme(settings.theme);
   const stats = useVotes(picks);
   const topic = useHashTopic();
+  // A shared tape lives only in the URL and never touches the visitor's own picks.
+  const [shared, setShared] = useState(() => decodePicks(location.pathname.match(/^\/k\/([^/]+)$/)?.[1] ?? ""));
 
   const goTo = (next: Screen) => {
     player.stop();
@@ -55,6 +58,26 @@ export function App() {
   if (topic) {
     // Clearing the hash instead of history.back() keeps visitors who opened the page from a link on the site.
     return <InfoPage topic={topic} onBack={() => (location.hash = "")} />;
+  }
+
+  if (shared) {
+    const leave = () => {
+      player.stop();
+      history.replaceState(null, "", "/");
+      setShared(null);
+    };
+    return (
+      <Summary
+        shared
+        picks={shared}
+        stats={stats}
+        player={player}
+        volume={settings.volume}
+        onVolume={(volume) => setSettings({ ...settings, volume })}
+        onOwn={leave}
+        onExit={leave}
+      />
+    );
   }
 
   if (screen.name === "game") {

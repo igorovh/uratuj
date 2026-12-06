@@ -59,6 +59,8 @@ export function App() {
 
   if (screen.name === "game") {
     const index = YEARS.indexOf(screen.year);
+    const nextScreen: Screen =
+      index < YEARS.length - 1 ? { name: "game", year: YEARS[index + 1] } : { name: "summary" };
     return (
       <Game
         key={screen.year}
@@ -71,10 +73,9 @@ export function App() {
         player={player}
         onPick={(id) => setPicks((p) => ({ ...p, [screen.year]: id }))}
         onPrev={index > 0 ? () => goTo({ name: "game", year: YEARS[index - 1] }) : undefined}
-        onNext={() =>
-          goTo(index < YEARS.length - 1 ? { name: "game", year: YEARS[index + 1] } : { name: "summary" })
-        }
+        onNext={() => goTo(nextScreen)}
         onJump={(year) => goTo({ name: "game", year })}
+        onSummary={() => goTo({ name: "summary" })}
         onExit={() => goTo({ name: "menu" })}
       />
     );

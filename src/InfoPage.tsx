@@ -148,8 +148,9 @@ function About() {
         gatunki: pop, rock, hip-hop, disco polo i alternatywę. Jeden wykonawca ma najwyżej 2 piosenki w roku.
       </p>
       <p>
-        Listę przygotowaliśmy z pomocą AI. Rok to rok pierwszego wydania singla albo płyty i sprawdzaliśmy go głównie w
-        Wikipedii. Piosenka musi być w Apple Music, bo stamtąd są okładki i próbki. Dlatego brakuje kilku klasyków.
+        Kierowaliśmy się listami przebojów (m.in. Trójki, AirPlay i OLiS), festiwalem w Opolu i tym, co grało radio. Rok to
+        rok pierwszego wydania singla albo płyty i sprawdzaliśmy go głównie w Wikipedii. Piosenka musi być w Apple
+        Music, bo stamtąd są okładki i próbki. Dlatego brakuje kilku klasyków.
       </p>
       <p>
         To nie jest oficjalne notowanie, tylko nasz wybór.
@@ -161,7 +162,9 @@ function About() {
         całego świata. Zagraj też tam, warto.
       </p>
       <p>
-        Brakuje Ci jakiejś piosenki albo rok się nie zgadza? Daj znać na <a href={ISSUES}>GitHubie</a>.
+        Brakuje Twojej ulubionej piosenki, a była wysoko w notowaniach? Albo rok się nie zgadza? Zgłoś to na{" "}
+        <a href={ISSUES}>GitHubie</a> albo napisz na X: <a href="https://x.com/igorovh">@igorovh</a>. Z góry przepraszamy
+        za wszystkie błędy.
       </p>
     </article>
   );

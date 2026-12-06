@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Picks } from "./App";
 import { useStored } from "./storage";
 
@@ -56,5 +56,24 @@ export function useVotes(picks: Picks) {
     void sync();
   }, [sync]);
 
-  return stats;
+  return useMemo(() => (stats ? withUnsent(stats, picks, sent) : null), [stats, picks, sent]);
+}
+
+// Counts picks the server hasn't confirmed yet, so a fresh save shows up in the shares at once.
+function withUnsent(stats: Stats, picks: Picks, sent: Picks): Stats {
+  const out: Stats = { ...stats };
+  for (const [key, songId] of Object.entries(picks)) {
+    const year = Number(key);
+    const old = sent[year];
+    if (old === songId) continue;
+    const y = { total: out[year]?.total ?? 0, counts: { ...out[year]?.counts } };
+    if (old && (y.counts[old] ?? 0) > 0) {
+      y.counts[old] -= 1;
+      y.total -= 1;
+    }
+    y.counts[songId] = (y.counts[songId] ?? 0) + 1;
+    y.total += 1;
+    out[year] = y;
+  }
+  return out;
 }

@@ -4,10 +4,10 @@ import type { Picks, Settings } from "./App";
 import type { Player } from "./audio";
 import { YEARS, findSong, songsFor } from "./data";
 import { SongRow } from "./SongCard";
-import { YearGrid } from "./YearGrid";
 import { StreamingLinks } from "./Streaming";
 import { PlayerBar } from "./PlayerBar";
 import { ThemeToggle } from "./ThemeToggle";
+import { HelpTip } from "./HelpTip";
 import type { YearStats } from "./votes";
 
 const INTRO_MS = 1100;
@@ -37,14 +37,18 @@ type Props = {
   onPrev?: () => void;
   onNext: () => void;
   onJump: (year: number) => void;
+  onSummary: () => void;
   onExit: () => void;
 };
 
+type Target = number | "summary";
+
 export function Game(props: Props) {
   const { year, picks, stats, settings, theme, setSettings, player, onPick, onExit } = props;
-  const onNext = () => turnPage("next", props.onNext);
-  const onPrev = props.onPrev && (() => turnPage("prev", props.onPrev!));
-  const onJump = (y: number) => turnPage(y < year ? "prev" : "next", () => props.onJump(y));
+  const go = (target: Target) =>
+    target === "summary"
+      ? turnPage("next", props.onSummary)
+      : turnPage(target < year ? "prev" : "next", () => props.onJump(target));
   const songs = useMemo(() => songsFor(year), [year]);
   const pickedId = picks[year];
   const picked = pickedId ? findSong(pickedId) : undefined;
@@ -58,10 +62,11 @@ export function Game(props: Props) {
   const [current, setCurrent] = useState(-1);
   // Songs uncovered together (fast mode, "show all", save) enter in this order.
   const [burst, setBurst] = useState<number[]>([]);
-  const [savedHere, setSavedHere] = useState(false);
   const [paused, setPaused] = useState(false);
   const [focusId, setFocusId] = useState<string | null>(null);
-  const [choosingYear, setChoosingYear] = useState(false);
+  // Where the player tried to go without saving a song; asks before leaving the year.
+  const [pending, setPending] = useState<Target | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   // The timer reads the player through a ref so playback state changes don't restart the snippet.
   const playerRef = useRef(player);
   playerRef.current = player;
@@ -69,6 +74,17 @@ export function Game(props: Props) {
   const revealing = shownCount < songs.length;
   const index = YEARS.indexOf(year);
   const isLast = index === YEARS.length - 1;
+  const nextTarget: Target = isLast ? "summary" : YEARS[index + 1];
+
+  const navigate = (target: Target) => (pickedId ? go(target) : setPending(target));
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (pending !== null && !dialog.open) dialog.showModal();
+    if (pending === null && dialog.open) dialog.close();
+  }, [pending]);
+
 
   const reveal = (i: number) => {
     setRevealed((r) => r.map((v, j) => v || j === i));
@@ -135,26 +151,26 @@ export function Game(props: Props) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement) return;
+      if (e.target instanceof HTMLInputElement || pending !== null) return;
       if (e.code === "Space") {
         e.preventDefault();
         togglePause();
       } else if (e.key === "ArrowRight") {
-        onNext();
-      } else if (e.key === "ArrowLeft" && onPrev) {
-        onPrev();
+        navigate(nextTarget);
+      } else if (e.key === "ArrowLeft" && index > 0) {
+        navigate(YEARS[index - 1]);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  // Saving keeps the player in the year, so the shares show up right away.
   const save = (id: string, preview: string | null) => {
     onPick(id);
     setFocusId(id);
-    setSavedHere(true);
     finishReveal();
-    player.play(id, preview);
+    if (player.loadedId !== id) player.play(id, preview);
   };
 
   const showShares = Boolean(pickedId && stats?.total);
@@ -209,7 +225,7 @@ export function Game(props: Props) {
   const sides = [songs.slice(0, half), songs.slice(half)];
 
   return (
-    <div className="page game" data-just-saved={savedHere}>
+    <div className="page game">
       <header className="topbar">
         <button type="button" className="btn btn-text" onClick={onExit}>
           Menu
@@ -246,6 +262,7 @@ export function Game(props: Props) {
               {status}
             </p>
           </div>
+          <HelpTip />
         </div>
 
         <section className="spotlight" aria-label="Wybrana piosenka">
@@ -273,11 +290,6 @@ export function Game(props: Props) {
               <div className="spot-text">
                 <h2 className="spot-title">{focus.title}</h2>
                 <p className="spot-artist">{focus.artist}</p>
-                {showShares && (
-                  <p className="spot-share">
-                    Uratowało ją <span className="num">{Math.round(share(focus.id)! * 100)}%</span> osób.
-                  </p>
-                )}
               </div>
               <div className="reveal-controls" role="group" aria-label="Sterowanie piosenkami">
                 <button
@@ -335,20 +347,6 @@ export function Game(props: Props) {
                 <span>Cała piosenka</span>
                 <StreamingLinks song={focus} />
               </div>
-              {focus.id === pickedId ? (
-                <button type="button" className="btn btn-saved" aria-pressed="true" disabled>
-                  Uratowana
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className={pickedId ? "btn" : "btn btn-primary"}
-                  aria-label={`Uratuj: ${focus.artist}, ${focus.title}`}
-                  onClick={() => save(focus.id, focus.preview)}
-                >
-                  {pickedId ? "Uratuj tę zamiast" : "Uratuj tę piosenkę"}
-                </button>
-              )}
             </>
           ) : (
             <div className="spot-cover spot-waiting">
@@ -394,45 +392,77 @@ export function Game(props: Props) {
           </div>
         )}
 
-        <nav className="year-nav" aria-label="Lata">
-          <button
-            type="button"
-            className="btn"
-            onClick={onPrev}
-            disabled={!onPrev}
-            aria-label={onPrev ? `Poprzedni rok: ${YEARS[index - 1]}` : undefined}
-          >
-            <svg className="chevron" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M15 5l-7 7 7 7" />
-            </svg>
-            {onPrev ? YEARS[index - 1] : "Początek"}
-          </button>
-          <button
-            type="button"
-            className="btn btn-text"
-            aria-expanded={choosingYear}
-            onClick={() => setChoosingYear((v) => !v)}
-          >
-            Wszystkie lata
-          </button>
-          <button
-            type="button"
-            className={pickedId ? "btn btn-primary" : "btn"}
-            onClick={onNext}
-            aria-label={isLast ? undefined : `Następny rok: ${YEARS[index + 1]}`}
-          >
-            {isLast ? "Moja kaseta" : YEARS[index + 1]}
-            <svg className="chevron" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-        </nav>
-        {choosingYear && (
-          <section className="year-picker" aria-label="Przejdź do roku">
-            <YearGrid picks={picks} current={year} onPick={onJump} />
-          </section>
+        {focus && (
+          <div className="spot-actions">
+            {pickedId && focus.id !== pickedId && (
+              <button
+                type="button"
+                className="btn"
+                aria-label={`Uratuj jednak: ${focus.artist}, ${focus.title}`}
+                onClick={() => save(focus.id, focus.preview)}
+              >
+                Uratuj jednak tę
+              </button>
+            )}
+            {pickedId ? (
+              <button type="button" className="btn btn-primary" onClick={() => go(nextTarget)}>
+                {isLast ? "Zobacz kasetę" : `Przejdź do ${nextTarget}`}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-primary"
+                aria-label={`Uratuj: ${focus.artist}, ${focus.title}`}
+                onClick={() => save(focus.id, focus.preview)}
+              >
+                Uratuj tę piosenkę
+              </button>
+            )}
+          </div>
         )}
+
+        <nav className="timeline" aria-label="Lata">
+          <ol>
+            {YEARS.map((y) => (
+              <li key={y}>
+                <button
+                  type="button"
+                  className="tick"
+                  data-saved={Boolean(picks[y])}
+                  data-decade={y % 10 === 0}
+                  aria-current={y === year ? "page" : undefined}
+                  aria-label={`${y}${picks[y] ? ", uratowane" : ""}`}
+                  title={String(y)}
+                  onClick={() => y !== year && navigate(y)}
+                >
+                  {(y % 10 === 0 || y === year) && <span className="tick-label">{y}</span>}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </nav>
       </main>
+
+      <dialog ref={dialogRef} className="confirm" onClose={() => setPending(null)} aria-labelledby="confirm-title">
+        <h2 id="confirm-title">Nie wybrano piosenki z {year}</h2>
+        <p>Możesz przejść dalej i wrócić do tego roku później.</p>
+        <div className="confirm-actions">
+          <button type="button" className="btn" autoFocus onClick={() => setPending(null)}>
+            Zostań przy {year}
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => {
+              const target = pending;
+              setPending(null);
+              if (target !== null) go(target);
+            }}
+          >
+            Przejdź bez wyboru
+          </button>
+        </div>
+      </dialog>
     </div>
   );
 }

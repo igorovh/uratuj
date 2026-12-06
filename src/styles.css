@@ -607,13 +607,19 @@ h3 {
   grid-template-areas:
     "head head head head head head head head head head head head"
     "spot spot spot spot list list list list list list list list"
-    "spot spot spot spot nav nav nav nav nav nav nav nav";
-  grid-template-rows: auto auto 1fr;
+    "spot spot spot spot acts acts acts acts acts acts acts acts"
+    "spot spot spot spot .    .    .    .    .    .    .    .   "
+    "time time time time time time time time time time time time";
+  grid-template-rows: auto auto auto 1fr auto;
   column-gap: var(--gap-columns);
   position: relative;
 }
 
+/* The game fills the screen and the year axis sits at its bottom, so loading a song never moves it. */
 .game {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
   padding-bottom: var(--space-lg);
 }
 
@@ -654,11 +660,101 @@ h3 {
   fill: currentColor;
 }
 
+.year-head {
+  position: relative;
+}
+
+/* Sits at the far right of the year row. */
+.help {
+  position: relative;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.help-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out);
+}
+
+.help-btn:hover,
+.help[data-open="true"] .help-btn {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+.help-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Shown on hover, on keyboard focus, or after a tap that sets data-open. */
+.help-tip {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  right: 0;
+  z-index: var(--z-tooltip);
+  display: grid;
+  gap: var(--space-xs);
+  width: min(20rem, 86vw);
+  padding: var(--space-md);
+  border: var(--rule-hair) solid var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: 0 12px 32px color-mix(in oklab, var(--color-ink) 16%, transparent);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-short) var(--ease-out),
+    visibility var(--dur-short) var(--ease-out);
+}
+
+.help:hover .help-tip,
+.help:focus-within .help-tip,
+.help[data-open="true"] .help-tip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.help-tip strong {
+  color: var(--color-ink);
+}
+
+.help-list {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.help-tip a {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-rule-2);
+  text-underline-offset: 0.2em;
+}
+
 .status {
   max-width: 44ch;
+  min-height: 2.8em;
   font-size: var(--text-lg);
   line-height: 1.4;
   color: var(--color-ink);
+  align-content: center;
 }
 
 .spotlight {
@@ -673,7 +769,7 @@ h3 {
 .spot-cover {
   position: relative;
   display: block;
-  width: min(100%, calc(100dvh - 472px));
+  width: min(100%, calc(100dvh - 492px));
   min-width: 12rem;
   aspect-ratio: 1;
   padding: 0;
@@ -940,29 +1036,120 @@ h3 {
   font-size: var(--text-lg);
 }
 
-.year-nav {
-  grid-area: nav;
+/* Right under the right-hand list column. */
+.spot-actions {
+  grid-area: acts;
+  align-self: start;
+  padding-top: var(--space-md);
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: flex-end;
+  gap: var(--space-xs);
+}
+
+/* Every year on one axis: decades labelled below, the current year above, saved years in green. */
+.timeline {
+  grid-area: time;
   align-self: end;
-  gap: var(--space-sm);
-  padding-top: var(--space-md);
+  padding-top: var(--space-lg);
 }
 
-.year-nav > .btn:last-child {
-  min-width: 8rem;
+.timeline ol {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 30px;
+  margin: 0 0 var(--space-md);
+  padding: 0;
+  list-style: none;
 }
 
-.year-sheet > .year-picker {
+.timeline li {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  height: 100%;
+  min-width: 0;
+}
+
+.tick {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  background: var(--color-rule-2);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.tick[data-decade="true"] {
+  height: 20px;
+}
+
+.tick[data-saved="true"] {
+  background: var(--color-accent);
+}
+
+.tick:hover {
+  background: var(--color-ink-2);
+}
+
+.tick[aria-current="page"] {
+  height: 30px;
+  background: var(--color-ink);
+}
+
+.tick:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.tick-label {
   position: absolute;
-  right: 0;
-  bottom: 64px;
-  z-index: var(--z-dropdown);
-  width: min(100%, 44rem);
-  margin: 0;
-  border: var(--rule-hair) solid var(--color-rule-2);
+  top: calc(100% + 4px);
+  left: 0;
+  font-size: var(--text-xs);
+  line-height: 1;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.tick[aria-current="page"] .tick-label {
+  top: auto;
+  bottom: calc(100% + 4px);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+/* Asked before leaving a year without a saved song */
+.confirm {
+  width: min(92vw, 28rem);
+  padding: var(--space-lg);
+  border: var(--rule-hair) solid var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.confirm::backdrop {
+  background: color-mix(in oklab, var(--color-ink) 45%, transparent);
+}
+
+.confirm h2 {
+  font-size: var(--text-xl);
+  line-height: 1.1;
+}
+
+.confirm p {
+  margin-block: var(--space-sm) var(--space-lg);
+  color: var(--color-ink-2);
+}
+
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-xs);
 }
 
 /* Player: a "now playing" line in the bar, or the seek row under the spotlight cover */
@@ -1450,17 +1637,30 @@ h3 {
     width: min(78%, 20rem);
   }
 
-  /* On narrow screens the year navigation sits on top, where it is seen before the list. */
+  .game {
+    display: block;
+    min-height: 0;
+  }
+
+  .status {
+    min-height: 0;
+  }
+
+  .help {
+    position: absolute;
+    top: var(--space-md);
+    right: 0;
+  }
+
   .year-sheet {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "head" "nav" "picker" "spot" "list";
+    grid-template-areas: "head" "spot" "acts" "list" "time";
     grid-template-rows: auto;
   }
 
   .spotlight {
     grid-template-columns: 9rem minmax(0, 1fr);
     column-gap: var(--space-md);
-    margin-bottom: var(--space-xl);
   }
 
   .spot-cover {
@@ -1473,21 +1673,17 @@ h3 {
 
   .spotlight > .player,
   .spotlight > .spot-full,
-  .spotlight > .reveal-controls,
-  .spotlight > .btn {
+  .spotlight > .reveal-controls {
     grid-column: 1 / -1;
+  }
+
+  .spot-actions {
+    margin-bottom: var(--space-xl);
   }
 
   .spot-cover {
     width: 100%;
     min-width: 0;
-  }
-
-  .year-sheet > .year-picker {
-    grid-area: picker;
-    position: static;
-    width: auto;
-    margin-block: 0 var(--space-md);
   }
 
   .spot-play {
@@ -1502,14 +1698,6 @@ h3 {
   /* The two halves read as one continuous list. */
   .side + .side .rows {
     border-top: 0;
-  }
-
-  .year-nav {
-    justify-content: space-between;
-    align-self: auto;
-    padding-block: 0 var(--space-md);
-    margin-bottom: var(--space-md);
-    border-bottom: var(--rule-hair) solid var(--color-rule-2);
   }
 
   .decade {
@@ -1584,7 +1772,8 @@ h3 {
   }
 
   .reveal-controls,
-  .spot-full {
+  .spot-full,
+  .spot-actions {
     justify-content: center;
   }
 
@@ -1610,16 +1799,6 @@ h3 {
 
   .volume input {
     width: 4rem;
-  }
-
-  .year-nav {
-    flex-wrap: nowrap;
-    gap: var(--space-xs);
-  }
-
-  .year-nav > .btn {
-    min-width: 0;
-    padding-inline: var(--space-sm);
   }
 
   .tape-row {

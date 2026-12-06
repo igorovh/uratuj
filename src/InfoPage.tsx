@@ -2,6 +2,7 @@ export type InfoTopic = "privacy" | "about" | "terms";
 
 const ISSUES = "https://github.com/igorovh/uratuj/issues";
 const AUTHOR = "https://github.com/igorovh";
+const EMAIL = "contact@igor.ovh";
 const ORIGINAL = "https://saveonegame.com";
 
 type Props = { topic: InfoTopic; onBack: () => void };
@@ -30,7 +31,8 @@ function Privacy() {
 
       <h2>Kto prowadzi stronę</h2>
       <p>
-        Stronę prowadzi <a href={AUTHOR}>igorovh</a>. Pytania i prośby zgłoś na <a href={ISSUES}>GitHubie</a>.
+        Stronę prowadzi <a href={AUTHOR}>igorovh</a>. Pytania i prośby zgłoś na <a href={ISSUES}>GitHubie</a>{" "}
+        albo napisz na <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
 
       <h2>Co zostaje w Twojej przeglądarce</h2>
@@ -60,7 +62,7 @@ function Privacy() {
         Gdy połączenie się uda, zapisujemy na serwerze platformę (Twitch albo Kick), publiczną nazwę kanału i godzinę
         połączenia. Bez adresu IP i bez losowego numeru przeglądarki. Dzięki temu wiemy, kto streamuje grę. Trzymamy to
         12 miesięcy, w naszym uzasadnionym interesie (art. 6 ust. 1 lit. f RODO). Jeśli chcesz usunąć swój kanał, napisz
-        na GitHubie.
+        na <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
       <p>
         Przy Kicku nasz serwer pobiera z Kicka publiczne dane kanału (numer czatu) i trzyma je w pamięci przez kilka minut.
@@ -95,7 +97,8 @@ function Privacy() {
 
       <h2>Twoje prawa</h2>
       <p>
-        Możesz poprosić o usunięcie swoich głosów. Podaj wtedy losowy numer z pamięci przeglądarki, bo tylko po nim
+        Możesz poprosić o usunięcie swoich głosów lub kanału, pisząc na <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Przy
+        głosach podaj losowy numer z pamięci przeglądarki, bo tylko po nim
         możemy je znaleźć. Jeśli uważasz, że naruszamy Twoją prywatność, możesz złożyć skargę do Prezesa UODO.
       </p>
     </article>

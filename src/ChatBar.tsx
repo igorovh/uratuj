@@ -1,7 +1,8 @@
+import { useEffect, useState } from "react";
 import { siKick, siTwitch } from "simple-icons";
 import { PLATFORM_NAMES, type ChatState, type Platform } from "./chat";
 import type { ChatSession } from "./useChat";
-import type { ChatRound } from "./useChatRound";
+import type { ChatRound, LastVote } from "./useChatRound";
 
 const ICONS: Record<Platform, { path: string }> = { twitch: siTwitch, kick: siKick };
 
@@ -41,29 +42,60 @@ export function ChatStatus({ chat }: { chat: ChatSession }) {
   );
 }
 
+const LAST_MS = 5000;
+const RESULTS: Record<LastVote["result"], string> = {
+  counted: "głos policzony",
+  hidden: "ta piosenka jest jeszcze zakryta",
+  range: "nie ma takiej piosenki",
+  idle: "najpierw kliknij „Start głosowania”",
+  closed: "głosowanie jest zakończone",
+};
+
+// Shows the latest number from chat for a few seconds, so the streamer sees whether it counted.
+function useFreshVote(last: LastVote | null) {
+  const [fresh, setFresh] = useState<LastVote | null>(null);
+  useEffect(() => {
+    if (!last) return;
+    setFresh(last);
+    const timer = setTimeout(() => setFresh(null), LAST_MS);
+    return () => clearTimeout(timer);
+  }, [last]);
+  return fresh;
+}
+
 type Props = { chat: ChatSession; round: ChatRound; saved: boolean };
 
 export function ChatBar({ chat, round, saved }: Props) {
-  const voting =
+  const fresh = useFreshVote(round.last);
+  const status =
     round.status === "open"
-      ? "Głosuj: wpisz numer piosenki"
+      ? "Głosuj: wpisz na czacie numer piosenki"
       : round.status === "closed"
         ? "Głosowanie zakończone"
         : saved
           ? "Piosenka uratowana"
           : "Głosowanie nie trwa";
+  const voting = fresh ? `${fresh.user}: ${fresh.number}, ${RESULTS[fresh.result]}` : status;
 
   return (
     <section className="chat-bar" aria-label="Czat">
-      <ChatChannel chat={chat} />
-      <ChatStatus chat={chat} />
-      <p className="chat-voting" data-open={round.status === "open"}>
+      <div className="chat-bar-line">
+        <ChatChannel chat={chat} />
+        <ChatStatus chat={chat} />
+        <button type="button" className="btn btn-text chat-leave" onClick={chat.disconnect}>
+          Rozłącz
+        </button>
+      </div>
+      <p
+        className="chat-voting"
+        data-open={round.status === "open"}
+        data-result={fresh?.result}
+        title={voting}
+        aria-live="polite"
+      >
         {voting}
       </p>
-      <p className="chat-count" title="Głosy w tym roku i łącznie w tej grze">
-        <span className="num">{votesLabel(round.votes)}</span>, łącznie <span className="num">{chat.total}</span>
-      </p>
-      <div className="chat-actions">
+      <div className="chat-bar-line">
         {round.status === "open" ? (
           <button type="button" className="btn" onClick={round.stop}>
             Zakończ głosowanie
@@ -73,10 +105,20 @@ export function ChatBar({ chat, round, saved }: Props) {
             {round.status === "closed" ? "Wznów głosowanie" : "Start głosowania"}
           </button>
         )}
-        <button type="button" className="btn btn-text" onClick={chat.disconnect}>
-          Rozłącz
-        </button>
+        <p className="chat-count" title="Głosy w tym roku i łącznie w tej grze">
+          <span className="num">{votesLabel(round.votes)}</span>, łącznie <span className="num">{chat.total}</span>
+        </p>
       </div>
+      <label className="switch" title="Włączone: czat może głosować od razu po wejściu w każdy rok">
+        <input
+          type="checkbox"
+          role="switch"
+          checked={chat.autoStart}
+          onChange={(e) => chat.setAutoStart(e.target.checked)}
+        />
+        <span className="switch-track" aria-hidden="true" />
+        Głosowanie rusza samo w każdym roku
+      </label>
     </section>
   );
 }

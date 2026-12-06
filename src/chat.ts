@@ -30,7 +30,9 @@ export function parseChannel(platform: Platform, input: string): string | null {
 
 /** The song number a chat message votes for, or null when the message is not just a number. */
 export function parseVote(text: string): number | null {
-  const match = text.trim().match(/^#?(\d{1,3})[.!)]*$/);
+  // Chat tools such as 7TV append invisible characters, so only visible ones are kept.
+  const visible = text.replace(/[^\p{L}\p{N}\p{P}\p{S}\s]|[\u115F\u1160\u2800\u3164\uFFA0]/gu, "").trim();
+  const match = visible.match(/^#?(\d{1,3})[.!)]*$/);
   return match ? Number(match[1]) : null;
 }
 

@@ -243,7 +243,6 @@ export function Game(props: Props) {
         <p className="folio">
           Rok {index + 1} z {YEARS.length}
         </p>
-        {chat && <ChatBar chat={chat} round={round} saved={Boolean(pickedId)} />}
         <div className="topbar-end">
           <label className="switch">
             <input
@@ -364,6 +363,7 @@ export function Game(props: Props) {
               <span>Piosenka 1 z {songs.length}</span>
             </div>
           )}
+          {chat && <ChatBar chat={chat} round={round} saved={Boolean(pickedId)} />}
         </section>
 
         {songs.length === 0 ? (

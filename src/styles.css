@@ -775,8 +775,8 @@ h3 {
 .spot-cover {
   position: relative;
   display: block;
-  width: min(100%, calc(100dvh - 492px));
-  min-width: 12rem;
+  width: min(100%, calc(100dvh - 492px - var(--chat-bar, 0px)));
+  min-width: var(--cover-min, 12rem);
   aspect-ratio: 1;
   padding: 0;
   border: 0;
@@ -1128,27 +1128,35 @@ h3 {
   font-weight: 700;
 }
 
-/* Playing with chat: the masthead carries the chat, each row its vote count */
+/* Playing with chat: a panel under the spotlight, vote counts on each row */
+.game[data-chat="true"] {
+  --chat-bar: 140px;
+  --cover-min: 10rem;
+}
+
 .chat-bar {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs) var(--space-md);
+  display: grid;
+  gap: var(--space-2xs);
   min-width: 0;
-  padding-inline: var(--space-md);
-  border-inline: var(--rule-hair) solid var(--color-rule);
+  margin-top: var(--space-2xs);
+  padding-top: var(--space-xs);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
   font-size: var(--text-sm);
   color: var(--color-ink-2);
 }
 
-/* The year axis already shows where the player is, so the folio makes room for the chat. */
-.game[data-chat="true"] .folio {
-  display: none;
+.chat-bar-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.chat-leave {
+  margin-left: auto;
 }
 
 .chat-channel {
-  flex-shrink: 0;
-  max-width: 14rem;
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
@@ -1220,6 +1228,17 @@ h3 {
   color: var(--color-ink);
 }
 
+.chat-voting[data-result="counted"] {
+  color: var(--color-accent);
+}
+
+.chat-voting[data-result="hidden"],
+.chat-voting[data-result="range"],
+.chat-voting[data-result="idle"],
+.chat-voting[data-result="closed"] {
+  color: var(--color-error);
+}
+
 .chat-count {
   white-space: nowrap;
   color: var(--color-muted);
@@ -1229,16 +1248,18 @@ h3 {
   color: var(--color-ink);
 }
 
-.chat-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  margin-left: auto;
-}
-
 .chat-bar .btn {
   min-height: 34px;
   font-size: var(--text-sm);
+}
+
+.chat-bar .btn-text {
+  min-height: 28px;
+}
+
+.chat-bar .switch {
+  justify-self: start;
+  min-height: 28px;
 }
 
 .row[data-chat="true"] .row-btn {
@@ -2018,19 +2039,8 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .game .topbar {
-    flex-wrap: wrap;
-    row-gap: 0;
-  }
-
-  /* Too narrow for one masthead line, so the chat drops to its own row under it. */
-  .chat-bar {
-    order: 1;
-    flex: 1 1 100%;
-    flex-wrap: wrap;
-    padding: var(--space-xs) 0;
-    border-inline: 0;
-    border-top: var(--rule-hair) solid var(--color-rule);
+  .spotlight > .chat-bar {
+    grid-column: 1 / -1;
   }
 
   /* The two halves read as one continuous list. */
@@ -2177,13 +2187,13 @@ h3 {
     top: 0;
   }
 
-  .chat-voting {
-    white-space: normal;
+  .chat-bar {
+    width: 100%;
+    text-align: left;
   }
 
-  .chat-actions {
-    flex-wrap: wrap;
-    margin-left: 0;
+  .chat-voting {
+    white-space: normal;
   }
 }
 

@@ -29,6 +29,7 @@
   .badge { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; color: #111; white-space: nowrap; }
   .b-auto { background: var(--auto); } .b-check { background: var(--check); } .b-none { background: var(--none); }
   .b-game { background: var(--game); }
+  .b-official { background: #8fd19e; } .b-fan { background: #f08a5d; }
   .b-ok { background: var(--auto); } .b-bad { background: var(--none); } .b-later { background: #888; }
   #detail { overflow: auto; padding: 16px 20px; }
   #detail h2 { margin: 0 0 2px; font-size: 22px; }
@@ -59,7 +60,9 @@
     <option value="auto">AUTO</option>
     <option value="check">SPRAWDŹ</option>
     <option value="none">BRAK FILMU</option>
-    <option value="game">W GRZE</option>
+    <option value="game">W GRZE (YouTube)</option>
+    <option value="fan">W GRZE: fanowskie wgrania</option>
+    <option value="listen">W GRZE: start do odsłuchu</option>
     <option value="ok">Dobre</option>
     <option value="bad">Złe</option>
     <option value="later">Później</option>
@@ -116,6 +119,8 @@ async function load() {
   songs = data.report;
   review = data.review;
   game = data.game;
+  const preset = new URLSearchParams(location.search).get("f");
+  if (preset) document.getElementById("filter").value = preset;
   const years = [...new Set(songs.map((s) => s.year))];
   document.getElementById("year").innerHTML += years.map((y) => `<option>${y}</option>`).join("");
   render();
@@ -140,6 +145,8 @@ function render() {
     const v = verdictOf(s);
     if (f === "todo") return !v;
     if (f === "game") return Boolean(game[s.id]);
+    if (f === "fan") return Boolean(game[s.id]) && s.legal === "fan";
+    if (f === "listen") return Boolean(game[s.id]) && /SZACUNEK|przesunięty|rozjechany/.test(s.startHow ?? "");
     if (["ok", "bad", "later"].includes(f)) return v === f;
     if (f === "all") return true;
     return kind(s) === f;
@@ -171,6 +178,7 @@ function badges(s) {
   const k = kind(s);
   const out = [`<span class="badge b-${k}">${{ auto: "AUTO", check: "SPRAWDŹ", none: "BRAK" }[k]}</span>`];
   if (game[s.id]) out.push(`<span class="badge b-game">W GRZE</span>`);
+  if (s.legal) out.push(`<span class="badge b-${s.legal}">${s.legal === "official" ? "OFICJALNY" : "FANOWSKI"}</span>`);
   const v = review[s.id];
   if (v) out.push(`<span class="badge b-${v.verdict}">${{ ok: "✓", bad: "✗", later: "…" }[v.verdict]}${v.verdict === "ok" && edited(s, v) ? " ✎" : ""}</span>`);
   return out.join("");
@@ -237,6 +245,8 @@ function renderDetail() {
         <dl>
           <dt>Moja propozycja</dt><dd>${scriptPick}</dd>
           ${game[s.id] ? `<dt>Teraz w grze</dt><dd>${game[s.id].youtubeId} od ${clock(game[s.id].start)}</dd>` : ""}
+          ${s.startHow ? `<dt>Skąd start</dt><dd>${esc(s.startHow)}</dd>` : ""}
+          ${s.legalNote ? `<dt>Źródło</dt><dd>${esc(s.legalNote)}</dd>` : ""}
           <dt>Kanał</dt><dd>${esc(s.video?.channel ?? "–")} ${s.video?.official ? `(${{ artist: "artysta", label: "wytwórnia", topic: "Topic" }[s.video.official]})` : "(nieoficjalny)"}</dd>
           <dt>Długość filmu</dt><dd>${clock(s.video?.duration)}</dd>
           <dt>Refren z tekstu</dt><dd>${s.hook ? `${clock(s.hook.t)}: „${esc(s.hook.line)}”` : "–"}</dd>

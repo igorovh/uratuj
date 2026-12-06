@@ -8,6 +8,7 @@ const PAD = 24;
 const PAPER = [0xf7, 0xf5, 0xf0];
 
 const byId = new Map(songs.map((s) => [s.id, s]));
+const YEAR_COUNT = new Set(songs.map((s) => s.year)).size;
 
 function savedSongs(code: string) {
   const picks = decodePicks(code);
@@ -32,7 +33,7 @@ export function sharedHtml(template: string, code: string) {
   const saved = savedSongs(code);
   if (!saved?.length) return null;
   const artists = [...new Set(saved.map((s) => s.artist))];
-  const title = `Kaseta z polskimi przebojami: ${saved.length} z 46 lat`;
+  const title = `Kaseta z polskimi przebojami: ${saved.length} z ${YEAR_COUNT} lat`;
   const named = artists.slice(0, 3).join(", ");
   const description = `${named}${artists.length > 3 ? " i inni" : ""}. Posłuchaj i złóż swoją.`;
   const image = `${SITE}/og/k/${code}.jpg`;

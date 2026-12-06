@@ -1,34 +1,40 @@
 import songs from "./data/songs.json";
+import v1 from "./data/share-v1.json";
+import v2 from "./data/share-v2.json";
 
 type Picks = Record<number, string>;
 
 const FIRST_YEAR = 1980;
-const LAST_YEAR = 2025;
-const YEAR_COUNT = LAST_YEAR - FIRST_YEAR + 1;
+const DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz";
 
-// One hex digit per year: the song's place in that year's list. Reordering songs.json breaks old links.
-const idsByYear = new Map<number, string[]>();
-for (const song of songs) idsByYear.set(song.year, [...(idsByYear.get(song.year) ?? []), song.id]);
+// Each version freezes the song order of every year, so editing songs.json never changes what an old link shows.
+// v1 links have no prefix: 46 years, one hex digit each. Later versions start with "v<n>-".
+const VERSIONS: Record<number, string[][]> = { 1: v1, 2: v2 };
+const CURRENT = 2;
+const known = new Set(songs.map((s) => s.id));
 
-export const SHARE_CODE = new RegExp(`^[0-9a-f-]{${YEAR_COUNT}}$`);
+export const SHARE_CODE = /^(?:v(\d+)-)?([0-9a-z-]{1,60})$/;
 
 export function encodePicks(picks: Picks): string {
-  let code = "";
-  for (let year = FIRST_YEAR; year <= LAST_YEAR; year++) {
-    const index = idsByYear.get(year)?.indexOf(picks[year]) ?? -1;
-    code += index >= 0 && index < 16 ? index.toString(16) : "-";
-  }
-  return code;
+  const order = VERSIONS[CURRENT];
+  const code = order.map((ids, i) => {
+    const index = ids.indexOf(picks[FIRST_YEAR + i]);
+    return index >= 0 ? DIGITS[index] : "-";
+  });
+  return `v${CURRENT}-${code.join("")}`;
 }
 
 export function decodePicks(code: string): Picks | null {
-  if (!SHARE_CODE.test(code)) return null;
+  const match = SHARE_CODE.exec(code);
+  const order = match && VERSIONS[match[1] ? Number(match[1]) : 1];
+  if (!match || !order || match[2].length !== order.length) return null;
   const picks: Picks = {};
-  [...code].forEach((char, i) => {
-    const id = char === "-" ? undefined : idsByYear.get(FIRST_YEAR + i)?.[parseInt(char, 16)];
-    if (id) picks[FIRST_YEAR + i] = id;
+  [...match[2]].forEach((char, i) => {
+    const id = char === "-" ? undefined : order[i][DIGITS.indexOf(char)];
+    // Songs removed since the link was made leave their year empty.
+    if (id && known.has(id)) picks[FIRST_YEAR + i] = id;
   });
-  return picks;
+  return Object.keys(picks).length ? picks : null;
 }
 
 export const sharePath = (picks: Picks) => `/k/${encodePicks(picks)}`;

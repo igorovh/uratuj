@@ -49,9 +49,9 @@
   },
   {
     "year": 1990,
-    "artist": "Acid Drinkers",
-    "title": "I Mean Acid (Do Ya Like It?)",
-    "itunesId": 1514008302
+    "artist": "De Mono",
+    "title": "Zostańmy sami",
+    "itunesId": 1222009654
   },
   {
     "year": 1990,
@@ -73,9 +73,9 @@
   },
   {
     "year": 1990,
-    "artist": "Lady Pank",
-    "title": "Gwiazdkowe dzieci",
-    "itunesId": 1483970704
+    "artist": "De Mono",
+    "title": "Moje miasto nocą",
+    "itunesId": 1222009658
   },
   {
     "year": 1990,
@@ -94,6 +94,30 @@
     "artist": "Tilt",
     "title": "Jeszcze będzie przepięknie",
     "itunesId": 1482935241
+  },
+  {
+    "year": 1990,
+    "artist": "Stanisław Sojka",
+    "title": "Cud niepamięci",
+    "itunesId": 1169038643
+  },
+  {
+    "year": 1990,
+    "artist": "Kobranocka",
+    "title": "Współczucie dla diabła",
+    "itunesId": 1484167866
+  },
+  {
+    "year": 1990,
+    "artist": "Tilt",
+    "title": "Gdzie te serca?",
+    "itunesId": 1482935234
+  },
+  {
+    "year": 1990,
+    "artist": "Lombard",
+    "title": "Welcome Home, Bóg w dom",
+    "itunesId": 1250036798
   },
   {
     "year": 1991,
@@ -116,8 +140,8 @@
   {
     "year": 1991,
     "artist": "Kult",
-    "title": "Czterej głupcy",
-    "itunesId": 1097846517
+    "title": "6 lat później",
+    "itunesId": 1097846783
   },
   {
     "year": 1991,
@@ -192,10 +216,34 @@
     "itunesId": 1507209140
   },
   {
+    "year": 1991,
+    "artist": "Stanisław Sojka",
+    "title": "Tolerancja (Na miły Bóg)",
+    "itunesId": 696658706
+  },
+  {
+    "year": 1991,
+    "artist": "Maanam",
+    "title": "Wyjątkowo zimny maj",
+    "itunesId": 904041911
+  },
+  {
+    "year": 1991,
+    "artist": "Kazik",
+    "title": "Spalam się",
+    "itunesId": 1098875814
+  },
+  {
+    "year": 1991,
+    "artist": "Proletaryat",
+    "title": "Pokój z kulą w głowie",
+    "itunesId": 1443893725
+  },
+  {
     "year": 1992,
     "artist": "Wilki",
-    "title": "Son of the Blue Sky",
-    "itunesId": 1386253999
+    "title": "Aborygen",
+    "itunesId": 1386254005
   },
   {
     "year": 1992,
@@ -283,9 +331,33 @@
   },
   {
     "year": 1992,
-    "artist": "T.Love",
-    "title": "Stany",
-    "itunesId": 1496225042
+    "artist": "Elektryczne Gitary",
+    "title": "To koniec",
+    "itunesId": 881449264
+  },
+  {
+    "year": 1992,
+    "artist": "De Mono",
+    "title": "Ostatni pocałunek",
+    "itunesId": 1222009961
+  },
+  {
+    "year": 1992,
+    "artist": "Kobranocka",
+    "title": "Hipisówka",
+    "itunesId": 1484052684
+  },
+  {
+    "year": 1992,
+    "artist": "Golden Life",
+    "title": "Oprócz",
+    "itunesId": 1450447338
+  },
+  {
+    "year": 1992,
+    "artist": "Budka Suflera",
+    "title": "Twoje radio",
+    "itunesId": 1455503034
   },
   {
     "year": 1993,
@@ -384,6 +456,30 @@
     "itunesId": 1450447345
   },
   {
+    "year": 1993,
+    "artist": "Bajm",
+    "title": "Płomień z nieba",
+    "itunesId": 1433949593
+  },
+  {
+    "year": 1993,
+    "artist": "Ira",
+    "title": "Sex",
+    "itunesId": 884097393
+  },
+  {
+    "year": 1993,
+    "artist": "Golden Life",
+    "title": "Bo ja to wiem",
+    "itunesId": 1450447514
+  },
+  {
+    "year": 1993,
+    "artist": "Elektryczne Gitary",
+    "title": "Nie pij Piotrek",
+    "itunesId": 1720216750
+  },
+  {
     "year": 1994,
     "artist": "Varius Manx",
     "title": "Zanim zrozumiesz",
@@ -478,6 +574,30 @@
     "artist": "Kasia Kowalska",
     "title": "Wyznanie",
     "itunesId": 1443827024
+  },
+  {
+    "year": 1994,
+    "artist": "Urszula",
+    "title": "Konik na biegunach",
+    "itunesId": 1584907550
+  },
+  {
+    "year": 1994,
+    "artist": "Perfect",
+    "title": "Kołysanka dla nieznajomej",
+    "itunesId": 1485457169
+  },
+  {
+    "year": 1994,
+    "artist": "Edyta Bartosiewicz",
+    "title": "Sen",
+    "itunesId": 1443330930
+  },
+  {
+    "year": 1994,
+    "artist": "Kult",
+    "title": "Lewe lewe loff",
+    "itunesId": 1098855468
   },
   {
     "year": 1995,
@@ -576,6 +696,30 @@
     "itunesId": 1781629499
   },
   {
+    "year": 1995,
+    "artist": "Grzegorz Turnau",
+    "title": "Między ciszą a ciszą",
+    "itunesId": 688660554
+  },
+  {
+    "year": 1995,
+    "artist": "Kasia Kowalska",
+    "title": "A to co mam",
+    "itunesId": 1443398925
+  },
+  {
+    "year": 1995,
+    "artist": "Bajm",
+    "title": "Dziesięć przykazań",
+    "itunesId": 1435768110
+  },
+  {
+    "year": 1995,
+    "artist": "Robert Gawliński",
+    "title": "Trzy noce z deszczem",
+    "itunesId": 1388423441
+  },
+  {
     "year": 1996,
     "artist": "Anita Lipnicka",
     "title": "Piękna i rycerz",
@@ -616,12 +760,6 @@
     "artist": "O.N.A.",
     "title": "Kiedy powiem sobie dość",
     "itunesId": 1813802310
-  },
-  {
-    "year": 1996,
-    "artist": "Urszula",
-    "title": "Konik na biegunach",
-    "itunesId": 1584907550
   },
   {
     "year": 1996,
@@ -670,6 +808,36 @@
     "artist": "Maanam",
     "title": "Łóżko",
     "itunesId": 693092912
+  },
+  {
+    "year": 1996,
+    "artist": "Kaliber 44",
+    "title": "Usłysz mój głos",
+    "itunesId": 1098875021
+  },
+  {
+    "year": 1996,
+    "artist": "Lady Pank",
+    "title": "Miejsce przy stole",
+    "itunesId": 1483970204
+  },
+  {
+    "year": 1996,
+    "artist": "Justyna Steczkowska",
+    "title": "Oko za oko, słowo za słowo",
+    "itunesId": 1557949918
+  },
+  {
+    "year": 1996,
+    "artist": "T.Love",
+    "title": "1996",
+    "itunesId": 904039508
+  },
+  {
+    "year": 1996,
+    "artist": "Varius Manx",
+    "title": "Orła cień",
+    "itunesId": 1163807178
   },
   {
     "year": 1997,
@@ -757,15 +925,39 @@
   },
   {
     "year": 1997,
-    "artist": "Justyna Steczkowska",
-    "title": "Za dużo wiesz",
-    "itunesId": 691581358
+    "artist": "Natalia Kukulska",
+    "title": "Ani słowa",
+    "itunesId": 1442406113
   },
   {
     "year": 1997,
     "artist": "Elektryczne Gitary",
     "title": "Kiler",
     "itunesId": 881449262
+  },
+  {
+    "year": 1997,
+    "artist": "Natalia Kukulska",
+    "title": "Im więcej ciebie, tym mniej",
+    "itunesId": 1442275243
+  },
+  {
+    "year": 1997,
+    "artist": "T.Love",
+    "title": "Stokrotka",
+    "itunesId": 691883850
+  },
+  {
+    "year": 1997,
+    "artist": "Kazik",
+    "title": "Maciek, ja tylko żartowałem",
+    "itunesId": 1098869916
+  },
+  {
+    "year": 1997,
+    "artist": "Budka Suflera",
+    "title": "Jeden raz",
+    "itunesId": 1454675911
   },
   {
     "year": 1998,
@@ -864,6 +1056,30 @@
     "itunesId": 1442590071
   },
   {
+    "year": 1998,
+    "artist": "Urszula",
+    "title": "Rysa na szkle",
+    "itunesId": 1576206812
+  },
+  {
+    "year": 1998,
+    "artist": "Edyta Bartosiewicz",
+    "title": "Miłość jak ogień",
+    "itunesId": 1443331508
+  },
+  {
+    "year": 1998,
+    "artist": "Budka Suflera",
+    "title": "Martwe morze",
+    "itunesId": 1455330424
+  },
+  {
+    "year": 1998,
+    "artist": "Raz, Dwa, Trzy",
+    "title": "Czarna Inez",
+    "itunesId": 898821597
+  },
+  {
     "year": 1999,
     "artist": "Kayah i Goran Bregović",
     "title": "Śpij kochanie, śpij",
@@ -937,9 +1153,9 @@
   },
   {
     "year": 1999,
-    "artist": "Elektryczne Gitary",
-    "title": "Ja mam szczęście",
-    "itunesId": 1442788430
+    "artist": "Anna Maria Jopek",
+    "title": "Na całej połaci śnieg",
+    "itunesId": 1543689893
   },
   {
     "year": 1999,
@@ -958,5 +1174,29 @@
     "artist": "Kasia Kowalska",
     "title": "To, co może przyjść",
     "itunesId": 1443398922
+  },
+  {
+    "year": 1999,
+    "artist": "Grzegorz Turnau",
+    "title": "Wiem",
+    "itunesId": 690677390
+  },
+  {
+    "year": 1999,
+    "artist": "Shakin' Dudi",
+    "title": "Gdy wracam późno",
+    "itunesId": 1780842027
+  },
+  {
+    "year": 1999,
+    "artist": "Małgorzata Ostrowska",
+    "title": "Lawa",
+    "itunesId": 767781258
+  },
+  {
+    "year": 1999,
+    "artist": "Hey",
+    "title": "Czas spełnienia",
+    "itunesId": 1455625367
   }
 ]

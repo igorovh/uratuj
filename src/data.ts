@@ -11,7 +11,7 @@ export type Song = {
 };
 
 export const FIRST_YEAR = 1980;
-export const LAST_YEAR = 2025;
+export const LAST_YEAR = 2026;
 export const YEARS = Array.from({ length: LAST_YEAR - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
 
 const songs = rawSongs as Song[];
@@ -20,7 +20,7 @@ for (const song of songs) {
   byYear.set(song.year, [...(byYear.get(song.year) ?? []), song]);
 }
 
-export const SONGS_PER_YEAR = 16;
+export const SONGS_PER_YEAR = 20;
 
 export function songsFor(year: number, limit = SONGS_PER_YEAR): Song[] {
   const seen = new Set<string>();

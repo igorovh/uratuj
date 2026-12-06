@@ -37,9 +37,9 @@
   },
   {
     "year": 2020,
-    "artist": "Krzysztof Zalewski",
-    "title": "Wszystko będzie dobrze",
-    "itunesId": 6808215515
+    "artist": "Artur Rojek",
+    "title": "Bez końca",
+    "itunesId": 1499486706
   },
   {
     "year": 2020,
@@ -94,6 +94,30 @@
     "artist": "Marcin Maciejczak",
     "title": "Jak gdyby nic",
     "itunesId": 1499860561
+  },
+  {
+    "year": 2020,
+    "artist": "Mata",
+    "title": "100 dni do matury",
+    "itunesId": 1765984144
+  },
+  {
+    "year": 2020,
+    "artist": "White 2115",
+    "title": "Morgan",
+    "itunesId": 1765742520
+  },
+  {
+    "year": 2020,
+    "artist": "PRO8L3M",
+    "title": "Zadzwoń do mnie",
+    "itunesId": 1678494422
+  },
+  {
+    "year": 2020,
+    "artist": "Wiatr, be vis i Sobel",
+    "title": "Testarossa",
+    "itunesId": 1525934905
   },
   {
     "year": 2021,
@@ -192,6 +216,30 @@
     "itunesId": 1571104548
   },
   {
+    "year": 2021,
+    "artist": "Smolasty",
+    "title": "Duże oczy",
+    "itunesId": 1576397763
+  },
+  {
+    "year": 2021,
+    "artist": "Kinny Zimmer",
+    "title": "Rozmazana kreska",
+    "itunesId": 1765741859
+  },
+  {
+    "year": 2021,
+    "artist": "Avi, Louis Villain i Sarius",
+    "title": "Apollo",
+    "itunesId": 1565979486
+  },
+  {
+    "year": 2021,
+    "artist": "Kizo, Wac Toja i BeMelo",
+    "title": "Nasze lato",
+    "itunesId": 1694538517
+  },
+  {
     "year": 2022,
     "artist": "Dawid Podsiadło",
     "title": "Post",
@@ -241,15 +289,15 @@
   },
   {
     "year": 2022,
-    "artist": "Agnieszka Chylińska",
-    "title": "Jest nas więcej",
-    "itunesId": 1635602136
+    "artist": "Gibbs & Kiełas",
+    "title": "Piękny świat",
+    "itunesId": 1697048268
   },
   {
     "year": 2022,
-    "artist": "Zakopower",
-    "title": "Chwila",
-    "itunesId": 6811991037
+    "artist": "Pezet & Auer",
+    "title": "Dom nad wodą",
+    "itunesId": 1657136204
   },
   {
     "year": 2022,
@@ -283,9 +331,33 @@
   },
   {
     "year": 2022,
-    "artist": "Viki Gabor",
-    "title": "Napad na serce",
-    "itunesId": 1607383173
+    "artist": "Otsochodzi",
+    "title": "Luty",
+    "itunesId": 1633619683
+  },
+  {
+    "year": 2022,
+    "artist": "SB Maffija",
+    "title": "Lawenda",
+    "itunesId": 1765563174
+  },
+  {
+    "year": 2022,
+    "artist": "sanah",
+    "title": "Nic dwa razy",
+    "itunesId": 1649197395
+  },
+  {
+    "year": 2022,
+    "artist": "Mr. Polska",
+    "title": "Złote Tarasy",
+    "itunesId": 1616632695
+  },
+  {
+    "year": 2022,
+    "artist": "Malik Montana, DaChoyce i SRNO",
+    "title": "Jetlag",
+    "itunesId": 1607985611
   },
   {
     "year": 2023,
@@ -373,15 +445,39 @@
   },
   {
     "year": 2023,
-    "artist": "Kortez",
-    "title": "Nie było to pisane nam",
-    "itunesId": 1711612083
+    "artist": "Blacha 2115 & Venom Valentino",
+    "title": "Jolie Jolie",
+    "itunesId": 1704664644
   },
   {
     "year": 2023,
     "artist": "PRO8L3M",
     "title": "Nicea",
     "itunesId": 1704393695
+  },
+  {
+    "year": 2023,
+    "artist": "Gibbs i Opał",
+    "title": "Drive",
+    "itunesId": 1712132632
+  },
+  {
+    "year": 2023,
+    "artist": "Bambi",
+    "title": "Millie Walky",
+    "itunesId": 1714438324
+  },
+  {
+    "year": 2023,
+    "artist": "Gibbs, Jonatan i 4money",
+    "title": "Stan",
+    "itunesId": 1697474830
+  },
+  {
+    "year": 2023,
+    "artist": "club2020, OKI, Otsochodzi, Taco Hemingway i Young Leosia",
+    "title": "Malibu Barbie",
+    "itunesId": 1674060069
   },
   {
     "year": 2024,
@@ -480,6 +576,30 @@
     "itunesId": 1735352811
   },
   {
+    "year": 2024,
+    "artist": "Sobel",
+    "title": "KOCHASZ?",
+    "itunesId": 1786394147
+  },
+  {
+    "year": 2024,
+    "artist": "Kaśka Sochacka",
+    "title": "Szum",
+    "itunesId": 1741994579
+  },
+  {
+    "year": 2024,
+    "artist": "sanah",
+    "title": "Miłość jest ślepa",
+    "itunesId": 1749940410
+  },
+  {
+    "year": 2024,
+    "artist": "Malik Montana i Enzo EBK",
+    "title": "911",
+    "itunesId": 1753742261
+  },
+  {
     "year": 2025,
     "artist": "Oskar Cyms",
     "title": "Co noc",
@@ -574,5 +694,149 @@
     "artist": "Męskie Granie Orkiestra 2025",
     "title": "To bardzo ziemskie",
     "itunesId": 1817628232
+  },
+  {
+    "year": 2025,
+    "artist": "Sobel",
+    "title": "CAŁE LATO",
+    "itunesId": 1808706128
+  },
+  {
+    "year": 2025,
+    "artist": "Malik Montana",
+    "title": "Baciata",
+    "itunesId": 1840716880
+  },
+  {
+    "year": 2025,
+    "artist": "Fukaj, charlie moncler i Hubert.",
+    "title": "NIE CHCĘ WRACAĆ",
+    "itunesId": 1814852042
+  },
+  {
+    "year": 2025,
+    "artist": "Majki, Kumi i Major SPZ",
+    "title": "Uno Momento",
+    "itunesId": 1797345904
+  },
+  {
+    "year": 2026,
+    "artist": "White 2115, VVSimon, Palar i PMBTZ",
+    "title": "CALIFORNIA LOVE",
+    "itunesId": 1884289321
+  },
+  {
+    "year": 2026,
+    "artist": "MIÜ, Pezet i Bedoes 2115",
+    "title": "fantazje",
+    "itunesId": 1883059814
+  },
+  {
+    "year": 2026,
+    "artist": "Tax Free, Malik Montana, Kazior i CUZCO$",
+    "title": "After",
+    "itunesId": 1867178514
+  },
+  {
+    "year": 2026,
+    "artist": "Męskie Granie Orkiestra 2026",
+    "title": "Nareszcie",
+    "itunesId": 1893020735
+  },
+  {
+    "year": 2026,
+    "artist": "Sentino i BNP",
+    "title": "FRISBEE",
+    "itunesId": 1878664720
+  },
+  {
+    "year": 2026,
+    "artist": "Sequento, Cypis i Balanga",
+    "title": "Stan Deweloperski",
+    "itunesId": 6762762139
+  },
+  {
+    "year": 2026,
+    "artist": "David Tango i SxK",
+    "title": "Napalona",
+    "itunesId": 6765661643
+  },
+  {
+    "year": 2026,
+    "artist": "Hellfield, Sentino i CrackHouse",
+    "title": "Mallorca",
+    "itunesId": 6766554835
+  },
+  {
+    "year": 2026,
+    "artist": "Otsochodzi i lohleq",
+    "title": "NIENAWIDZĘ WARSZAWY",
+    "itunesId": 6812310454
+  },
+  {
+    "year": 2026,
+    "artist": "Gibbs, Kukon i Jonatan",
+    "title": "Ty masz",
+    "itunesId": 1893386762
+  },
+  {
+    "year": 2026,
+    "artist": "Modelki i Vłodarski",
+    "title": "Lubię cię jak lato",
+    "itunesId": 1890215223
+  },
+  {
+    "year": 2026,
+    "artist": "Wac Toja",
+    "title": "KOLEJNA NOC",
+    "itunesId": 1882675538
+  },
+  {
+    "year": 2026,
+    "artist": "rydawarrior i CUZCO$",
+    "title": "NOWE CIOCIE",
+    "itunesId": 6770927849
+  },
+  {
+    "year": 2026,
+    "artist": "Kizo, MIÜ, Diiya i clearmind",
+    "title": "POLSKA VIXA",
+    "itunesId": 1886708898
+  },
+  {
+    "year": 2026,
+    "artist": "Major SPZ i Kemzy",
+    "title": "Tajlandia",
+    "itunesId": 6777977267
+  },
+  {
+    "year": 2026,
+    "artist": "MJ Deli",
+    "title": "DELI SUPREME",
+    "itunesId": 6792724995
+  },
+  {
+    "year": 2026,
+    "artist": "Fagata i Mata",
+    "title": "FREAKY",
+    "itunesId": 1868413532
+  },
+  {
+    "year": 2026,
+    "artist": "Zalia",
+    "title": "tylko kochaj mnie",
+    "itunesId": 6779606838
+  },
+  {
+    "year": 2026,
+    "artist": "OKI, Ewa Farna, Young Igi i Otsochodzi",
+    "title": "jeszcze raz?",
+    "itunesId": 6772375137
+  },
+  {
+    "year": 2026,
+    "artist": "Dawid Podsiadło",
+    "title": "sezon",
+    "itunesId": 1890209806
   }
 ]

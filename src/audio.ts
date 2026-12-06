@@ -1,96 +1,183 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Song } from "./data";
+import { YouTubeClip } from "./youtube";
+
+/** What the UI reads to draw progress, whichever source plays. */
+export type Media = EventTarget & { readonly currentTime: number; readonly duration: number; readonly paused: boolean };
 
 export type Player = {
   /** Song that is audible right now. */
   playingId: string | null;
   /** Song loaded in the player, playing or paused. */
   loadedId: string | null;
-  element: HTMLAudioElement;
-  play: (id: string, url: string | null) => void;
-  toggle: (id: string, url: string | null) => void;
+  /** Where the loaded song plays from; a YouTube song falls back to Apple when its video fails. */
+  source: "apple" | "youtube" | null;
+  element: Media;
+  video: YouTubeClip;
+  /** `clip` stops a YouTube song 30 s after its start, as the timed reveal needs; Apple previews are 30 s anyway. */
+  play: (song: Song, clip?: boolean) => void;
+  toggle: (song: Song) => void;
   pause: () => void;
   resume: () => void;
   stop: () => void;
   seek: (seconds: number) => void;
 };
 
-export function usePlayer(volume: number): Player {
-  const audio = useRef<HTMLAudioElement | null>(null);
-  const [playingId, setPlayingId] = useState<string | null>(null);
-  const [loadedId, setLoadedId] = useState<string | null>(null);
-  const currentId = useRef<string | null>(null);
+export const canPlay = (song: Song) => Boolean(song.youtube || song.preview);
 
-  if (!audio.current) {
-    audio.current = new Audio();
-    audio.current.preload = "auto";
+const FORWARDED = ["timeupdate", "durationchange", "loadedmetadata", "seeked", "emptied", "ended", "play", "pause"];
+
+// Re-emits the events of whichever source is active, so listeners don't care where the sound comes from.
+class Output extends EventTarget implements Media {
+  readonly audio = new Audio();
+  readonly video = new YouTubeClip();
+  active: HTMLAudioElement | YouTubeClip = this.audio;
+
+  constructor() {
+    super();
+    this.audio.preload = "auto";
+    for (const source of [this.audio, this.video]) {
+      for (const type of FORWARDED) {
+        source.addEventListener(type, () => {
+          if (this.active === source) this.dispatchEvent(new Event(type));
+        });
+      }
+    }
   }
 
-  useEffect(() => {
-    const el = audio.current!;
-    const onEnd = () => setPlayingId(null);
-    el.addEventListener("ended", onEnd);
-    return () => {
-      el.removeEventListener("ended", onEnd);
-      el.pause();
-    };
-  }, []);
+  get currentTime() {
+    return this.active.currentTime;
+  }
 
-  useEffect(() => {
-    audio.current!.volume = volume;
-  }, [volume]);
+  get duration() {
+    return this.active.duration;
+  }
 
-  const load = useCallback((id: string | null) => {
-    currentId.current = id;
-    setLoadedId(id);
-  }, []);
+  get paused() {
+    return this.active.paused;
+  }
 
-  const stop = useCallback(() => {
-    audio.current!.pause();
-    load(null);
-    setPlayingId(null);
-  }, [load]);
+  use(next: HTMLAudioElement | YouTubeClip) {
+    const previous = this.active;
+    if (next === previous) return;
+    this.active = next;
+    previous.pause();
+    if (previous === this.video) this.video.stop();
+    this.dispatchEvent(new Event("emptied"));
+  }
+}
 
-  const play = useCallback(
-    (id: string, url: string | null) => {
-      const el = audio.current!;
-      if (!url) return stop();
-      if (el.src !== url) el.src = url;
+export function usePlayer(volume: number): Player {
+  const output = useRef<Output | null>(null);
+  const [playingId, setPlayingId] = useState<string | null>(null);
+  const [loadedId, setLoadedId] = useState<string | null>(null);
+  const [source, setSource] = useState<Player["source"]>(null);
+  const current = useRef<Song | null>(null);
+
+  output.current ??= new Output();
+  const out = output.current;
+
+  const playApple = useCallback(
+    (song: Song) => {
+      const el = out.audio;
+      out.use(el);
+      setSource("apple");
+      if (el.src !== song.preview) el.src = song.preview!;
       el.currentTime = 0;
-      load(id);
-      setPlayingId(id);
       // Rejected when the browser blocks autoplay; the card still shows, the user can press play.
       el.play().catch(() => setPlayingId(null));
     },
-    [load, stop],
+    [out],
+  );
+
+  useEffect(() => {
+    const onEnd = () => setPlayingId(null);
+    // The video pauses itself when it never starts, e.g. when the browser blocks autoplay.
+    const onPause = () => {
+      if (out.active === out.video) setPlayingId(null);
+    };
+    // A removed, blocked or region-locked video plays the Apple preview instead.
+    const onVideoError = () => {
+      const song = current.current;
+      if (song?.preview) {
+        setPlayingId(song.id);
+        playApple(song);
+      } else setPlayingId(null);
+    };
+    out.addEventListener("ended", onEnd);
+    out.video.addEventListener("pause", onPause);
+    out.video.addEventListener("error", onVideoError);
+    return () => {
+      out.removeEventListener("ended", onEnd);
+      out.video.removeEventListener("pause", onPause);
+      out.video.removeEventListener("error", onVideoError);
+      out.audio.pause();
+      out.video.pause();
+    };
+  }, [out, playApple]);
+
+  useEffect(() => {
+    out.audio.volume = volume;
+    out.video.setVolume(volume);
+  }, [out, volume]);
+
+  const stop = useCallback(() => {
+    out.audio.pause();
+    out.video.stop();
+    current.current = null;
+    setLoadedId(null);
+    setSource(null);
+    setPlayingId(null);
+  }, [out]);
+
+  const play = useCallback(
+    (song: Song, clip = false) => {
+      if (!canPlay(song)) return stop();
+      current.current = song;
+      setLoadedId(song.id);
+      setPlayingId(song.id);
+      if (song.youtube) {
+        out.use(out.video);
+        setSource("youtube");
+        out.video.load(song.youtube, clip);
+        out.video.play();
+      } else playApple(song);
+    },
+    [out, stop, playApple],
   );
 
   const pause = useCallback(() => {
-    audio.current!.pause();
+    out.active.pause();
     setPlayingId(null);
-  }, []);
+  }, [out]);
 
   const resume = useCallback(() => {
-    const id = currentId.current;
-    if (!id) return;
-    setPlayingId(id);
-    audio.current!.play().catch(() => setPlayingId(null));
-  }, []);
+    const song = current.current;
+    if (!song) return;
+    setPlayingId(song.id);
+    if (out.active === out.video) out.video.play();
+    else out.audio.play().catch(() => setPlayingId(null));
+  }, [out]);
 
   const toggle = useCallback(
-    (id: string, url: string | null) => {
-      if (currentId.current !== id) play(id, url);
-      else if (audio.current!.paused) resume();
+    (song: Song) => {
+      if (current.current?.id !== song.id) play(song);
+      else if (out.paused) resume();
       else pause();
     },
-    [play, pause, resume],
+    [out, play, pause, resume],
   );
 
-  const seek = useCallback((seconds: number) => {
-    audio.current!.currentTime = seconds;
-  }, []);
+  const seek = useCallback(
+    (seconds: number) => {
+      if (out.active === out.video) out.video.seek(seconds);
+      else out.audio.currentTime = seconds;
+    },
+    [out],
+  );
 
   return useMemo(
-    () => ({ playingId, loadedId, element: audio.current!, play, toggle, pause, resume, stop, seek }),
-    [playingId, loadedId, play, toggle, pause, resume, stop, seek],
+    () => ({ playingId, loadedId, source, element: out, video: out.video, play, toggle, pause, resume, stop, seek }),
+    [playingId, loadedId, source, out, play, toggle, pause, resume, stop, seek],
   );
 }

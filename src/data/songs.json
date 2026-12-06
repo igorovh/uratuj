@@ -375,7 +375,12 @@
   "title": "Józek, nie daruję ci tej nocy",
   "itunesId": 1433949583,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/0f/39/48/0f39489d-fdb7-d952-2514-75243a2a5fe4/190295561222.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/95/9a/e1/959ae151-fc1e-52f0-923c-075e7a8bae9f/mzaf_5139128784768569038.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/95/9a/e1/959ae151-fc1e-52f0-923c-075e7a8bae9f/mzaf_5139128784768569038.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "Pl0FomtG7S8",
+   "start": 61
+  }
  },
  {
   "id": "1982-perfect-autobiografia",
@@ -465,7 +470,12 @@
   "title": "51",
   "itunesId": 1781241674,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a9/9a/7a/a99a7ac9-dc2c-661c-554b-d572f68152e1/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/90/10/5d9010e4-1428-abeb-59c4-153d421927f6/mzaf_12160990530078843694.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/90/10/5d9010e4-1428-abeb-59c4-153d421927f6/mzaf_12160990530078843694.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "1T3XR8CIfLM",
+   "start": 118
+  }
  },
  {
   "id": "1982-tsa-zwierzenia-kontestatora",
@@ -915,7 +925,12 @@
   "title": "Daj mi tę noc",
   "itunesId": 1731398235,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/5a/db/f6/5adbf636-af61-ece1-6cba-55e9ecea1de6/24UMGIM16528.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/78/2e/6a/782e6a67-0ac9-f345-70c0-89cfc3bd3608/mzaf_13784260752695834672.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/78/2e/6a/782e6a67-0ac9-f345-70c0-89cfc3bd3608/mzaf_13784260752695834672.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "vnS3lbhgR3M",
+   "start": 98
+  }
  },
  {
   "id": "1985-lady-pank-sztuka-latania",
@@ -1545,7 +1560,12 @@
   "title": "Byłaś serca biciem",
   "itunesId": 1542580817,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/eb/15/09/eb15095c-48df-147c-0726-4fda0bd91245/5059460061040.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/af/76/4e/af764eac-64cc-77db-746b-6564d8b42b14/mzaf_865165489561534454.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/af/76/4e/af764eac-64cc-77db-746b-6564d8b42b14/mzaf_865165489561534454.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "SNn5ZuWS8JQ",
+   "start": 26
+  }
  },
  {
   "id": "1988-kult-jezdzcy",
@@ -3057,7 +3077,12 @@
   "title": "Orła cień",
   "itunesId": 1163807178,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/78/ed/04/78ed04ac-206c-4631-c00e-6f89fe058074/5907812245764.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/ed/1e/3aed1e5a-d5d9-094f-9d9c-85916650c165/mzaf_4363069604241543747.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/ed/1e/3aed1e5a-d5d9-094f-9d9c-85916650c165/mzaf_4363069604241543747.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "ZVF5x-YzUBY",
+   "start": 9
+  }
  },
  {
   "id": "1997-budka-suflera-takie-tango",
@@ -3408,7 +3433,12 @@
   "title": "Martwe morze",
   "itunesId": 1455330424,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/f3/ae/19/f3ae19cb-9944-3479-8b86-32026a552979/dj.xqwkmahu.png/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/fb/51/f3fb5137-a5cb-9008-5569-835709ea01ed/mzaf_2638971298672288037.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/fb/51/f3fb5137-a5cb-9008-5569-835709ea01ed/mzaf_2638971298672288037.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "OqPwjmi9hCg",
+   "start": 71
+  }
  },
  {
   "id": "1998-raz-dwa-trzy-czarna-inez",
@@ -4128,7 +4158,12 @@
   "title": "Antidotum",
   "itunesId": 1443524681,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/a4/65/68/a46568eb-e514-0d64-be79-068a3a3b7e4d/00044006650128.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c4/68/6a/c4686ad5-de5a-102d-0e0f-ac20b7de5ce1/mzaf_353681834823140708.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c4/68/6a/c4686ad5-de5a-102d-0e0f-ac20b7de5ce1/mzaf_353681834823140708.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "8LmwM1sug74",
+   "start": 78
+  }
  },
  {
   "id": "2002-anna-maria-jopek-i-pat-metheny-tam-gdzie-nie-siega-wzrok",

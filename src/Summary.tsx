@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Picks } from "./App";
-import type { Player } from "./audio";
+import { type Player, canPlay } from "./audio";
 import { YEARS, findSong } from "./data";
 import { PlayerBar } from "./PlayerBar";
 import { sharePath } from "./share";
@@ -102,10 +102,10 @@ export function Summary(props: Props) {
                         <button
                           type="button"
                           className="tape-art"
-                          onClick={() => player.toggle(song.id, song.preview)}
+                          onClick={() => player.toggle(song)}
                           aria-label={`${player.playingId === song.id ? "Zatrzymaj" : "Posłuchaj"}: ${song.artist}, ${song.title}`}
                           aria-pressed={player.playingId === song.id}
-                          disabled={!song.preview}
+                          disabled={!canPlay(song)}
                         >
                           {song.art && (
                             <img src={song.art.replace("600x600", "120x120")} alt="" width={120} height={120} loading="lazy" />

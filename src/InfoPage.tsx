@@ -24,8 +24,8 @@ function Privacy() {
     <article className="info-body">
       <h1 className="cover-title">Prywatność</h1>
       <p className="standfirst">
-        Krótko: nie zbieramy danych, po których da się Cię rozpoznać. Nie ma kont, ciasteczek ani reklam. Liczymy tylko
-        anonimowe odwiedziny.
+        Krótko: nie zbieramy danych, po których da się Cię rozpoznać. Nie ma kont ani naszych ciasteczek (YouTube
+        ma swoje, opisane niżej). Sami nie pokazujemy reklam. Liczymy tylko anonimowe odwiedziny.
       </p>
 
       <h2>Kto prowadzi stronę</h2>
@@ -87,6 +87,20 @@ function Privacy() {
         Linki do Spotify, YouTube, Apple Music i Tidala otwierają ich strony. Od tej chwili obowiązują już ich zasady.
       </p>
 
+      <h2>Piosenki z YouTube</h2>
+      <p>
+        Piosenki grają w odtwarzaczu YouTube. Gdy filmu nie ma albo nie działa, gra 30-sekundowa próbka z Apple Music.
+        Odtwarzacz YouTube ładuje się dopiero wtedy, gdy zacznie grać pierwsza piosenka. Wcześniej strona nie łączy się
+        z YouTube.
+      </p>
+      <p>
+        Używamy trybu rozszerzonej prywatności (youtube-nocookie.com). W tym trybie YouTube nie używa obejrzenia do
+        dopasowania reklam i polecanych filmów. Gdy odtwarzacz się załaduje, YouTube (Google) widzi Twój adres IP i wie,
+        który film oglądasz. Zapisuje też własne ciasteczka (na przykład YSC i VISITOR_INFO1_LIVE) i dane odtwarzacza
+        w pamięci przeglądarki. YouTube może pokazać reklamę przed filmem. Nie mamy na nią wpływu i nic z niej nie
+        dostajemy. Zasady YouTube: <a href="https://policies.google.com/privacy?hl=pl" rel="noreferrer">Google</a>.
+      </p>
+
       <h2>Twoje prawa</h2>
       <p>
         Możesz poprosić o usunięcie swoich głosów. Podaj wtedy losowy numer z pamięci przeglądarki, bo tylko po nim
@@ -119,7 +133,8 @@ function Terms() {
 
       <h2>Muzyka i znaki towarowe</h2>
       <p>
-        Okładki i 30-sekundowe próbki udostępnia Apple Music. Prawa do nich mają ich właściciele. Nazwy Spotify, YouTube,
+        Piosenki grają w oficjalnym odtwarzaczu YouTube, na zasadach YouTube. Okładki i zapasowe 30-sekundowe próbki
+        udostępnia Apple Music. Prawa do nagrań i okładek mają ich właściciele. Nazwy Spotify, YouTube,
         Apple Music i Tidal należą do ich właścicieli. Strona nie jest z nimi powiązana.
       </p>
       <p>

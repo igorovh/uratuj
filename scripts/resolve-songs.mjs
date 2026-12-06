@@ -1,4 +1,5 @@
 // Reads data/raw/*.json, fills in cover art and preview URLs from the iTunes API, writes src/data/songs.json.
+// A raw song may add youtubeId and start (seconds) to play 30 s of a YouTube video instead.
 import { readdir, readFile, writeFile, mkdir } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
@@ -48,6 +49,8 @@ for (const s of raw) {
     itunesId: hit?.trackId ?? null,
     art: hit?.artworkUrl100?.replace("100x100bb", "600x600bb") ?? null,
     preview: hit?.previewUrl ?? null,
+    // Reviewed picks from find-youtube.mjs; the Apple preview stays as the fallback.
+    ...(s.youtubeId && { source: "youtube", youtube: { id: s.youtubeId, start: s.start ?? 0 } }),
   });
 }
 

@@ -268,7 +268,8 @@ async function handleKickChannel(req: Request, srv: Bun.Server<unknown>) {
 const SECURITY_HEADERS = {
   "content-security-policy": [
     "default-src 'self'",
-    "script-src 'self' https://umami.igor.ovh",
+    "script-src 'self' https://umami.igor.ovh https://www.youtube.com",
+    "frame-src https://www.youtube-nocookie.com",
     "img-src 'self' data: https://*.mzstatic.com",
     "media-src https://*.itunes.apple.com https://*.apple.com",
     "style-src 'self' 'unsafe-inline'",

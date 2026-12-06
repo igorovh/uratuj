@@ -1,8 +1,9 @@
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { Picks, Settings } from "./App";
-import type { Player } from "./audio";
-import { YEARS, findSong, songsFor } from "./data";
+import { type Player, canPlay } from "./audio";
+import { type Song, YEARS, findSong, songsFor } from "./data";
+import { VideoSlot } from "./VideoSlot";
 import { SongRow } from "./SongCard";
 import { StreamingLinks } from "./Streaming";
 import { PlayerBar } from "./PlayerBar";
@@ -97,7 +98,7 @@ export function Game(props: Props) {
     setCurrent(i);
     setPaused(false);
     setFocusId(songs[i].id);
-    playerRef.current.play(songs[i].id, songs[i].preview);
+    playerRef.current.play(songs[i], true);
   };
   const revealRef = useRef(reveal);
   revealRef.current = reveal;
@@ -129,7 +130,7 @@ export function Game(props: Props) {
     el.addEventListener("ended", onEnded);
     // A preview paused by the listener waits; one the browser never started moves on.
     const fallback = setTimeout(() => {
-      if (!songs[current]?.preview || (el.paused && el.currentTime === 0)) onEnded();
+      if (!songs[current] || !canPlay(songs[current]) || (el.paused && el.currentTime === 0)) onEnded();
     }, NO_AUDIO_MS);
     return () => {
       el.removeEventListener("ended", onEnded);
@@ -172,13 +173,13 @@ export function Game(props: Props) {
   });
 
   // Saving keeps the player in the year, so the shares show up right away.
-  const save = (id: string, preview: string | null) => {
-    onPick(id);
+  const save = (song: Song) => {
+    onPick(song.id);
     // The pick settles the year, so the chat stops voting; the streamer can reopen it.
     round.stop();
-    setFocusId(id);
+    setFocusId(song.id);
     finishReveal();
-    if (player.loadedId !== id) player.play(id, preview);
+    if (player.loadedId !== song.id) player.play(song);
   };
 
   const showShares = Boolean(pickedId && stats?.total);
@@ -200,7 +201,7 @@ export function Game(props: Props) {
 
   const playAt = (i: number) => {
     setFocusId(songs[i].id);
-    player.play(songs[i].id, songs[i].preview);
+    player.play(songs[i]);
   };
 
   // Next reveals a hidden song; otherwise both directions just play a revealed one and hold the reveal.
@@ -279,25 +280,30 @@ export function Game(props: Props) {
         <section className="spotlight" aria-label="Wybrana piosenka">
           {focus ? (
             <>
-              <button
-                type="button"
-                className="spot-cover"
-                onClick={() => player.toggle(focus.id, focus.preview)}
-                aria-pressed={focusPlaying}
-                aria-label={`${focusPlaying ? "Zatrzymaj" : "Posłuchaj"}: ${focus.artist}, ${focus.title}`}
-                disabled={!focus.preview}
-              >
-                {focus.art ? (
-                  <img src={focus.art} alt="" width={600} height={600} fetchPriority="high" />
-                ) : (
-                  <span className="spot-fallback">{focus.artist}</span>
-                )}
-                <span className="spot-play" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    {focusPlaying ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M7 4l13 8-13 8z" />}
-                  </svg>
-                </span>
-              </button>
+              {/* YouTube asks for its player to be visible and uncovered, so the video replaces the cover. */}
+              {player.source === "youtube" && player.loadedId === focus.id ? (
+                <VideoSlot clip={player.video} className="spot-cover" />
+              ) : (
+                <button
+                  type="button"
+                  className="spot-cover"
+                  onClick={() => player.toggle(focus)}
+                  aria-pressed={focusPlaying}
+                  aria-label={`${focusPlaying ? "Zatrzymaj" : "Posłuchaj"}: ${focus.artist}, ${focus.title}`}
+                  disabled={!canPlay(focus)}
+                >
+                  {focus.art ? (
+                    <img src={focus.art} alt="" width={600} height={600} fetchPriority="high" />
+                  ) : (
+                    <span className="spot-fallback">{focus.artist}</span>
+                  )}
+                  <span className="spot-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      {focusPlaying ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M7 4l13 8-13 8z" />}
+                    </svg>
+                  </span>
+                </button>
+              )}
               <div className="spot-text">
                 <h2 className="spot-title">{focus.title}</h2>
                 <p className="spot-artist">{focus.artist}</p>
@@ -400,7 +406,7 @@ export function Game(props: Props) {
                           // Listening again mid-reveal pauses the reveal instead of skipping to the end.
                           if (revealing) setPaused(true);
                           setFocusId(song.id);
-                          if (song.preview) player.toggle(song.id, song.preview);
+                          if (canPlay(song)) player.toggle(song);
                         }}
                         onReveal={() => reveal(i)}
                       />
@@ -420,7 +426,7 @@ export function Game(props: Props) {
                 className="btn btn-chat"
                 aria-label={`Uratuj wybór czatu: ${songs[chatPick].artist}, ${songs[chatPick].title}`}
                 title={`${songs[chatPick].artist}, „${songs[chatPick].title}”`}
-                onClick={() => save(songs[chatPick].id, songs[chatPick].preview)}
+                onClick={() => save(songs[chatPick])}
               >
                 {`Uratuj wybór czatu: nr ${chatPick + 1}`}
               </button>
@@ -435,7 +441,7 @@ export function Game(props: Props) {
                 type="button"
                 className="btn"
                 aria-label={`Uratuj jednak: ${focus.artist}, ${focus.title}`}
-                onClick={() => save(focus.id, focus.preview)}
+                onClick={() => save(focus)}
               >
                 Uratuj jednak tę
               </button>
@@ -449,7 +455,7 @@ export function Game(props: Props) {
                 type="button"
                 className="btn btn-primary"
                 aria-label={`Uratuj: ${focus.artist}, ${focus.title}`}
-                onClick={() => save(focus.id, focus.preview)}
+                onClick={() => save(focus)}
               >
                 Uratuj tę piosenkę
               </button>

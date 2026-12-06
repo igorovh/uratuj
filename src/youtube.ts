@@ -2,8 +2,12 @@
 // plays a 30-second clip from there, anything the player starts runs to the end.
 export const CLIP_SECONDS = 30;
 const HOST = "https://www.youtube-nocookie.com";
-// A video that hasn't started by then was blocked (autoplay rules, region, a stall); the Apple preview takes over.
-const START_TIMEOUT_MS = 8000;
+// A load that hasn't started gets a play nudge, then one reload; after that the Apple preview takes over.
+const NUDGE_MS = 2000;
+const RETRY_MS = 4000;
+const START_TIMEOUT_MS = 7000;
+// A pause this soon after the start, before the video moved, is the browser blocking sound, not the listener.
+const BLOCKED_MS = 1500;
 const DOCK = { width: 356, height: 200 };
 
 export type Video = { id: string; start: number };
@@ -38,7 +42,6 @@ const PLAYING = 1;
 const PAUSED = 2;
 
 let api: Promise<YTNamespace> | null = null;
-// Loaded on the first YouTube song only, so players who never hit one never talk to Google.
 function loadApi() {
   api ??= new Promise((resolve, reject) => {
     window.onYouTubeIframeAPIReady = () => resolve(window.YT!);
@@ -63,6 +66,8 @@ export class YouTubeClip extends EventTarget {
   private volume = 100;
   private started = false;
   private startedAt = 0;
+  private nudged = 0;
+  private playingSince = 0;
   private poll = 0;
   private host: HTMLDivElement | null = null;
   private slot: HTMLElement | null = null;
@@ -75,6 +80,11 @@ export class YouTubeClip extends EventTarget {
 
   get duration() {
     return this.player && this.video && this.started ? this.player.getDuration() : 0;
+  }
+
+  /** Builds the player ahead of the first song, so a click starts the video right away. */
+  warmUp() {
+    if (!this.player) void this.create();
   }
 
   load(video: Video, clip: boolean) {
@@ -95,6 +105,7 @@ export class YouTubeClip extends EventTarget {
       if (this.player.getPlayerState() === ENDED || !this.started) this.reload();
       else this.player.playVideo();
     } else void this.create();
+    this.nudged = 0;
     this.tick();
   }
 
@@ -132,7 +143,7 @@ export class YouTubeClip extends EventTarget {
     this.show();
   }
 
-  /** Gives up on this video: -1 no API, -2 never started (blocked autoplay, stalled), else YouTube's error code. */
+  /** Gives up on this video: -1 no API, -2 never started, -3 sound blocked, else YouTube's error code. */
   private fail(code: number) {
     this.pause();
     this.dispatchEvent(new CustomEvent("error", { detail: code }));
@@ -162,16 +173,13 @@ export class YouTubeClip extends EventTarget {
       this.creating = false;
       return this.fail(-1);
     }
-    const v = this.video!;
     const iframe = document.createElement("iframe");
+    // Our own buttons drive playback, so the player hides its controls, keyboard and annotations.
     const params = new URLSearchParams({
-      enablejsapi: "1",
-      playsinline: "1",
-      rel: "0",
-      start: String(v.start),
-      origin: location.origin,
+      enablejsapi: "1", playsinline: "1", rel: "0", controls: "0", disablekb: "1", fs: "0", iv_load_policy: "3", origin: location.origin,
     });
-    iframe.src = `${HOST}/embed/${v.id}?${params}`;
+    // Warmed up before any song, the player starts empty and gets its video from loadVideoById.
+    iframe.src = `${HOST}/embed/${this.video?.id ?? ""}?${params}`;
     // The site sends no-referrer, but YouTube refuses embeds without a referrer (error 153).
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.allow = "autoplay; encrypted-media; picture-in-picture";
@@ -188,12 +196,18 @@ export class YouTubeClip extends EventTarget {
         onStateChange: (e) => {
           if (e.data === PLAYING && !this.started) {
             this.started = true;
+            this.playingSince = performance.now();
             this.emit("loadedmetadata");
             this.emit("durationchange");
           }
           // The player's own controls stay usable, so follow them instead of fighting them.
           if (e.data === PLAYING && this.paused && this.video) this.resumeFromPlayer();
-          if (e.data === PAUSED && !this.paused) this.pause();
+          // Loading a new video over a playing one reports the old one paused; only a pause after the start is real.
+          if (e.data === PAUSED && !this.paused && this.started) {
+            const blocked = performance.now() - this.playingSince < BLOCKED_MS && this.currentTime - (this.video?.start ?? 0) < 1;
+            if (blocked) this.fail(-3);
+            else this.pause();
+          }
           if (e.data === ENDED && !this.paused) this.finish();
         },
         onError: (e) => this.fail(e.data),
@@ -205,7 +219,17 @@ export class YouTubeClip extends EventTarget {
     clearInterval(this.poll);
     this.poll = window.setInterval(() => {
       if (this.paused) return;
-      if (!this.started && performance.now() - this.startedAt > START_TIMEOUT_MS) return this.fail(-2);
+      if (!this.started && this.player) {
+        const waited = performance.now() - this.startedAt;
+        // Loads sometimes sit on a black frame until someone presses play; do that for the player, then reload once.
+        if (waited > NUDGE_MS && this.nudged === 0) {
+          this.nudged = 1;
+          this.player.playVideo();
+        } else if (waited > RETRY_MS && this.nudged === 1) {
+          this.nudged = 2;
+          this.player.loadVideoById({ videoId: this.video!.id, startSeconds: this.video!.start });
+        } else if (waited > START_TIMEOUT_MS) return this.fail(-2);
+      } else if (!this.started && performance.now() - this.startedAt > START_TIMEOUT_MS) return this.fail(-2);
       if (this.clip && this.started && this.currentTime >= this.video!.start + CLIP_SECONDS - 0.05) return this.finish();
       this.emit("timeupdate");
     }, 200);

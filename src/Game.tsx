@@ -85,6 +85,9 @@ export function Game(props: Props) {
 
   const navigate = (target: Target) => (pickedId ? go(target) : setPending(target));
 
+  // Most songs play from YouTube, so the player loads with the year instead of on the first click.
+  useEffect(() => player.video.warmUp(), [player.video]);
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -363,6 +366,22 @@ export function Game(props: Props) {
               <div className="spot-full">
                 <span>Cała piosenka</span>
                 <StreamingLinks song={focus} />
+              </div>
+              <div className="spot-source" role="group" aria-label="Źródło dźwięku">
+                <span>Źródło</span>
+                {(["youtube", "apple"] as const).map((source) => (
+                  <button
+                    key={source}
+                    type="button"
+                    aria-pressed={(settings.source ?? "youtube") === source}
+                    onClick={() => {
+                      setSettings({ ...settings, source });
+                      player.prefer(source);
+                    }}
+                  >
+                    {source === "youtube" ? "YouTube" : "Apple Music"}
+                  </button>
+                ))}
               </div>
             </>
           ) : (

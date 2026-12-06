@@ -21,6 +21,8 @@ export type Player = {
   resume: () => void;
   stop: () => void;
   seek: (seconds: number) => void;
+  /** Switches the preferred source; a loaded song starts again from the new one. */
+  prefer: (source: "youtube" | "apple") => void;
 };
 
 export const canPlay = (song: Song) => Boolean(song.youtube || song.preview);
@@ -67,12 +69,14 @@ class Output extends EventTarget implements Media {
   }
 }
 
-export function usePlayer(volume: number): Player {
+export function usePlayer(volume: number, source: "youtube" | "apple"): Player {
   const output = useRef<Output | null>(null);
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [loadedId, setLoadedId] = useState<string | null>(null);
-  const [source, setSource] = useState<Player["source"]>(null);
+  const [active, setSource] = useState<Player["source"]>(null);
   const current = useRef<Song | null>(null);
+  const preferred = useRef(source);
+  preferred.current = source;
 
   output.current ??= new Output();
   const out = output.current;
@@ -102,7 +106,11 @@ export function usePlayer(volume: number): Player {
       if (song?.preview) {
         setPlayingId(song.id);
         playApple(song);
-      } else setPlayingId(null);
+      } else {
+        // Nothing to fall back on: end the song so the reveal moves on instead of waiting.
+        setPlayingId(null);
+        out.dispatchEvent(new Event("ended"));
+      }
     };
     out.addEventListener("ended", onEnd);
     out.video.addEventListener("pause", onPause);
@@ -136,7 +144,7 @@ export function usePlayer(volume: number): Player {
       current.current = song;
       setLoadedId(song.id);
       setPlayingId(song.id);
-      if (song.youtube) {
+      if (song.youtube && !(preferred.current === "apple" && song.preview)) {
         out.use(out.video);
         setSource("youtube");
         out.video.load(song.youtube, clip);
@@ -176,8 +184,16 @@ export function usePlayer(volume: number): Player {
     [out],
   );
 
+  const prefer = useCallback(
+    (next: "youtube" | "apple") => {
+      preferred.current = next;
+      if (current.current) play(current.current);
+    },
+    [play],
+  );
+
   return useMemo(
-    () => ({ playingId, loadedId, source, element: out, video: out.video, play, toggle, pause, resume, stop, seek }),
-    [playingId, loadedId, source, out, play, toggle, pause, resume, stop, seek],
+    () => ({ playingId, loadedId, source: active, element: out, video: out.video, play, toggle, pause, resume, stop, seek, prefer }),
+    [playingId, loadedId, active, out, play, toggle, pause, resume, stop, seek, prefer],
   );
 }

@@ -90,8 +90,8 @@ function Privacy() {
       <h2>Piosenki z YouTube</h2>
       <p>
         Piosenki grają w odtwarzaczu YouTube. Gdy filmu nie ma albo nie działa, gra 30-sekundowa próbka z Apple Music.
-        Odtwarzacz YouTube ładuje się dopiero wtedy, gdy zacznie grać pierwsza piosenka. Wcześniej strona nie łączy się
-        z YouTube.
+        Pod okładką możesz też wybrać źródło „Apple Music”. Odtwarzacz YouTube ładuje się, gdy wejdziesz do roku w grze.
+        Wcześniej strona nie łączy się z YouTube.
       </p>
       <p>
         Używamy trybu rozszerzonej prywatności (youtube-nocookie.com). W tym trybie YouTube nie używa obejrzenia do

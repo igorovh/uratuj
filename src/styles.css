@@ -775,7 +775,7 @@ h3 {
 .spot-cover {
   position: relative;
   display: block;
-  width: min(100%, calc(100dvh - 492px - var(--chat-bar, 0px)));
+  width: min(100%, calc(100dvh - 520px - var(--chat-bar, 0px)));
   min-width: 12rem;
   aspect-ratio: 1;
   padding: 0;
@@ -899,6 +899,35 @@ h3 {
   font-size: var(--text-sm);
   font-variation-settings: "wdth" 100, "opsz" 12;
   color: var(--color-muted);
+}
+
+.spot-source {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-variation-settings: "wdth" 100, "opsz" 12;
+  color: var(--color-muted);
+}
+
+.spot-source span {
+  margin-right: var(--space-2xs);
+}
+
+.spot-source button {
+  padding: 2px 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.spot-source button[aria-pressed="true"] {
+  border-bottom-color: currentColor;
+  color: var(--color-ink);
 }
 
 .spotlight > .btn {
@@ -2094,6 +2123,7 @@ h3 {
 
   .spotlight > .player,
   .spotlight > .spot-full,
+  .spotlight > .spot-source,
   .spotlight > .reveal-controls {
     grid-column: 1 / -1;
   }
@@ -2210,6 +2240,7 @@ h3 {
 
   .reveal-controls,
   .spot-full,
+  .spot-source,
   .spot-actions {
     justify-content: center;
   }

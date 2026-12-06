@@ -27,7 +27,7 @@ export type Player = {
 
 export const canPlay = (song: Song) => Boolean(song.youtube || song.preview);
 
-const FORWARDED = ["timeupdate", "durationchange", "loadedmetadata", "seeked", "emptied", "ended", "play", "pause"];
+const FORWARDED = ["timeupdate", "durationchange", "loadedmetadata", "seeked", "emptied", "ended", "play", "pause", "userplay", "userpause"];
 
 // Re-emits the events of whichever source is active, so listeners don't care where the sound comes from.
 class Output extends EventTarget implements Media {
@@ -96,9 +96,12 @@ export function usePlayer(volume: number, source: "youtube" | "apple"): Player {
 
   useEffect(() => {
     const onEnd = () => setPlayingId(null);
-    // The video pauses itself when it never starts, e.g. when the browser blocks autoplay.
+    // Pausing or playing in YouTube's own controls updates the buttons too.
     const onPause = () => {
       if (out.active === out.video) setPlayingId(null);
+    };
+    const onPlay = () => {
+      if (out.active === out.video && current.current) setPlayingId(current.current.id);
     };
     // A removed, blocked or region-locked video plays the Apple preview instead.
     const onVideoError = () => {
@@ -114,10 +117,12 @@ export function usePlayer(volume: number, source: "youtube" | "apple"): Player {
     };
     out.addEventListener("ended", onEnd);
     out.video.addEventListener("pause", onPause);
+    out.video.addEventListener("play", onPlay);
     out.video.addEventListener("error", onVideoError);
     return () => {
       out.removeEventListener("ended", onEnd);
       out.video.removeEventListener("pause", onPause);
+      out.video.removeEventListener("play", onPlay);
       out.video.removeEventListener("error", onVideoError);
       out.audio.pause();
       out.video.pause();

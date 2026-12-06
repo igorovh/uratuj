@@ -68,6 +68,7 @@ export class YouTubeClip extends EventTarget {
   private startedAt = 0;
   private nudged = 0;
   private playingSince = 0;
+  private lastTime = 0;
   private poll = 0;
   private host: HTMLDivElement | null = null;
   private slot: HTMLElement | null = null;
@@ -149,11 +150,20 @@ export class YouTubeClip extends EventTarget {
     this.dispatchEvent(new CustomEvent("error", { detail: code }));
   }
 
+  // "userpause"/"userplay" mark changes made in YouTube's own controls, so the game can follow them.
   private resumeFromPlayer() {
     this.paused = false;
     this.started = true;
     this.emit("play");
+    this.emit("userplay");
     this.tick();
+  }
+
+  private pausedByPlayer() {
+    this.paused = true;
+    clearInterval(this.poll);
+    this.emit("pause");
+    this.emit("userpause");
   }
 
   private reload() {
@@ -174,9 +184,9 @@ export class YouTubeClip extends EventTarget {
       return this.fail(-1);
     }
     const iframe = document.createElement("iframe");
-    // Our own buttons drive playback, so the player hides its controls, keyboard and annotations.
+    // The player keeps its controls; its keyboard stays off so the game's shortcuts work while it has focus.
     const params = new URLSearchParams({
-      enablejsapi: "1", playsinline: "1", rel: "0", controls: "0", disablekb: "1", fs: "0", iv_load_policy: "3", origin: location.origin,
+      enablejsapi: "1", playsinline: "1", rel: "0", disablekb: "1", iv_load_policy: "3", origin: location.origin,
     });
     // Warmed up before any song, the player starts empty and gets its video from loadVideoById.
     iframe.src = `${HOST}/embed/${this.video?.id ?? ""}?${params}`;
@@ -197,6 +207,7 @@ export class YouTubeClip extends EventTarget {
           if (e.data === PLAYING && !this.started) {
             this.started = true;
             this.playingSince = performance.now();
+            this.lastTime = this.player?.getCurrentTime() ?? 0;
             this.emit("loadedmetadata");
             this.emit("durationchange");
           }
@@ -206,7 +217,7 @@ export class YouTubeClip extends EventTarget {
           if (e.data === PAUSED && !this.paused && this.started) {
             const blocked = performance.now() - this.playingSince < BLOCKED_MS && this.currentTime - (this.video?.start ?? 0) < 1;
             if (blocked) this.fail(-3);
-            else this.pause();
+            else this.pausedByPlayer();
           }
           if (e.data === ENDED && !this.paused) this.finish();
         },
@@ -230,7 +241,11 @@ export class YouTubeClip extends EventTarget {
           this.player.loadVideoById({ videoId: this.video!.id, startSeconds: this.video!.start });
         } else if (waited > START_TIMEOUT_MS) return this.fail(-2);
       } else if (!this.started && performance.now() - this.startedAt > START_TIMEOUT_MS) return this.fail(-2);
-      if (this.clip && this.started && this.currentTime >= this.video!.start + CLIP_SECONDS - 0.05) return this.finish();
+      const now = this.currentTime;
+      // A jump means someone seeked in the player; from then on the song plays out instead of stopping at 30 s.
+      if (this.started && Math.abs(now - this.lastTime) > 2) this.clip = false;
+      this.lastTime = now;
+      if (this.clip && this.started && now >= this.video!.start + CLIP_SECONDS - 0.05) return this.finish();
       this.emit("timeupdate");
     }, 200);
   }

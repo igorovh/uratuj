@@ -85,6 +85,19 @@ export function Game(props: Props) {
 
   const navigate = (target: Target) => (pickedId ? go(target) : setPending(target));
 
+  // Pausing or playing in YouTube's own controls holds or resumes the reveal, like the pause button.
+  useEffect(() => {
+    const el = player.element;
+    const onUserPause = () => setPaused(true);
+    const onUserPlay = () => setPaused(false);
+    el.addEventListener("userpause", onUserPause);
+    el.addEventListener("userplay", onUserPlay);
+    return () => {
+      el.removeEventListener("userpause", onUserPause);
+      el.removeEventListener("userplay", onUserPlay);
+    };
+  }, [player.element]);
+
   // Most songs play from YouTube, so the player loads with the year instead of on the first click.
   useEffect(() => player.video.warmUp(), [player.video]);
 

@@ -91,7 +91,7 @@ export function adminRoutes({ db, dist, clientKey, chatStats }: Deps): Routes {
   }
   const setupHash = sha256(setupToken);
 
-  db.run("CREATE INDEX IF NOT EXISTS votes_updated_at ON votes (updated_at)");
+  db.run("CREATE INDEX IF NOT EXISTS ballots_updated_at ON ballots (updated_at)");
   db.run(`CREATE TABLE IF NOT EXISTS admin_passkeys (
     id TEXT PRIMARY KEY,
     public_key BLOB NOT NULL,
@@ -278,16 +278,17 @@ export function adminRoutes({ db, dist, clientKey, chatStats }: Deps): Routes {
   }
 
   const perVoter = db.prepare<{ n: number; first: number; last: number }, []>(
-    "SELECT COUNT(*) AS n, MIN(updated_at) AS first, MAX(updated_at) AS last FROM votes GROUP BY voter",
+    "SELECT COUNT(*) AS n, MIN(updated_at) AS first, MAX(updated_at) AS last FROM ballots GROUP BY voter",
   );
+  // Kept up to date with every saved vote, so no GROUP BY over all ballots.
   const perSong = db.prepare<{ year: number; song: string; n: number }, []>(
-    "SELECT year, song, COUNT(*) AS n FROM votes GROUP BY year, song",
+    "SELECT year, song, n FROM tallies WHERE n > 0",
   );
   // Integer division buckets by Warsaw day; DST shifts the edge by an hour on two days a year.
   const perDay = db.prepare<{ d: number; n: number }, [number, number]>(
-    "SELECT (updated_at + ?1) / 86400000 AS d, COUNT(*) AS n FROM votes WHERE updated_at >= ?2 GROUP BY d",
+    "SELECT (updated_at + ?1) / 86400000 AS d, COUNT(*) AS n FROM ballots WHERE updated_at >= ?2 GROUP BY d",
   );
-  const countSince = db.prepare<{ n: number }, [number]>("SELECT COUNT(*) AS n FROM votes WHERE updated_at >= ?");
+  const countSince = db.prepare<{ n: number }, [number]>("SELECT COUNT(*) AS n FROM ballots WHERE updated_at >= ?");
   const songInfo = new Map((songs as Song[]).map((s) => [s.id, s]));
   const brief = (s: Song) => ({ id: s.id, year: s.year, title: s.title, artist: s.artist });
 

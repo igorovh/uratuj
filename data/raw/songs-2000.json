@@ -109,15 +109,17 @@
   },
   {
     "year": 2000,
-    "artist": "Kaliber 44",
-    "title": "Normalnie o tej porze",
-    "itunesId": 1098847011
+    "artist": "Łzy",
+    "title": "Narcyz się nazywam",
+    "youtubeId": "vpKjRW06trU",
+    "start": 103
   },
   {
     "year": 2000,
-    "artist": "Nosowska",
-    "title": "Keskese",
-    "itunesId": 1443635063
+    "artist": "Łzy",
+    "title": "Agnieszka już dawno…",
+    "youtubeId": "kFGz063lzmA",
+    "start": 154
   },
   {
     "year": 2001,
@@ -219,7 +221,9 @@
     "year": 2001,
     "artist": "Peja/Slums Attack",
     "title": "Jest jedna rzecz",
-    "itunesId": 1708019204
+    "itunesId": 1708019204,
+    "youtubeId": "T1FeI-qady4",
+    "start": 8
   },
   {
     "year": 2001,
@@ -229,9 +233,10 @@
   },
   {
     "year": 2001,
-    "artist": "Yugoton",
-    "title": "Rzadko widuję cię z dziewczętami",
-    "itunesId": 1019522667
+    "artist": "Akurat",
+    "title": "Lubię mówić z Tobą",
+    "youtubeId": "BwBG_H5oYos",
+    "start": 38
   },
   {
     "year": 2001,
@@ -331,9 +336,10 @@
   },
   {
     "year": 2002,
-    "artist": "Blue Café",
-    "title": "Kochamy siebie",
-    "itunesId": 690792517
+    "artist": "Myslovitz",
+    "title": "Chciałbym umrzeć z miłości",
+    "youtubeId": "CIxl2iIYadI",
+    "start": 68
   },
   {
     "year": 2002,
@@ -357,9 +363,10 @@
   },
   {
     "year": 2002,
-    "artist": "Anna Maria Jopek i Pat Metheny",
-    "title": "Tam, gdzie nie sięga wzrok",
-    "itunesId": 1886282783
+    "artist": "Łzy",
+    "title": "Jestem jaka jestem",
+    "youtubeId": "yzjBX0d3XNk",
+    "start": 51
   },
   {
     "year": 2003,
@@ -477,9 +484,10 @@
   },
   {
     "year": 2003,
-    "artist": "Natalia Kukulska",
-    "title": "Kamienie",
-    "itunesId": 1443177621
+    "artist": "Łzy",
+    "title": "Oczy szeroko zamknięte",
+    "youtubeId": "GcpWgaGeFd8",
+    "start": 67
   },
   {
     "year": 2004,

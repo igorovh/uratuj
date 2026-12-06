@@ -219,7 +219,9 @@
     "year": 1981,
     "artist": "Krystyna Prońko",
     "title": "Psalm stojących w kolejce",
-    "itunesId": 1462306918
+    "itunesId": 1462306918,
+    "youtubeId": "aU-3t8Wav7U",
+    "start": 12
   },
   {
     "year": 1981,
@@ -299,13 +301,17 @@
     "year": 1982,
     "artist": "Republika",
     "title": "Biała flaga",
-    "itunesId": 930054893
+    "itunesId": 930054893,
+    "youtubeId": "gHUDbpI8Ulk",
+    "start": 80
   },
   {
     "year": 1982,
     "artist": "Budka Suflera",
     "title": "Jolka, Jolka pamiętasz",
-    "itunesId": 1481872523
+    "itunesId": 1481872523,
+    "youtubeId": "Z3Nxamh3-t0",
+    "start": 103
   },
   {
     "year": 1982,
@@ -317,9 +323,10 @@
   },
   {
     "year": 1982,
-    "artist": "TSA",
-    "title": "Zwierzenia kontestatora",
-    "itunesId": 1781241665
+    "artist": "Lombard",
+    "title": "Diamentowa kula",
+    "youtubeId": "mCsr14AtDv0",
+    "start": 85
   },
   {
     "year": 1982,
@@ -349,13 +356,16 @@
     "year": 1982,
     "artist": "Lombard",
     "title": "Przeżyj to sam",
-    "itunesId": 915322223
+    "itunesId": 915322223,
+    "youtubeId": "G7OgVpWQs5s",
+    "start": 302
   },
   {
     "year": 1982,
-    "artist": "Izabela Trojanowska",
-    "title": "Układy",
-    "itunesId": 1533412139
+    "artist": "Republika",
+    "title": "Telefony",
+    "youtubeId": "qEXyPSBYbMA",
+    "start": 57
   },
   {
     "year": 1982,
@@ -415,13 +425,16 @@
     "year": 1983,
     "artist": "Krystyna Prońko",
     "title": "Jesteś lekiem na całe zło",
-    "itunesId": 1462306820
+    "itunesId": 1462306820,
+    "youtubeId": "zE8IQHyNxEY",
+    "start": 95
   },
   {
     "year": 1983,
-    "artist": "Vox",
-    "title": "Szczęśliwej drogi już czas",
-    "itunesId": 1855904914
+    "artist": "Lombard",
+    "title": "Szklana pogoda",
+    "youtubeId": "SCrR7od_fck",
+    "start": 42
   },
   {
     "year": 1983,
@@ -431,27 +444,32 @@
   },
   {
     "year": 1983,
-    "artist": "Republika",
-    "title": "Arktyka",
-    "itunesId": 697065353
+    "artist": "Oddział Zamknięty",
+    "title": "Andzia i ja",
+    "youtubeId": "r-v2QLmAmOs",
+    "start": 55
   },
   {
     "year": 1983,
-    "artist": "Kombi",
-    "title": "Linia życia",
-    "itunesId": 1812891053
+    "artist": "Lombard",
+    "title": "Taniec pingwina na szkle",
+    "youtubeId": "gCeKc1Tel2A",
+    "start": 46
   },
   {
     "year": 1983,
     "artist": "Budka Suflera",
     "title": "Noc komety",
-    "itunesId": 1481872510
+    "itunesId": 1481872510,
+    "youtubeId": "ueB0rsmoJKo",
+    "start": 132
   },
   {
     "year": 1983,
-    "artist": "TSA",
-    "title": "Trzy zapałki",
-    "itunesId": 1099465576
+    "artist": "Oddział Zamknięty",
+    "title": "Obudź się",
+    "youtubeId": "b7l6ksWZi-8",
+    "start": 76
   },
   {
     "year": 1983,
@@ -491,9 +509,10 @@
   },
   {
     "year": 1984,
-    "artist": "Kapitan Nemo",
-    "title": "Zimne kino",
-    "itunesId": 1814258819
+    "artist": "Lombard",
+    "title": "Stan gotowości",
+    "youtubeId": "cMhLQd7Sv3A",
+    "start": 169
   },
   {
     "year": 1984,
@@ -539,9 +558,10 @@
   },
   {
     "year": 1984,
-    "artist": "Kapitan Nemo",
-    "title": "Twoja Lorelei",
-    "itunesId": 1814259004
+    "artist": "Oddział Zamknięty",
+    "title": "To tylko pech",
+    "youtubeId": "6QD8buRoiAs",
+    "start": 48
   },
   {
     "year": 1984,
@@ -551,9 +571,10 @@
   },
   {
     "year": 1984,
-    "artist": "Klaus Mitffoch",
-    "title": "Jezu, jak się cieszę",
-    "itunesId": 1827037029
+    "artist": "L-4",
+    "title": "Superpara",
+    "youtubeId": "DPChQxUrAKU",
+    "start": 47
   },
   {
     "year": 1984,
@@ -564,8 +585,9 @@
   {
     "year": 1984,
     "artist": "Republika",
-    "title": "Poranna wiadomość",
-    "itunesId": 905423819
+    "title": "Tak długo czekam (Ciało)",
+    "youtubeId": "2CAJdcj1rh0",
+    "start": 174
   },
   {
     "year": 1984,
@@ -575,9 +597,10 @@
   },
   {
     "year": 1984,
-    "artist": "2 plus 1",
-    "title": "Wielki mały człowiek",
-    "itunesId": 1485452815
+    "artist": "TSA",
+    "title": "Heavy metal świat",
+    "youtubeId": "otdZKH1Xqlo",
+    "start": 33
   },
   {
     "year": 1984,
@@ -614,8 +637,8 @@
     "artist": "Bolter",
     "title": "Daj mi tę noc",
     "itunesId": 1731398235,
-    "youtubeId": "vnS3lbhgR3M",
-    "start": 98
+    "youtubeId": "TcNA3H1PVpE",
+    "start": 35
   },
   {
     "year": 1985,
@@ -709,15 +732,17 @@
   },
   {
     "year": 1985,
-    "artist": "Tilt",
-    "title": "Każdy się boi swojej paranoi",
-    "itunesId": 1481885856
+    "artist": "Lombard",
+    "title": "Kryształowa",
+    "youtubeId": "ylCVvZq5FmU",
+    "start": 49
   },
   {
     "year": 1985,
-    "artist": "Majka Jeżowska",
-    "title": "Papierowy man",
-    "itunesId": 1473942399
+    "artist": "Lombard",
+    "title": "Mam dość",
+    "youtubeId": "1q9itGf7IsM",
+    "start": 55
   },
   {
     "year": 1985,
@@ -1121,7 +1146,9 @@
     "year": 1989,
     "artist": "De Mono",
     "title": "Kochać inaczej",
-    "itunesId": 946414659
+    "itunesId": 946414659,
+    "youtubeId": "PElie5a5q_Y",
+    "start": 85
   },
   {
     "year": 1989,

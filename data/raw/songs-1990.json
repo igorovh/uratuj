@@ -51,7 +51,9 @@
     "year": 1990,
     "artist": "De Mono",
     "title": "Zostańmy sami",
-    "itunesId": 1222009654
+    "itunesId": 1222009654,
+    "youtubeId": "1XiMpgQ1s_g",
+    "start": 41
   },
   {
     "year": 1990,
@@ -75,7 +77,9 @@
     "year": 1990,
     "artist": "De Mono",
     "title": "Moje miasto nocą",
-    "itunesId": 1222009658
+    "itunesId": 1222009658,
+    "youtubeId": "3XHKdvQjKpE",
+    "start": 42
   },
   {
     "year": 1990,
@@ -109,15 +113,17 @@
   },
   {
     "year": 1990,
-    "artist": "Tilt",
-    "title": "Gdzie te serca?",
-    "itunesId": 1482935234
+    "artist": "Ziyo",
+    "title": "Wyspy (Bliżej gwiazd)",
+    "youtubeId": "_2qFnGLuHtE",
+    "start": 58
   },
   {
     "year": 1990,
-    "artist": "Lombard",
-    "title": "Welcome Home, Bóg w dom",
-    "itunesId": 1250036798
+    "artist": "Ziyo",
+    "title": "Każdy krok",
+    "youtubeId": "QdEctGlD_1s",
+    "start": 50
   },
   {
     "year": 1991,
@@ -231,7 +237,9 @@
     "year": 1991,
     "artist": "Kazik",
     "title": "Spalam się",
-    "itunesId": 1098875814
+    "itunesId": 1098875814,
+    "youtubeId": "ErxGIj0I_c8",
+    "start": 21
   },
   {
     "year": 1991,
@@ -325,21 +333,26 @@
   },
   {
     "year": 1992,
-    "artist": "Róże Europy",
-    "title": "Wesołych świąt",
-    "itunesId": 1469027987
+    "artist": "Elektryczne Gitary",
+    "title": "Jestem z miasta",
+    "youtubeId": "a_I94dWg0p0",
+    "start": 6
   },
   {
     "year": 1992,
     "artist": "Elektryczne Gitary",
     "title": "To koniec",
-    "itunesId": 881449264
+    "itunesId": 881449264,
+    "youtubeId": "WNnzw90vxrE",
+    "start": 17
   },
   {
     "year": 1992,
     "artist": "De Mono",
     "title": "Ostatni pocałunek",
-    "itunesId": 1222009961
+    "itunesId": 1222009961,
+    "youtubeId": "2o6hfmW1cII",
+    "start": 88
   },
   {
     "year": 1992,
@@ -476,8 +489,9 @@
   {
     "year": 1993,
     "artist": "Elektryczne Gitary",
-    "title": "Nie pij Piotrek",
-    "itunesId": 1720216750
+    "title": "Wytrąciłaś",
+    "youtubeId": "_FosDfyBMvQ",
+    "start": 60
   },
   {
     "year": 1994,
@@ -535,9 +549,10 @@
   },
   {
     "year": 1994,
-    "artist": "Top One",
-    "title": "Złota Yokohama",
-    "itunesId": 1732693778
+    "artist": "Varius Manx",
+    "title": "Piosenka księżycowa",
+    "youtubeId": "guJ25FxCwmY",
+    "start": 46
   },
   {
     "year": 1994,
@@ -607,9 +622,10 @@
   },
   {
     "year": 1995,
-    "artist": "Kayah",
-    "title": "Jak liść",
-    "itunesId": 1047910188
+    "artist": "Varius Manx",
+    "title": "Pocałuj noc",
+    "youtubeId": "Xby1imQDs3E",
+    "start": 61
   },
   {
     "year": 1995,
@@ -839,7 +855,7 @@
     "title": "Orła cień",
     "itunesId": 1163807178,
     "youtubeId": "ZVF5x-YzUBY",
-    "start": 9
+    "start": 10
   },
   {
     "year": 1997,
@@ -891,9 +907,10 @@
   },
   {
     "year": 1997,
-    "artist": "Pidżama Porno",
-    "title": "Ezoteryczny Poznań",
-    "itunesId": 1690347414
+    "artist": "Varius Manx",
+    "title": "Ruchome piaski",
+    "youtubeId": "2RqI9fvw94s",
+    "start": 71
   },
   {
     "year": 1997,
@@ -951,15 +968,17 @@
   },
   {
     "year": 1997,
-    "artist": "Kazik",
-    "title": "Maciek, ja tylko żartowałem",
-    "itunesId": 1098869916
+    "artist": "Maryla Rodowicz",
+    "title": "Łatwopalni",
+    "youtubeId": "_Fu2NySfFlE",
+    "start": 25
   },
   {
     "year": 1997,
-    "artist": "Budka Suflera",
-    "title": "Jeden raz",
-    "itunesId": 1454675911
+    "artist": "Anna Maria Jopek",
+    "title": "Ale jestem",
+    "youtubeId": "PTfxCyISzOk",
+    "start": 58
   },
   {
     "year": 1998,
@@ -1157,9 +1176,10 @@
   },
   {
     "year": 1999,
-    "artist": "Anna Maria Jopek",
-    "title": "Na całej połaci śnieg",
-    "itunesId": 1543689893
+    "artist": "Anna Maria Jopek i Michał Żebrowski",
+    "title": "Wspomnienie",
+    "youtubeId": "E1WCx006PiI",
+    "start": 29
   },
   {
     "year": 1999,
@@ -1187,9 +1207,10 @@
   },
   {
     "year": 1999,
-    "artist": "Shakin' Dudi",
-    "title": "Gdy wracam późno",
-    "itunesId": 1780842027
+    "artist": "Budka Suflera",
+    "title": "Piąty bieg",
+    "youtubeId": "ccJw0xx2Nrw",
+    "start": 70
   },
   {
     "year": 1999,

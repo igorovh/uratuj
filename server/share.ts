@@ -93,6 +93,10 @@ export async function sharedImage(code: string) {
   covers.forEach((img, n) => {
     const x0 = offset + (n % grid) * (tile + gap);
     const y0 = offset + Math.floor(n / grid) * (tile + gap);
+    // YouTube thumbnails are 16:9, so every cover is cropped to its centre square.
+    const side = img ? Math.min(img.width, img.height) : 0;
+    const left = img ? Math.floor((img.width - side) / 2) : 0;
+    const top = img ? Math.floor((img.height - side) / 2) : 0;
     for (let y = 0; y < tile; y++) {
       for (let x = 0; x < tile; x++) {
         const out = ((y0 + y) * SIZE + x0 + x) * 4;
@@ -100,8 +104,8 @@ export async function sharedImage(code: string) {
           data.set([0xd8, 0xd4, 0xca, 255], out);
           continue;
         }
-        const sx = Math.min(img.width - 1, Math.floor((x * img.width) / tile));
-        const sy = Math.min(img.height - 1, Math.floor((y * img.height) / tile));
+        const sx = left + Math.min(side - 1, Math.floor((x * side) / tile));
+        const sy = top + Math.min(side - 1, Math.floor((y * side) / tile));
         const src = (sy * img.width + sx) * 4;
         data.set(img.data.subarray(src, src + 4), out);
       }

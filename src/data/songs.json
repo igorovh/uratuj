@@ -330,7 +330,12 @@
   "title": "Psalm stojących w kolejce",
   "itunesId": 1462306918,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/f9/58/61/f95861f8-33a5-7356-df59-b134db5ea552/Osobista_kolekcja_2.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e0/06/0c/e0060c68-80e0-57c4-0337-fe819280d15a/mzaf_11041188799060249618.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e0/06/0c/e0060c68-80e0-57c4-0337-fe819280d15a/mzaf_11041188799060249618.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "aU-3t8Wav7U",
+   "start": 12
+  }
  },
  {
   "id": "1981-andrzej-rosiewicz-pytasz-mnie",
@@ -452,7 +457,12 @@
   "title": "Biała flaga",
   "itunesId": 930054893,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ad/13/bd/ad13bde7-38af-8063-b5d7-f7975c699108/5907812247300.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7c/4e/7e/7c4e7ed7-1a0f-608a-2a05-c4316adca4fc/mzaf_658056800061335543.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7c/4e/7e/7c4e7ed7-1a0f-608a-2a05-c4316adca4fc/mzaf_658056800061335543.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "gHUDbpI8Ulk",
+   "start": 80
+  }
  },
  {
   "id": "1982-budka-suflera-jolka-jolka-pamietasz",
@@ -461,7 +471,12 @@
   "title": "Jolka, Jolka pamiętasz",
   "itunesId": 1481872523,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/b6/89/a8/b689a86e-01cc-3ae6-7a50-351f80ed5f20/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/25/4a/5f/254a5fbe-e89d-51e2-3f2f-390f582e895e/mzaf_4196218503667841213.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/25/4a/5f/254a5fbe-e89d-51e2-3f2f-390f582e895e/mzaf_4196218503667841213.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "Z3Nxamh3-t0",
+   "start": 103
+  }
  },
  {
   "id": "1982-tsa-51",
@@ -478,13 +493,18 @@
   }
  },
  {
-  "id": "1982-tsa-zwierzenia-kontestatora",
+  "id": "1982-lombard-diamentowa-kula",
   "year": 1982,
-  "artist": "TSA",
-  "title": "Zwierzenia kontestatora",
-  "itunesId": 1781241665,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a9/9a/7a/a99a7ac9-dc2c-661c-554b-d572f68152e1/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/72/9a/35/729a35f6-460c-3416-ef75-7d37dda29fb5/mzaf_14056863909095045912.plus.aac.p.m4a"
+  "artist": "Lombard",
+  "title": "Diamentowa kula",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/mCsr14AtDv0/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "mCsr14AtDv0",
+   "start": 85
+  }
  },
  {
   "id": "1982-urszula-fatamorgana-82",
@@ -529,16 +549,26 @@
   "title": "Przeżyj to sam",
   "itunesId": 915322223,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/89/df/59/89df59e2-f1a1-9a0e-96bd-06e5402c26ae/5901720439956.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/01/71/e9/0171e991-168e-75f5-c5c6-1105fa64e01c/mzaf_647279403364838664.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/01/71/e9/0171e991-168e-75f5-c5c6-1105fa64e01c/mzaf_647279403364838664.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "G7OgVpWQs5s",
+   "start": 302
+  }
  },
  {
-  "id": "1982-izabela-trojanowska-uklady",
+  "id": "1982-republika-telefony",
   "year": 1982,
-  "artist": "Izabela Trojanowska",
-  "title": "Układy",
-  "itunesId": 1533412139,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7a/b3/d4/7ab3d476-6c8b-4f7d-5208-f770ee101148/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/2c/00/20/2c002029-6132-83b3-6807-e0bf8a14b290/mzaf_16400247067750195375.plus.aac.p.m4a"
+  "artist": "Republika",
+  "title": "Telefony",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/qEXyPSBYbMA/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "qEXyPSBYbMA",
+   "start": 57
+  }
  },
  {
   "id": "1982-maanam-o-nie-rob-tyle-halasu",
@@ -628,16 +658,26 @@
   "title": "Jesteś lekiem na całe zło",
   "itunesId": 1462306820,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/f9/58/61/f95861f8-33a5-7356-df59-b134db5ea552/Osobista_kolekcja_2.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/a5/a2/2ba5a2d7-1a63-c444-69ac-48a4a5eff88d/mzaf_18151314664225000795.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2b/a5/a2/2ba5a2d7-1a63-c444-69ac-48a4a5eff88d/mzaf_18151314664225000795.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "zE8IQHyNxEY",
+   "start": 95
+  }
  },
  {
-  "id": "1983-vox-szczesliwej-drogi-juz-czas",
+  "id": "1983-lombard-szklana-pogoda",
   "year": 1983,
-  "artist": "Vox",
-  "title": "Szczęśliwej drogi już czas",
-  "itunesId": 1855904914,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5c/11/99/5c119925-d7b7-ee55-3ce2-8a27d6975165/5907812249182.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6c/eb/60/6ceb6049-8e10-212e-7e67-6effb2783ffc/mzaf_10796485398427419303.plus.aac.p.m4a"
+  "artist": "Lombard",
+  "title": "Szklana pogoda",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/SCrR7od_fck/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "SCrR7od_fck",
+   "start": 42
+  }
  },
  {
   "id": "1983-andrzej-rybinski-nie-licze-godzin-i-lat",
@@ -649,22 +689,32 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ea/8d/34/ea8d3432-d5ef-6134-61fb-d2d2dbaecede/mzaf_1012982976957746946.plus.aac.p.m4a"
  },
  {
-  "id": "1983-republika-arktyka",
+  "id": "1983-oddzial-zamkniety-andzia-i-ja",
   "year": 1983,
-  "artist": "Republika",
-  "title": "Arktyka",
-  "itunesId": 697065353,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/65/58/a5/6558a5d6-2836-1184-6f50-dcb8a9d27501/724353375553.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5e/68/53/5e685357-700d-9cb9-f6d0-a47ab6ca6191/mzaf_17915328191664952483.plus.aac.p.m4a"
+  "artist": "Oddział Zamknięty",
+  "title": "Andzia i ja",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/r-v2QLmAmOs/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "r-v2QLmAmOs",
+   "start": 55
+  }
  },
  {
-  "id": "1983-kombi-linia-zycia",
+  "id": "1983-lombard-taniec-pingwina-na-szkle",
   "year": 1983,
-  "artist": "Kombi",
-  "title": "Linia życia",
-  "itunesId": 1812891053,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c0/80/ed/c080edac-1ea3-dc30-11a0-ad489d98a9d0/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/38/e3/11/38e31159-1af9-2d32-56e2-36fe1d3ff771/mzaf_2007974378470383777.plus.aac.p.m4a"
+  "artist": "Lombard",
+  "title": "Taniec pingwina na szkle",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/gCeKc1Tel2A/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "gCeKc1Tel2A",
+   "start": 46
+  }
  },
  {
   "id": "1983-budka-suflera-noc-komety",
@@ -673,16 +723,26 @@
   "title": "Noc komety",
   "itunesId": 1481872510,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/b6/89/a8/b689a86e-01cc-3ae6-7a50-351f80ed5f20/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/84/ea/c1/84eac124-4dab-dec7-e74d-f2bf79316379/mzaf_9660633067888872341.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/84/ea/c1/84eac124-4dab-dec7-e74d-f2bf79316379/mzaf_9660633067888872341.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "ueB0rsmoJKo",
+   "start": 132
+  }
  },
  {
-  "id": "1983-tsa-trzy-zapalki",
+  "id": "1983-oddzial-zamkniety-obudz-sie",
   "year": 1983,
-  "artist": "TSA",
-  "title": "Trzy zapałki",
-  "itunesId": 1099465576,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/4f/82/88/4f828840-307f-c5e8-2d4e-a64576503c9a/5907785039360.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/89/6f/ba/896fbafd-6545-ddd0-215a-04dea199530c/mzaf_7969840947464509506.plus.aac.p.m4a"
+  "artist": "Oddział Zamknięty",
+  "title": "Obudź się",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/b7l6ksWZi-8/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "b7l6ksWZi-8",
+   "start": 76
+  }
  },
  {
   "id": "1983-perfect-zamieniam-sie-w-psa",
@@ -739,13 +799,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/53/5c/c2/535cc216-1d62-d888-d0c1-dccfee3f8a60/mzaf_14923231476743394968.plus.aac.p.m4a"
  },
  {
-  "id": "1984-kapitan-nemo-zimne-kino",
+  "id": "1984-lombard-stan-gotowosci",
   "year": 1984,
-  "artist": "Kapitan Nemo",
-  "title": "Zimne kino",
-  "itunesId": 1814258819,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/81/77/9f/81779f2f-01f4-aa76-69d6-c7a68037a6d2/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dd/5d/ae/dd5daee3-d458-5725-0dbd-b92485e37ff4/mzaf_7252931531284153154.plus.aac.p.m4a"
+  "artist": "Lombard",
+  "title": "Stan gotowości",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/cMhLQd7Sv3A/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "cMhLQd7Sv3A",
+   "start": 169
+  }
  },
  {
   "id": "1984-kombi-kochac-cie-za-pozno",
@@ -811,13 +876,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2f/06/c1/2f06c155-dcd1-16e1-8305-d94e5a079041/mzaf_9214803801525394388.plus.aac.p.m4a"
  },
  {
-  "id": "1984-kapitan-nemo-twoja-lorelei",
+  "id": "1984-oddzial-zamkniety-to-tylko-pech",
   "year": 1984,
-  "artist": "Kapitan Nemo",
-  "title": "Twoja Lorelei",
-  "itunesId": 1814259004,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/81/77/9f/81779f2f-01f4-aa76-69d6-c7a68037a6d2/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/17/1f/30/171f3035-ed6e-0767-0c2a-0c303212e175/mzaf_2102377908307802302.plus.aac.p.m4a"
+  "artist": "Oddział Zamknięty",
+  "title": "To tylko pech",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/6QD8buRoiAs/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "6QD8buRoiAs",
+   "start": 48
+  }
  },
  {
   "id": "1984-kombi-slodkiego-milego-zycia",
@@ -829,13 +899,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/bc/75/da/bc75dacd-f05c-92ed-f09a-3d7a7e623ed2/mzaf_5590914262583826286.plus.aac.p.m4a"
  },
  {
-  "id": "1984-klaus-mitffoch-jezu-jak-sie-ciesze",
+  "id": "1984-l-4-superpara",
   "year": 1984,
-  "artist": "Klaus Mitffoch",
-  "title": "Jezu, jak się cieszę",
-  "itunesId": 1827037029,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/15/3b/87/153b8716-6672-a339-62e4-a630bf572c27/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ce/18/09/ce18092b-a086-49dc-9fcc-13734989e71e/mzaf_6968897387344135141.plus.aac.p.m4a"
+  "artist": "L-4",
+  "title": "Superpara",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/DPChQxUrAKU/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "DPChQxUrAKU",
+   "start": 47
+  }
  },
  {
   "id": "1984-republika-obcy-astronom",
@@ -847,13 +922,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ff/ff/1a/ffff1a0f-abde-b305-a5a1-d07ab4d77373/mzaf_16075142925973634485.plus.aac.p.m4a"
  },
  {
-  "id": "1984-republika-poranna-wiadomosc",
+  "id": "1984-republika-tak-dlugo-czekam-cialo",
   "year": 1984,
   "artist": "Republika",
-  "title": "Poranna wiadomość",
-  "itunesId": 905423819,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/78/e4/60/78e460c6-33cb-6064-2062-6466d2f27451/825646221073.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a9/56/b1/a956b10a-c783-6610-f404-bec836079f2b/mzaf_2072358870868132794.plus.aac.p.m4a"
+  "title": "Tak długo czekam (Ciało)",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/2CAJdcj1rh0/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "2CAJdcj1rh0",
+   "start": 174
+  }
  },
  {
   "id": "1984-urszula-wielki-odlot",
@@ -865,13 +945,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/00/c6/45/00c64565-9b98-238a-ef01-48535eccfad2/mzaf_5996100450002130849.plus.aac.p.m4a"
  },
  {
-  "id": "1984-2-plus-1-wielki-maly-czlowiek",
+  "id": "1984-tsa-heavy-metal-swiat",
   "year": 1984,
-  "artist": "2 plus 1",
-  "title": "Wielki mały człowiek",
-  "itunesId": 1485452815,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/5c/1c/be/5c1cbeba-8a12-017e-c809-df787680c9ee/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/9d/ac/64/9dac6440-0189-ed1d-b109-6ff4987de775/mzaf_15983096064674512737.plus.aac.p.m4a"
+  "artist": "TSA",
+  "title": "Heavy metal świat",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/otdZKH1Xqlo/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "otdZKH1Xqlo",
+   "start": 33
+  }
  },
  {
   "id": "1984-dzem-wokol-sami-lunatycy",
@@ -928,8 +1013,8 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/78/2e/6a/782e6a67-0ac9-f345-70c0-89cfc3bd3608/mzaf_13784260752695834672.plus.aac.p.m4a",
   "source": "youtube",
   "youtube": {
-   "id": "vnS3lbhgR3M",
-   "start": 98
+   "id": "TcNA3H1PVpE",
+   "start": 35
   }
  },
  {
@@ -1068,22 +1153,32 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/13/20/1a/13201aa3-1027-400b-abb9-d2753ff79f34/mzaf_5095330765007617910.plus.aac.p.m4a"
  },
  {
-  "id": "1985-tilt-kazdy-sie-boi-swojej-paranoi",
+  "id": "1985-lombard-krysztalowa",
   "year": 1985,
-  "artist": "Tilt",
-  "title": "Każdy się boi swojej paranoi",
-  "itunesId": 1481885856,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/f8/99/ed/f899ed8f-55c1-65ea-4109-298ccbd7c8a4/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/aa/70/41aa7006-ae9d-61cd-581c-0c421c29aa18/mzaf_4384176868010155856.plus.aac.p.m4a"
+  "artist": "Lombard",
+  "title": "Kryształowa",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/ylCVvZq5FmU/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "ylCVvZq5FmU",
+   "start": 49
+  }
  },
  {
-  "id": "1985-majka-jezowska-papierowy-man",
+  "id": "1985-lombard-mam-dosc",
   "year": 1985,
-  "artist": "Majka Jeżowska",
-  "title": "Papierowy man",
-  "itunesId": 1473942399,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/a1/1a/3c/a11a3c46-1927-5eac-447a-084e1d1a0c44/Majka_Jez_owska_-_Wibracje_COVER.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c5/1e/dc/c51edc3e-38b2-a328-41c3-9edf96e49475/mzaf_8932849219864392209.plus.aac.p.m4a"
+  "artist": "Lombard",
+  "title": "Mam dość",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/1q9itGf7IsM/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "1q9itGf7IsM",
+   "start": 55
+  }
  },
  {
   "id": "1985-lady-pank-rysunkowa-postac",
@@ -1691,7 +1786,12 @@
   "title": "Kochać inaczej",
   "itunesId": 946414659,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/21/7b/99/217b9914-1f44-48e3-b4a8-3c3832cdd4df/5907812245115.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/74/54/2e/74542ebe-6409-c625-5f2a-06e70b459684/mzaf_6682050263733670399.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/74/54/2e/74542ebe-6409-c625-5f2a-06e70b459684/mzaf_6682050263733670399.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "PElie5a5q_Y",
+   "start": 85
+  }
  },
  {
   "id": "1989-maanam-sie-sciemnia",
@@ -1898,7 +1998,12 @@
   "title": "Zostańmy sami",
   "itunesId": 1222009654,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ce/96/40/ce9640e4-250b-b882-9e58-77a72fecadd4/190295811891.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/30/f4/7a/30f47a17-f5c4-748e-b516-6b5ea9bfb397/mzaf_6078139639914899604.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/30/f4/7a/30f47a17-f5c4-748e-b516-6b5ea9bfb397/mzaf_6078139639914899604.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "1XiMpgQ1s_g",
+   "start": 41
+  }
  },
  {
   "id": "1990-fanatic-wszystko-sie-zmienilo",
@@ -1934,7 +2039,12 @@
   "title": "Moje miasto nocą",
   "itunesId": 1222009658,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ce/96/40/ce9640e4-250b-b882-9e58-77a72fecadd4/190295811891.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/81/da/4981daba-fc43-364a-b6ef-41c4a4b9da0f/mzaf_15122335039445449910.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/81/da/4981daba-fc43-364a-b6ef-41c4a4b9da0f/mzaf_15122335039445449910.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "3XHKdvQjKpE",
+   "start": 42
+  }
  },
  {
   "id": "1990-wanda-kwietniewska-wlasna-california",
@@ -1982,22 +2092,32 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/05/f0/ab/05f0ab3a-5165-d448-9efa-a003e80b02af/mzaf_304441873223435531.plus.aac.p.m4a"
  },
  {
-  "id": "1990-tilt-gdzie-te-serca",
+  "id": "1990-ziyo-wyspy-blizej-gwiazd",
   "year": 1990,
-  "artist": "Tilt",
-  "title": "Gdzie te serca?",
-  "itunesId": 1482935234,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/ce/9c/0b/ce9c0b29-6e8e-9e3c-2b92-04d06854bbfa/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/b8/be/8f/b8be8f69-bd40-b675-0f79-72a4889824b9/mzaf_12072544017373858081.plus.aac.p.m4a"
+  "artist": "Ziyo",
+  "title": "Wyspy (Bliżej gwiazd)",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/_2qFnGLuHtE/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "_2qFnGLuHtE",
+   "start": 58
+  }
  },
  {
-  "id": "1990-lombard-welcome-home-bog-w-dom",
+  "id": "1990-ziyo-kazdy-krok",
   "year": 1990,
-  "artist": "Lombard",
-  "title": "Welcome Home, Bóg w dom",
-  "itunesId": 1250036798,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music127/v4/c4/9d/72/c49d722c-234b-fca5-71e7-e0ac8c4da2a0/0000387020318.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/36/cb/89/36cb8921-a0b7-f387-7272-0726a27fb69f/mzaf_15670789159388943599.plus.aac.p.m4a"
+  "artist": "Ziyo",
+  "title": "Każdy krok",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/QdEctGlD_1s/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "QdEctGlD_1s",
+   "start": 50
+  }
  },
  {
   "id": "1991-t-love-warszawa",
@@ -2168,7 +2288,12 @@
   "title": "Spalam się",
   "itunesId": 1098875814,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8b/7a/41/8b7a418b-b070-c587-11db-216c84114bad/5908294613409.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2e/0b/28/2e0b2822-6d00-e8bb-49da-c301064e5d29/mzaf_3911533196301648971.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2e/0b/28/2e0b2822-6d00-e8bb-49da-c301064e5d29/mzaf_3911533196301648971.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "ErxGIj0I_c8",
+   "start": 21
+  }
  },
  {
   "id": "1991-proletaryat-pokoj-z-kula-w-glowie",
@@ -2306,13 +2431,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/52/3b/cf/523bcf4b-4b78-330c-23f1-b96daecadf72/mzaf_14954690583164531005.plus.aac.p.m4a"
  },
  {
-  "id": "1992-roze-europy-wesolych-swiat",
+  "id": "1992-elektryczne-gitary-jestem-z-miasta",
   "year": 1992,
-  "artist": "Róże Europy",
-  "title": "Wesołych świąt",
-  "itunesId": 1469027987,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/61/2a/9b/612a9b7e-c946-ae13-7386-6a6ff0c42a54/5904003981494.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/04/fa/ab/04faab7b-232e-c8ed-fb9b-ce03127af764/mzaf_10245020292141827601.plus.aac.p.m4a"
+  "artist": "Elektryczne Gitary",
+  "title": "Jestem z miasta",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/a_I94dWg0p0/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "a_I94dWg0p0",
+   "start": 6
+  }
  },
  {
   "id": "1992-elektryczne-gitary-to-koniec",
@@ -2321,7 +2451,12 @@
   "title": "To koniec",
   "itunesId": 881449264,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/20/32/ea/2032ea1c-67e7-874d-216d-d211cf7c691d/825646259496.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fa/c0/9d/fac09d37-7928-83e1-a11f-4dc7880fb27e/mzaf_15617963037119054763.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fa/c0/9d/fac09d37-7928-83e1-a11f-4dc7880fb27e/mzaf_15617963037119054763.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "WNnzw90vxrE",
+   "start": 17
+  }
  },
  {
   "id": "1992-de-mono-ostatni-pocalunek",
@@ -2330,7 +2465,12 @@
   "title": "Ostatni pocałunek",
   "itunesId": 1222009961,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ce/96/40/ce9640e4-250b-b882-9e58-77a72fecadd4/190295811891.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/29/6d/21/296d2158-13c9-c925-4f10-bb874d1950c8/mzaf_3438280510030127121.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/29/6d/21/296d2158-13c9-c925-4f10-bb874d1950c8/mzaf_3438280510030127121.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "2o6hfmW1cII",
+   "start": 88
+  }
  },
  {
   "id": "1992-kobranocka-hipisowka",
@@ -2531,13 +2671,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/22/b9/8d22b930-04ce-c289-ac8b-e39c59179f69/mzaf_7807495219459554767.plus.aac.p.m4a"
  },
  {
-  "id": "1993-elektryczne-gitary-nie-pij-piotrek",
+  "id": "1993-elektryczne-gitary-wytracilas",
   "year": 1993,
   "artist": "Elektryczne Gitary",
-  "title": "Nie pij Piotrek",
-  "itunesId": 1720216750,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/9a/f7/e0/9af7e072-a903-31ce-e8e3-e086c0c22904/196871713382.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/27/a7/ce/27a7cecb-d2d9-2f81-2e87-b794248a57e3/mzaf_17365180319981454618.plus.aac.p.m4a"
+  "title": "Wytrąciłaś",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/_FosDfyBMvQ/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "_FosDfyBMvQ",
+   "start": 60
+  }
  },
  {
   "id": "1994-varius-manx-zanim-zrozumiesz",
@@ -2621,13 +2766,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/26/b1/55/26b1555b-ab33-cf39-d040-b131830ece53/mzaf_14112542343572729378.plus.aac.p.m4a"
  },
  {
-  "id": "1994-top-one-zlota-yokohama",
+  "id": "1994-varius-manx-piosenka-ksiezycowa",
   "year": 1994,
-  "artist": "Top One",
-  "title": "Złota Yokohama",
-  "itunesId": 1732693778,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/37/e7/1e/37e71e8c-c82b-0471-1c22-991c6003b292/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/26/d0/83/26d0831e-be6a-bc28-9c7e-730acef31038/mzaf_851524539017249426.plus.aac.p.m4a"
+  "artist": "Varius Manx",
+  "title": "Piosenka księżycowa",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/guJ25FxCwmY/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "guJ25FxCwmY",
+   "start": 46
+  }
  },
  {
   "id": "1994-maanam-roza",
@@ -2729,13 +2879,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bd/06/b4/bd06b411-22f2-b667-768d-2b60bcc24e29/mzaf_5156636326365804685.plus.aac.p.m4a"
  },
  {
-  "id": "1995-kayah-jak-lisc",
+  "id": "1995-varius-manx-pocaluj-noc",
   "year": 1995,
-  "artist": "Kayah",
-  "title": "Jak liść",
-  "itunesId": 1047910188,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music62/v4/5e/db/ef/5edbef68-4a36-3f68-799b-30edc22d1a58/mzm.xksnykci.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cd/df/cb/cddfcb1f-ddc0-1fea-7463-8e72a34966d1/mzaf_7128217960622247170.plus.aac.p.m4a"
+  "artist": "Varius Manx",
+  "title": "Pocałuj noc",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/Xby1imQDs3E/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "Xby1imQDs3E",
+   "start": 61
+  }
  },
  {
   "id": "1995-liroy-scyzoryk",
@@ -3081,7 +3236,7 @@
   "source": "youtube",
   "youtube": {
    "id": "ZVF5x-YzUBY",
-   "start": 9
+   "start": 10
   }
  },
  {
@@ -3157,13 +3312,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/76/02/4376028a-3e20-0571-4ba9-ca0ff2d6b7d4/mzaf_9984208010432629164.plus.aac.p.m4a"
  },
  {
-  "id": "1997-pidzama-porno-ezoteryczny-poznan",
+  "id": "1997-varius-manx-ruchome-piaski",
   "year": 1997,
-  "artist": "Pidżama Porno",
-  "title": "Ezoteryczny Poznań",
-  "itunesId": 1690347414,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/b6/50/ef/b650efcc-8264-ecb7-d94c-046e68db6ca3/0000728564211.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/17/11/46/1711461b-7bdc-49ef-be4f-9b412b49f133/mzaf_14816403628942191103.plus.aac.p.m4a"
+  "artist": "Varius Manx",
+  "title": "Ruchome piaski",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/2RqI9fvw94s/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "2RqI9fvw94s",
+   "start": 71
+  }
  },
  {
   "id": "1997-shazza-male-pieski-dwa",
@@ -3247,22 +3407,32 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2f/ec/61/2fec611f-f6a7-377f-5153-22ab6735a64b/mzaf_17119256981181481776.plus.aac.p.m4a"
  },
  {
-  "id": "1997-kazik-maciek-ja-tylko-zartowalem",
+  "id": "1997-maryla-rodowicz-latwopalni",
   "year": 1997,
-  "artist": "Kazik",
-  "title": "Maciek, ja tylko żartowałem",
-  "itunesId": 1098869916,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/f0/ca/f4/f0caf428-31e7-c068-ea03-3c041ffc3e63/5908294613355.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6a/32/ec/6a32ec4d-687d-5313-e973-ac3d3b851700/mzaf_1049248648674354490.plus.aac.p.m4a"
+  "artist": "Maryla Rodowicz",
+  "title": "Łatwopalni",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/_Fu2NySfFlE/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "_Fu2NySfFlE",
+   "start": 25
+  }
  },
  {
-  "id": "1997-budka-suflera-jeden-raz",
+  "id": "1997-anna-maria-jopek-ale-jestem",
   "year": 1997,
-  "artist": "Budka Suflera",
-  "title": "Jeden raz",
-  "itunesId": 1454675911,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/82/c7/e3/82c7e36e-0c90-de88-44d8-17654ad9fab9/Budka_Suflera_-_Nic_nie_boli_tak_jak_z_ycie_COVER.png/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/74/d8/5d74d82e-01b4-fbd3-d923-0ae867aa956a/mzaf_7009082202483972953.plus.aac.p.m4a"
+  "artist": "Anna Maria Jopek",
+  "title": "Ale jestem",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/PTfxCyISzOk/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "PTfxCyISzOk",
+   "start": 58
+  }
  },
  {
   "id": "1998-kasia-kowalska-co-moze-przyniesc-nowy-dzien",
@@ -3558,13 +3728,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/99/53/4f/99534f86-9549-8c5d-3ce7-ae0052fc8d4e/mzaf_17418186340250968561.plus.aac.p.m4a"
  },
  {
-  "id": "1999-anna-maria-jopek-na-calej-polaci-snieg",
+  "id": "1999-anna-maria-jopek-i-michal-zebrowski-wspomnienie",
   "year": 1999,
-  "artist": "Anna Maria Jopek",
-  "title": "Na całej połaci śnieg",
-  "itunesId": 1543689893,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ce/74/d1/ce74d18b-39ba-56ca-cbd8-93bda07b5d64/20UM1IM11741.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/91/bf/c2/91bfc2f8-4dde-dd59-d4ff-bdf98acbd9db/mzaf_3926029654556609573.plus.aac.p.m4a"
+  "artist": "Anna Maria Jopek i Michał Żebrowski",
+  "title": "Wspomnienie",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/E1WCx006PiI/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "E1WCx006PiI",
+   "start": 29
+  }
  },
  {
   "id": "1999-anna-maria-jopek-ja-wysiadam",
@@ -3603,13 +3778,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/90/c7/3a/90c73ad0-fc31-1782-4f57-bd1944a20dea/mzaf_5996525861656383749.plus.aac.p.m4a"
  },
  {
-  "id": "1999-shakin-dudi-gdy-wracam-pozno",
+  "id": "1999-budka-suflera-piaty-bieg",
   "year": 1999,
-  "artist": "Shakin' Dudi",
-  "title": "Gdy wracam późno",
-  "itunesId": 1780842027,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/97/41/24/9741241c-e309-2f46-c671-0f9a94ed58f5/0001042360312.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f6/4a/ed/f64aed5f-6b88-438f-72f7-855db8fc784a/mzaf_11333540912891768199.plus.aac.p.m4a"
+  "artist": "Budka Suflera",
+  "title": "Piąty bieg",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/ccJw0xx2Nrw/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "ccJw0xx2Nrw",
+   "start": 70
+  }
  },
  {
   "id": "1999-malgorzata-ostrowska-lawa",
@@ -3792,22 +3972,32 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/d8/82/65/d8826597-3190-988e-708b-f34538a76ef0/mzaf_7952782764310103470.plus.aac.p.m4a"
  },
  {
-  "id": "2000-kaliber-44-normalnie-o-tej-porze",
+  "id": "2000-lzy-narcyz-sie-nazywam",
   "year": 2000,
-  "artist": "Kaliber 44",
-  "title": "Normalnie o tej porze",
-  "itunesId": 1098847011,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/3d/c0/92/3dc092e0-f338-72bb-df5f-f8d8b4fe3015/5908294610422.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/d2/e2/17/d2e217ed-a676-e000-dcaa-14d1ccb04490/mzaf_15609933871661659330.plus.aac.p.m4a"
+  "artist": "Łzy",
+  "title": "Narcyz się nazywam",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/vpKjRW06trU/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "vpKjRW06trU",
+   "start": 103
+  }
  },
  {
-  "id": "2000-nosowska-keskese",
+  "id": "2000-lzy-agnieszka-juz-dawno",
   "year": 2000,
-  "artist": "Nosowska",
-  "title": "Keskese",
-  "itunesId": 1443635063,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/95/d3/e4/95d3e44a-3ff0-f81a-ef5b-a9da6df7d2ff/14UMGIM27881.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c9/5c/03/c95c030f-dd8d-2e20-d5bd-9a56dca1939b/mzaf_11892028090067181084.plus.aac.p.m4a"
+  "artist": "Łzy",
+  "title": "Agnieszka już dawno…",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/kFGz063lzmA/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "kFGz063lzmA",
+   "start": 154
+  }
  },
  {
   "id": "2001-kult-brooklynska-rada-zydow",
@@ -3960,7 +4150,12 @@
   "title": "Jest jedna rzecz",
   "itunesId": 1708019204,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f4/fb/3e/f4fb3e58-45eb-2842-1ff9-717f7137bd06/23UM1IM07945.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/fc/04/4bfc0411-a0ba-6ba2-ee5f-253eee0b31cd/mzaf_17067244865224532231.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/fc/04/4bfc0411-a0ba-6ba2-ee5f-253eee0b31cd/mzaf_17067244865224532231.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "T1FeI-qady4",
+   "start": 8
+  }
  },
  {
   "id": "2001-yugoton-i-kazik-malcziki",
@@ -3972,13 +4167,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3f/b0/64/3fb06404-6b6b-e28a-0ff9-6ee2290bc3fa/mzaf_7871827073610902581.plus.aac.p.m4a"
  },
  {
-  "id": "2001-yugoton-rzadko-widuje-cie-z-dziewczetami",
+  "id": "2001-akurat-lubie-mowic-z-toba",
   "year": 2001,
-  "artist": "Yugoton",
-  "title": "Rzadko widuję cię z dziewczętami",
-  "itunesId": 1019522667,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/31/22/85/312285ef-c5ee-d865-5fcf-d5fb397f6f00/886445156058.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b6/e6/ff/b6e6ff05-953c-f557-3852-15ea290a44aa/mzaf_3026696770457479526.plus.aac.p.m4a"
+  "artist": "Akurat",
+  "title": "Lubię mówić z Tobą",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/BwBG_H5oYos/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "BwBG_H5oYos",
+   "start": 38
+  }
  },
  {
   "id": "2001-kult-laczmy-sie-w-pary-kochajmy-sie",
@@ -4125,13 +4325,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/1c/ef/d3/1cefd3df-ba9b-ecdd-c448-78b88f7d517a/mzaf_2851301512316156495.plus.aac.p.m4a"
  },
  {
-  "id": "2002-blue-cafe-kochamy-siebie",
+  "id": "2002-myslovitz-chcialbym-umrzec-z-milosci",
   "year": 2002,
-  "artist": "Blue Café",
-  "title": "Kochamy siebie",
-  "itunesId": 690792517,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/a9/e2/cf/a9e2cf56-3d42-7306-a55c-8a2ca080a195/0724358380354_1500x1500_300dpi.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8f/ca/d5/8fcad574-296a-a4d4-0fec-a344f9641cb5/mzaf_16563862433305551305.plus.aac.p.m4a"
+  "artist": "Myslovitz",
+  "title": "Chciałbym umrzeć z miłości",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/CIxl2iIYadI/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "CIxl2iIYadI",
+   "start": 68
+  }
  },
  {
   "id": "2002-o-s-t-r-tabasko",
@@ -4166,13 +4371,18 @@
   }
  },
  {
-  "id": "2002-anna-maria-jopek-i-pat-metheny-tam-gdzie-nie-siega-wzrok",
+  "id": "2002-lzy-jestem-jaka-jestem",
   "year": 2002,
-  "artist": "Anna Maria Jopek i Pat Metheny",
-  "title": "Tam, gdzie nie sięga wzrok",
-  "itunesId": 1886282783,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4b/c3/cb/4bc3cbba-d32a-9a9a-add5-1259f1d397b3/075597990980_Cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/11/4d/d9/114dd948-873b-5f9a-9ae6-05c9440e6c8b/mzaf_12988660750960291647.plus.aac.p.m4a"
+  "artist": "Łzy",
+  "title": "Jestem jaka jestem",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/yzjBX0d3XNk/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "yzjBX0d3XNk",
+   "start": 51
+  }
  },
  {
   "id": "2003-ewelina-flinta-zaluje",
@@ -4346,13 +4556,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/29/31/05/29310516-71c8-0b61-0ab4-bd565ac18198/mzaf_2202114434290627968.plus.aac.p.m4a"
  },
  {
-  "id": "2003-natalia-kukulska-kamienie",
+  "id": "2003-lzy-oczy-szeroko-zamkniete",
   "year": 2003,
-  "artist": "Natalia Kukulska",
-  "title": "Kamienie",
-  "itunesId": 1443177621,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/54/a9/e7/54a9e7a4-bc03-6cd7-6388-6772295ec082/00602537054190.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/1b/e3/e3/1be3e3b8-eec6-b10f-f4bd-9d3c2cbbf62f/mzaf_10127722662705876112.plus.aac.p.m4a"
+  "artist": "Łzy",
+  "title": "Oczy szeroko zamknięte",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/GcpWgaGeFd8/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "GcpWgaGeFd8",
+   "start": 67
+  }
  },
  {
   "id": "2004-virgin-dzaga",
@@ -5522,7 +5737,12 @@
   "title": "Póki na to czas",
   "itunesId": 1222009653,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ce/96/40/ce9640e4-250b-b882-9e58-77a72fecadd4/190295811891.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/70/0b/43700b80-5b15-f338-970d-3faa4d73e5ed/mzaf_4646468297609563038.plus.aac.p.m4a"
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/70/0b/43700b80-5b15-f338-970d-3faa4d73e5ed/mzaf_4646468297609563038.plus.aac.p.m4a",
+  "source": "youtube",
+  "youtube": {
+   "id": "AiNdLvO3XsE",
+   "start": 33
+  }
  },
  {
   "id": "2010-video-szminki-roz",
@@ -5606,13 +5826,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/75/ff/f3/75fff33b-9f91-f0ae-3663-99f1fc3bafc7/mzaf_3411528262695304398.plus.aac.p.m4a"
  },
  {
-  "id": "2010-volver-z-toba-mam-sen",
+  "id": "2010-de-mono-zycie-to-sen",
   "year": 2010,
-  "artist": "Volver",
-  "title": "Z tobą mam sen",
-  "itunesId": 1442298156,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/e2/6a/b5/e26ab537-aba1-8059-cf68-2b2508d62436/00602527615820.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/43/19/ab/4319ab7d-7f27-781e-6136-d5918ba863d1/mzaf_9181338703736525710.plus.aac.p.m4a"
+  "artist": "De Mono",
+  "title": "Życie to sen",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/37Xzy_7GIk8/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "37Xzy_7GIk8",
+   "start": 60
+  }
  },
  {
   "id": "2011-sylwia-grzeszczak-male-rzeczy",
@@ -7334,13 +7559,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/3c/35/62/3c3562b7-8b3e-78ae-b6e0-090938c210b3/mzaf_4868071838740325841.plus.aac.p.m4a"
  },
  {
-  "id": "2020-margaret-i-kizo-roadster",
+  "id": "2020-guzior-feat-oskar83-f-a-l-a",
   "year": 2020,
-  "artist": "Margaret i Kizo",
-  "title": "Roadster",
-  "itunesId": 1530789421,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/93/1f/8f/931f8ff8-aff7-793a-85da-83f4530cc539/886448747017.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/79/88/4f/79884f8f-8afb-8346-dc3a-1fbf7cc6e39b/mzaf_16859411893025806881.plus.aac.p.m4a"
+  "artist": "Guzior feat. Oskar83",
+  "title": "F A L A",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/H30R1BUpRF8/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "H30R1BUpRF8",
+   "start": 29
+  }
  },
  {
   "id": "2020-kwiat-jabloni-moglo-byc-nic",
@@ -7523,13 +7753,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/37/8f/52/378f5236-1163-2832-f1c0-d6c49e48280f/mzaf_12954195764084136343.plus.aac.p.m4a"
  },
  {
-  "id": "2021-dawid-kwiatkowski-proste",
+  "id": "2021-zdechly-osa-patolove",
   "year": 2021,
-  "artist": "Dawid Kwiatkowski",
-  "title": "Proste",
-  "itunesId": 1570464795,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c7/6d/eb/c76deb20-f43b-fc97-bd0b-9b08ca37050f/190296620829.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/de/53/45/de53455e-182d-cc13-6219-8bae626fbc70/mzaf_14378243059048776178.plus.aac.p.m4a"
+  "artist": "Zdechły Osa",
+  "title": "Patolove",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/l44moJhbAyc/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "l44moJhbAyc",
+   "start": 20
+  }
  },
  {
   "id": "2021-natalia-szroeder-powinnam",
@@ -7685,13 +7920,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/7f/19/467f19d3-7113-40a9-529d-df729156e75f/mzaf_17251511782343448651.plus.aac.p.m4a"
  },
  {
-  "id": "2022-michal-szczygiel-adrenalina",
+  "id": "2022-white-2115-riri",
   "year": 2022,
-  "artist": "Michał Szczygieł",
-  "title": "Adrenalina",
-  "itunesId": 1633998035,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/73/93/8f/73938f53-3d99-1578-bf20-393508870d67/22UMGIM76029.rgb.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9d/64/d3/9d64d346-56e0-96fd-f55f-1f7aa1851937/mzaf_6922856590356717660.plus.aac.p.m4a"
+  "artist": "White 2115",
+  "title": "RiRi",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/hQnh_13QDf0/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "hQnh_13QDf0",
+   "start": 64
+  }
  },
  {
   "id": "2022-ignacy-czekam-na-znak",
@@ -7712,13 +7952,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b8/63/bc/b863bc6f-8688-0d6c-7493-c7b05def66a8/mzaf_14310196346297277746.plus.aac.p.m4a"
  },
  {
-  "id": "2022-figo-i-samogony-erotyczne-pif-paf",
+  "id": "2022-oki-jakie-to-uczucie",
   "year": 2022,
-  "artist": "Figo i Samogony",
-  "title": "Erotyczne pif-paf",
-  "itunesId": 1727166540,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/03/84/fb/0384fbab-5584-fedf-eb80-42383a8e35c2/5904892392210.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a0/6a/03/a06a03f0-c6fa-75b3-b504-89125bf3a858/mzaf_18411283150334051557.plus.aac.p.m4a"
+  "artist": "OKI",
+  "title": "Jakie to uczucie?",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/AC5jjDHDg28/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "AC5jjDHDg28",
+   "start": 51
+  }
  },
  {
   "id": "2022-natalia-szroeder-i-vito-bambino-pozne-godziny",
@@ -8063,13 +8308,18 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1a/a6/0d/1aa60d54-ebfd-06cd-282f-11c660588386/mzaf_16007988516688527758.plus.aac.p.m4a"
  },
  {
-  "id": "2024-sylwia-grzeszczak-och-i-ach",
+  "id": "2024-kaz-balagane-feat-oskar83-multisport",
   "year": 2024,
-  "artist": "Sylwia Grzeszczak",
-  "title": "Och i ach",
-  "itunesId": 1743417058,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7a/44/70/7a4470f9-b771-ab1a-e616-7d786f29688f/5021732363060.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/9e/00/f89e0073-d9be-2195-d056-7ed03ebbf98d/mzaf_16356187226266279625.plus.aac.p.m4a"
+  "artist": "Kaz Bałagane feat. Oskar83",
+  "title": "Multisport",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/gDcNzblrePw/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "gDcNzblrePw",
+   "start": 52
+  }
  },
  {
   "id": "2024-young-multi-i-szpaku-mlody-manson",
@@ -8081,22 +8331,32 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8b/82/46/8b8246de-63e5-9d75-9ebb-7eea0b6fe6c8/mzaf_13699793228194999174.plus.aac.p.m4a"
  },
  {
-  "id": "2024-kuqe-2115-taki-maly-ja",
+  "id": "2024-szpaku-plaster",
   "year": 2024,
-  "artist": "Kuqe 2115",
-  "title": "Taki mały ja",
-  "itunesId": 1762626144,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1f/5e/6b/1f5e6bb1-92a5-7427-9a63-286c597122e7/196872388749.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d5/50/2c/d5502c6e-2287-100a-6533-f53cd0960d04/mzaf_15272152347640940196.plus.aac.p.m4a"
+  "artist": "Szpaku",
+  "title": "Plaster",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/1jqkDDh0v6o/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "1jqkDDh0v6o",
+   "start": 41
+  }
  },
  {
-  "id": "2024-kubi-producent-bambi-fukaj-i-stickxr-woda-ksiezycowa",
+  "id": "2024-young-leosia-i-bambi-przester",
   "year": 2024,
-  "artist": "Kubi Producent, Bambi, Fukaj i stickxr",
-  "title": "Woda księżycowa",
-  "itunesId": 1735352811,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/41/72/ff/4172ff0e-b874-2efe-5a48-3873a84e46b8/196871939614.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/42/1a/04421ab8-00fc-771c-39a6-ccbcbbd5cc01/mzaf_17551201867572599936.plus.aac.p.m4a"
+  "artist": "Young Leosia i Bambi",
+  "title": "Przester",
+  "itunesId": null,
+  "art": "https://i.ytimg.com/vi/IVjtPjqjZWs/mqdefault.jpg",
+  "preview": null,
+  "source": "youtube",
+  "youtube": {
+   "id": "IVjtPjqjZWs",
+   "start": 63
+  }
  },
  {
   "id": "2024-sobel-kochasz",

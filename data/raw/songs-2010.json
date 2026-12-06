@@ -57,7 +57,9 @@
     "year": 2010,
     "artist": "De Mono",
     "title": "Póki na to czas",
-    "itunesId": 1222009653
+    "itunesId": 1222009653,
+    "youtubeId": "AiNdLvO3XsE",
+    "start": 33
   },
   {
     "year": 2010,
@@ -115,9 +117,10 @@
   },
   {
     "year": 2010,
-    "artist": "Volver",
-    "title": "Z tobą mam sen",
-    "itunesId": 1442298156
+    "artist": "De Mono",
+    "title": "Życie to sen",
+    "youtubeId": "37Xzy_7GIk8",
+    "start": 60
   },
   {
     "year": 2011,

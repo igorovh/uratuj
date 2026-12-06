@@ -1,0 +1,189 @@
+# Uratuj jedną piosenkę
+
+Gra przeglądarkowa z polskimi przebojami. Z każdego roku od 1980 do 2026 ratujesz tylko jedną piosenkę, a reszta przepada.
+
+**Zagraj: [uratuj.igor.ovh](https://uratuj.igor.ovh)**
+
+![Ekran startowy gry](docs/screenshots/1-start-desktop.png)
+
+> **In English:** a Polish take on [Save One Game](https://saveonegame.com). For every year from 1980 to 2026 you listen to 20 Polish hits, save one, and see what share of other players saved the same song. At the end you get "Moja kaseta" (My tape), a summary you can share by link. Built with Vite, React 19 and TypeScript, served by a small Bun server with SQLite for anonymous votes. No accounts, no cookies.
+
+## Co to jest
+
+Polska wersja [Save One Game](https://saveonegame.com) (autor oryginału: kushlord). W oryginale ratujesz gry, filmy, seriale i muzykę z całego świata. Tutaj ratujesz polskie piosenki: od Maanamu i Kombi, przez lata 90. i 2000., po dzisiejsze single.
+
+## Jak grać
+
+1. Kliknij „Zaczynamy” albo wybierz rok.
+2. Słuchasz 30-sekundowych próbek. Piosenki odsłaniają się po kolei. Możesz kliknąć dowolną od razu albo włączyć szybki tryb, który pokazuje wszystkie naraz.
+3. Kliknij „Uratuj tę piosenkę”. Zobaczysz, jaki procent graczy wybrał każdą piosenkę z tego roku.
+4. Przejdź do następnego roku. Wybór możesz zmienić: wróć do roku i uratuj inną.
+5. Na końcu dostajesz „Moją kasetę”: wszystkie uratowane piosenki w jednym miejscu. Udostępnij ją linkiem.
+
+## Funkcje
+
+- 20 polskich przebojów na każdy rok od 1980 do 2026, z okładkami i 30-sekundowymi próbkami.
+- Anonimowe statystyki: jaki procent graczy uratował daną piosenkę.
+- Oś lat, skok do dowolnego roku i powrót do wcześniejszych wyborów.
+- Szybki tryb, sterowanie odtwarzaniem i głośnością.
+- Linki do całej piosenki w Apple Music, Spotify, YouTube i Tidal.
+- „Moja kaseta” z linkiem do udostępnienia (`/k/...`). Link pokazuje w komunikatorach i mediach społecznościowych podgląd z mozaiką okładek.
+- „Graj z czatem”: streamer łączy grę z czatem Twitcha albo Kicka, widzowie głosują, pisząc numer piosenki. Liczy się ostatni głos każdej osoby, a nieodkrytych piosenek nie da się wybrać.
+- Jasny i ciemny motyw, układ na telefon.
+- Bez kont i bez ciasteczek. Postęp zostaje w przeglądarce.
+
+## Zrzuty ekranu
+
+| Rok w grze | Po uratowaniu piosenki |
+| --- | --- |
+| ![Lista piosenek z 1980 roku](docs/screenshots/2-game-desktop.png) | ![Procent graczy przy każdej piosence](docs/screenshots/3-game-saved-desktop.png) |
+
+| Moja kaseta | Ciemny motyw |
+| --- | --- |
+| ![Podsumowanie uratowanych piosenek](docs/screenshots/4-tape-desktop.png) | ![Gra w ciemnym motywie](docs/screenshots/6-game-dark.png) |
+
+| Telefon | Podgląd udostępnionej kasety |
+| --- | --- |
+| <img src="docs/screenshots/5-game-mobile.png" alt="Gra na telefonie" width="300"> | <img src="docs/screenshots/7-share-preview.jpg" alt="Mozaika okładek w podglądzie linku" width="360"> |
+
+## Skąd te piosenki
+
+Na każdy rok wybieramy polskie przeboje, które były wtedy popularne i które ludzie dalej pamiętają. Mieszamy gatunki: pop, rock, hip-hop, disco polo i alternatywę.
+
+Kryteria:
+
+- listy przebojów (m.in. Trójki, AirPlay i OLiS),
+- festiwal w Opolu i to, co grało radio,
+- popularność w serwisach streamingowych,
+- rok to rok pierwszego wydania singla albo płyty, sprawdzany głównie w Wikipedii,
+- jeden wykonawca ma najwyżej 2 piosenki w roku,
+- piosenka musi być w Apple Music, bo stamtąd są okładki i próbki. Dlatego brakuje kilku klasyków.
+
+To nie jest oficjalne notowanie, tylko nasz wybór.
+
+## Prywatność
+
+- Nie ma kont, ciasteczek ani reklam.
+- Wybory i ustawienia zostają w `localStorage` przeglądarki.
+- Na serwer trafia tylko rok, wybrana piosenka i losowy identyfikator przeglądarki. Serwer zapisuje go jako skrót SHA-256.
+- Adres IP służy tylko do limitów zapytań. Serwer trzyma go w pamięci jako skrót z losową solą i nigdy nie zapisuje go na dysku.
+- Odwiedziny liczy [Umami](https://umami.is) na własnym serwerze, bez ciasteczek.
+- Okładki i próbki ładują się prosto z serwerów Apple.
+- W trybie „Graj z czatem” przeglądarka łączy się bezpośrednio z czatem Twitcha albo Kicka. Wiadomości z czatu nie trafiają na serwer gry.
+
+Pełna polityka prywatności jest w grze: [uratuj.igor.ovh/#/prywatnosc](https://uratuj.igor.ovh/#/prywatnosc).
+
+## Uruchomienie lokalnie
+
+Potrzebujesz [Node.js](https://nodejs.org) (do budowania frontendu) i [Bun](https://bun.sh) (do serwera).
+
+```bash
+npm install
+
+# serwer API na porcie 3000 (głosy w data/votes.sqlite)
+bun server/index.ts
+
+# w drugim terminalu: frontend z hot reloadem, /api idzie do localhost:3000
+npm run dev
+```
+
+Gra działa też bez serwera API, tylko bez statystyk.
+
+Wersja produkcyjna:
+
+```bash
+npm run build   # typecheck + build do dist/
+npm start       # bun server/index.ts serwuje dist/ i API
+```
+
+Zmienne środowiskowe serwera:
+
+| Zmienna | Domyślnie | Opis |
+| --- | --- | --- |
+| `PORT` | `3000` | port HTTP |
+| `DB_PATH` | `data/votes.sqlite` | plik bazy SQLite z głosami |
+
+Przy buildzie możesz ustawić `BASE_PATH` (domyślnie `/`), jeśli statyczna kopia gry działa pod podścieżką.
+
+### Lista piosenek
+
+Źródłowe listy są w `data/raw/songs-*.json`, po jednym pliku na dekadę:
+
+```json
+{ "year": 1980, "artist": "Maanam", "title": "Boskie Buenos", "itunesId": 693088756 }
+```
+
+Po zmianie list uruchom:
+
+```bash
+npm run songs
+```
+
+Skrypt `scripts/resolve-songs.mjs` pobiera z iTunes API okładki i adresy próbek i zapisuje gotową listę do `src/data/songs.json`. Jeśli `itunesId` nie ma próbki, szuka piosenki po wykonawcy i tytule.
+
+Link do kasety zapisuje pozycję piosenki na liście danego roku. Kolejność dla każdej wersji linków jest zamrożona w `src/data/share-v*.json`, więc zmiany w `songs.json` nie psują starych linków. Nową wersję tworzy `node scripts/freeze-share-order.mjs <N>`, a potem trzeba podbić `CURRENT` w `src/share.ts`.
+
+## Wdrożenie (Docker)
+
+`Dockerfile` buduje frontend w Node i uruchamia serwer w obrazie `oven/bun`. Głosy trzymaj na wolumenie `/data`.
+
+```bash
+docker build -t uratuj .
+docker run -d -p 3000:3000 -v uratuj-data:/data uratuj
+```
+
+Obraz ma healthcheck na `/api/health`. Produkcja działa na [Coolify](https://coolify.io) za Cloudflare. Serwer bierze adres IP odwiedzającego z nagłówka `CF-Connecting-IP`, a gdy go nie ma, z `X-Real-IP`.
+
+## Struktura projektu
+
+```
+data/raw/            listy piosenek na każdą dekadę
+scripts/             resolve-songs.mjs buduje src/data/songs.json,
+                     freeze-share-order.mjs zamraża kolejność dla linków
+server/index.ts      serwer Bun: API głosów, pliki statyczne, nagłówki bezpieczeństwa
+server/share.ts      tagi Open Graph i obrazek z okładkami dla /k/...
+src/                 frontend w React
+  App.tsx            ekrany i stan gry
+  Menu.tsx           ekran startowy
+  Game.tsx           rok w grze: lista piosenek, odtwarzacz, oś lat
+  Summary.tsx        Moja kaseta
+  share.ts           kodowanie wyborów w linku do kasety
+  votes.ts           wysyłanie głosów i statystyki
+  chat.ts, useChat*.ts, ChatBar.tsx, ChatConnect.tsx
+                     tryb „Graj z czatem” (Twitch i Kick)
+  data/songs.json    gotowa lista piosenek
+  data/share-v*.json zamrożona kolejność piosenek dla każdej wersji linków
+public/              ikony, obrazek Open Graph, robots.txt, sitemap.xml
+Dockerfile
+```
+
+API serwera:
+
+| Metoda | Ścieżka | Opis |
+| --- | --- | --- |
+| `GET` | `/api/stats` | liczba głosów na każdą piosenkę w każdym roku |
+| `POST` | `/api/votes` | zapis głosów (`{ voterId, votes: [{ year, songId }] }`) |
+| `GET` | `/api/health` | healthcheck |
+| `GET` | `/api/kick/channel/:kanał` | ID czatu i klucz Pushera dla kanału na Kicku (z cache) |
+| `GET` | `/k/:kod` | strona udostępnionej kasety z tagami Open Graph |
+| `GET` | `/og/k/:kod.jpg` | obrazek podglądu z okładkami |
+
+## Zgłoś brakującą piosenkę
+
+Brakuje Twojej ulubionej piosenki, a była wysoko w notowaniach? Rok się nie zgadza? Coś nie działa?
+
+- załóż [issue na GitHubie](https://github.com/igorovh/uratuj/issues),
+- albo napisz na X: [@igorovh](https://x.com/igorovh).
+
+Pull requesty z poprawkami list w `data/raw/` też są mile widziane. Podaj źródło: notowanie, Wikipedię albo link do Apple Music.
+
+## Podziękowania
+
+- [Save One Game](https://saveonegame.com) od kushlord: pomysł i oryginalna gra. To nieoficjalna polska wersja, niezwiązana z autorami oryginału.
+- Apple Music / iTunes: okładki i 30-sekundowe próbki.
+
+## Licencja
+
+Kod jest na licencji [MIT](LICENSE).
+
+Licencja nie obejmuje muzyki. Tytuły piosenek, okładki i próbki audio należą do ich właścicieli. Nazwy Apple Music, Spotify, YouTube i Tidal to znaki towarowe ich właścicieli. Projekt nie jest z nimi powiązany.

@@ -27,14 +27,13 @@ type Props = {
 
 export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSummary }: Props) {
   const [choosingYear, setChoosingYear] = useState(false);
-  const [withChat, setWithChat] = useState(Boolean(chat.session));
-  const chatPanel = useRef<HTMLElement>(null);
-  const opened = useRef(withChat);
+  const [withChat, setWithChat] = useState(false);
+  const chatDialog = useRef<HTMLDialogElement>(null);
 
-  // Opening the panel scrolls to it, since it sits below the cover; a panel open on arrival stays put.
   useEffect(() => {
-    if (withChat && !opened.current) chatPanel.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    opened.current = withChat;
+    const dialog = chatDialog.current;
+    if (withChat && !dialog?.open) dialog?.showModal();
+    if (!withChat && dialog?.open) dialog.close();
   }, [withChat]);
   const saved = Object.keys(picks).length;
   const nextYear = YEARS.find((y) => !picks[y]);
@@ -87,9 +86,8 @@ export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSum
           <button
             type="button"
             className="btn chat-toggle"
-            aria-expanded={withChat}
-            aria-controls="chat-panel"
-            onClick={() => setWithChat((v) => !v)}
+            aria-haspopup="dialog"
+            onClick={() => setWithChat(true)}
           >
             {[siTwitch, siKick].map((icon) => (
               <svg key={icon.slug} className="chat-logo" viewBox="0 0 24 24" aria-hidden="true">
@@ -102,11 +100,21 @@ export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSum
         <Record year={nextYear ?? FIRST_YEAR} />
       </main>
 
-      {withChat && (
-        <section className="chat-panel" id="chat-panel" ref={chatPanel} aria-label="Graj z czatem">
-          <ChatConnect chat={chat} startLabel={startLabel} onStart={() => onStart(nextYear ?? FIRST_YEAR)} />
-        </section>
-      )}
+      <dialog
+        ref={chatDialog}
+        className="confirm chat-dialog"
+        onClose={() => setWithChat(false)}
+        aria-labelledby="chat-connect-title"
+      >
+        {withChat && (
+          <ChatConnect
+            chat={chat}
+            startLabel={startLabel}
+            onStart={() => onStart(nextYear ?? FIRST_YEAR)}
+            onClose={() => setWithChat(false)}
+          />
+        )}
+      </dialog>
 
       {choosingYear && (
         <section className="year-picker" aria-label="Wybierz rok">

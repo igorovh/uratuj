@@ -10,10 +10,10 @@ const PLATFORMS: { id: Platform; icon: { path: string } }[] = [
 ];
 const ON_PLATFORM: Record<Platform, string> = { twitch: "na Twitchu", kick: "na Kicku" };
 
-type Props = { chat: ChatControl; startLabel: string; onStart: () => void };
+type Props = { chat: ChatControl; startLabel: string; onStart: () => void; onClose: () => void };
 
 /** Picks the channel, connects, and waits for one chat message before the game starts. */
-export function ChatConnect({ chat, startLabel, onStart }: Props) {
+export function ChatConnect({ chat, startLabel, onStart, onClose }: Props) {
   const { session, prefs, setPrefs, connect } = chat;
   const [input, setInput] = useState(prefs.channel);
   const [invalid, setInvalid] = useState(false);
@@ -26,22 +26,40 @@ export function ChatConnect({ chat, startLabel, onStart }: Props) {
   };
 
   const autoStart = (
-    <label className="switch">
-      <input
-        type="checkbox"
-        role="switch"
-        checked={prefs.autoStart}
-        onChange={(e) => setPrefs({ ...prefs, autoStart: e.target.checked })}
-      />
-      <span className="switch-track" aria-hidden="true" />
-      Startuj głosowanie od razu w każdym roku
-    </label>
+    <div className="chat-option">
+      <label className="switch">
+        <input
+          type="checkbox"
+          role="switch"
+          checked={prefs.autoStart}
+          onChange={(e) => setPrefs({ ...prefs, autoStart: e.target.checked })}
+          aria-describedby="chat-auto-hint"
+        />
+        <span className="switch-track" aria-hidden="true" />
+        Głosowanie rusza samo
+      </label>
+      <p className="chat-hint" id="chat-auto-hint">
+        Włączone: czat może głosować od razu po wejściu w każdy rok. Wyłączone: w każdym roku klikasz „Start
+        głosowania”.
+      </p>
+    </div>
+  );
+
+  const header = (
+    <div className="chat-connect-head">
+      <h2 className="chat-connect-title" id="chat-connect-title">
+        Graj z czatem
+      </h2>
+      <button type="button" className="btn btn-text" onClick={onClose}>
+        Zamknij
+      </button>
+    </div>
   );
 
   if (!session) {
     return (
       <form className="chat-connect" onSubmit={submit} noValidate>
-        <h2 className="chat-connect-title">Graj z czatem</h2>
+        {header}
         <p className="chat-connect-lead">
           Widzowie głosują, pisząc na czacie numer piosenki z listy. Ty widzisz wyniki i decydujesz, którą uratować.
         </p>
@@ -94,7 +112,7 @@ export function ChatConnect({ chat, startLabel, onStart }: Props) {
   const tested = Boolean(session.firstMessage);
   return (
     <div className="chat-connect">
-      <h2 className="chat-connect-title">Graj z czatem</h2>
+      {header}
       <p className="chat-connect-status">
         <ChatChannel chat={session} />
         <ChatStatus chat={session} />

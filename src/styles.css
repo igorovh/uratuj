@@ -1298,12 +1298,39 @@ h3 {
   justify-self: start;
 }
 
-.chat-panel {
-  padding: var(--space-lg);
-  margin-bottom: var(--space-xl);
-  align-self: start;
-  background: var(--color-paper-2);
-  border-top: var(--rule-hair) solid var(--color-rule-2);
+.chat-dialog {
+  width: min(92vw, 34rem);
+}
+
+.confirm.chat-dialog p {
+  margin: 0;
+}
+
+.confirm.chat-dialog .chat-error {
+  color: var(--color-error);
+}
+
+.confirm.chat-dialog .chat-hint {
+  color: var(--color-muted);
+}
+
+.chat-connect-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.chat-option {
+  display: grid;
+  gap: var(--space-3xs);
+}
+
+.chat-hint {
+  max-width: 46ch;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
 }
 
 .chat-connect {

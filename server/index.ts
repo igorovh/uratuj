@@ -136,12 +136,39 @@ async function handleVote(req: Request, server: Bun.Server<unknown>) {
 // Kick's API refuses non-browsers that send a full browser User-Agent, but lets a bare one through.
 const KICK_HEADERS = { "user-agent": "Mozilla/5.0", accept: "application/json" };
 const KICK_SLUG = /^[a-z0-9_-]{2,25}$/;
-const kickChannels = new Map<string, { at: number; body: unknown; status: number }>();
-let kickPusher: { at: number; key: string; cluster: string } | null = null;
+// A chatroom ID never changes, so found channels keep for a week; misses only briefly, in case one is created.
+const KICK_FOUND_MS = 7 * 24 * 60 * 60 * 1000;
+const KICK_MISSING_MS = 10 * 60 * 1000;
+// After Kick fails, wait before asking again instead of retrying on every request.
+const KICK_RETRY_MS = 30 * 1000;
+const PUSHER_KEY_MS = 30 * 60 * 1000;
 
-// Kick rotates its Pusher key, so ask its realtime endpoint which one the web client gets now.
-async function pusherKey() {
-  if (kickPusher && Date.now() - kickPusher.at < 30 * 60 * 1000) return kickPusher;
+db.run(`CREATE TABLE IF NOT EXISTS kick_channels (
+  slug TEXT PRIMARY KEY,
+  name TEXT,
+  chatroom_id INTEGER,
+  fetched_at INTEGER NOT NULL
+)`);
+const getKickChannel = db.prepare<{ name: string | null; chatroom_id: number | null; fetched_at: number }, [string]>(
+  "SELECT name, chatroom_id, fetched_at FROM kick_channels WHERE slug = ?",
+);
+const putKickChannel = db.prepare(
+  `INSERT INTO kick_channels (slug, name, chatroom_id, fetched_at) VALUES (?, ?, ?, ?)
+   ON CONFLICT (slug) DO UPDATE SET name = excluded.name, chatroom_id = excluded.chatroom_id, fetched_at = excluded.fetched_at`,
+);
+const pruneKickChannels = db.prepare("DELETE FROM kick_channels WHERE fetched_at < ?");
+// Old rows stay a while as a fallback for when Kick is down.
+setInterval(() => pruneKickChannels.run(Date.now() - 30 * 24 * 60 * 60 * 1000), 60 * 60 * 1000);
+
+/** null means Kick has no such channel. */
+type KickChannel = { name: string; chatroomId: number } | null;
+
+const kickLookups = new Map<string, Promise<KickChannel>>();
+let kickDownUntil = 0;
+let kickPusher: { at: number; key: string; cluster: string } | null = null;
+let kickPusherLookup: Promise<{ key: string; cluster: string }> | null = null;
+
+async function fetchPusherKey() {
   const res = await fetch("https://web.kick.com/api/v1/realtime/connection", {
     method: "POST",
     headers: { ...KICK_HEADERS, "content-type": "application/json" },
@@ -150,6 +177,7 @@ async function pusherKey() {
       capabilities: { accepted_providers: [{ provider: "pusher" }] },
     }),
   });
+  if (!res.ok) throw new Error(`kick ${res.status}`);
   const data = (await res.json()) as {
     data?: { connections?: { provider: string; credentials: { app_key?: string; cluster?: string } }[] };
   };
@@ -159,27 +187,79 @@ async function pusherKey() {
   return kickPusher;
 }
 
+// Kick rotates its Pusher key, so ask its realtime endpoint which one the web client gets now.
+async function pusherKey() {
+  const now = Date.now();
+  if (kickPusher && (now - kickPusher.at < PUSHER_KEY_MS || now < kickDownUntil)) return kickPusher;
+  if (now < kickDownUntil) throw new Error("kick down");
+  kickPusherLookup ??= fetchPusherKey().finally(() => (kickPusherLookup = null));
+  try {
+    return await kickPusherLookup;
+  } catch (error) {
+    kickDownUntil = Date.now() + KICK_RETRY_MS;
+    if (kickPusher) return kickPusher;
+    throw error;
+  }
+}
+
+async function fetchKickChannel(slug: string): Promise<KickChannel> {
+  const res = await fetch(`https://kick.com/api/v2/channels/${slug}`, { headers: KICK_HEADERS });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`kick ${res.status}`);
+  const channel = (await res.json()) as { slug: string; user?: { username?: string }; chatroom?: { id?: number } };
+  return channel.chatroom?.id ? { name: channel.user?.username ?? channel.slug, chatroomId: channel.chatroom.id } : null;
+}
+
+async function kickChannel(slug: string, ipKey: string): Promise<KickChannel | "rate"> {
+  const row = getKickChannel.get(slug);
+  const cached: KickChannel | undefined = row
+    ? row.chatroom_id
+      ? { name: row.name ?? slug, chatroomId: row.chatroom_id }
+      : null
+    : undefined;
+  if (row && Date.now() - row.fetched_at < (row.chatroom_id ? KICK_FOUND_MS : KICK_MISSING_MS)) return cached!;
+
+  // Everyone asking for the same channel at once shares one request to Kick.
+  let lookup = kickLookups.get(slug);
+  if (!lookup) {
+    if (Date.now() < kickDownUntil) {
+      if (cached) return cached;
+      throw new Error("kick down");
+    }
+    // The global cap keeps many IPs together from getting this server blocked by Kick.
+    if (limited(`kick:${ipKey}`, 10, 60 * 1000) || limited("kick:all", 30, 60 * 1000)) return cached ?? "rate";
+    lookup = fetchKickChannel(slug)
+      .then((channel) => {
+        putKickChannel.run(slug, channel?.name ?? null, channel?.chatroomId ?? null, Date.now());
+        return channel;
+      })
+      .finally(() => kickLookups.delete(slug));
+    kickLookups.set(slug, lookup);
+  }
+  try {
+    return await lookup;
+  } catch (error) {
+    kickDownUntil = Date.now() + KICK_RETRY_MS;
+    if (cached) return cached;
+    throw error;
+  }
+}
+
+// Browsers mark their own same-site fetches; other sites and plain scripts don't, unless they forge it.
+function fromOurPage(req: Request) {
+  return req.headers.get("sec-fetch-site") === "same-origin" || sameOrigin(req);
+}
+
 async function handleKickChannel(req: Request, srv: Bun.Server<unknown>) {
+  if (!fromOurPage(req)) return json({ error: "origin" }, 403);
   const slug = decodeURIComponent(new URL(req.url).pathname.slice("/api/kick/channel/".length)).toLowerCase();
   if (!KICK_SLUG.test(slug)) return json({ error: "slug" }, 400);
-  const cached = kickChannels.get(slug);
-  if (cached && Date.now() - cached.at < 10 * 60 * 1000) return json(cached.body, cached.status);
-  if (limited(`kick:${clientKey(req, srv)}`, 20, 60 * 1000)) return json({ error: "rate" }, 429);
-
   try {
-    const res = await fetch(`https://kick.com/api/v2/channels/${slug}`, { headers: KICK_HEADERS });
-    if (res.status === 404) {
-      kickChannels.set(slug, { at: Date.now(), body: { error: "missing" }, status: 404 });
-      return json({ error: "missing" }, 404);
-    }
-    if (!res.ok) return json({ error: "upstream" }, 502);
-    const channel = (await res.json()) as { slug: string; user?: { username?: string }; chatroom?: { id?: number } };
-    if (!channel.chatroom?.id) return json({ error: "missing" }, 404);
+    const channel = await kickChannel(slug, clientKey(req, srv));
+    if (channel === "rate") return json({ error: "rate" }, 429);
+    if (!channel) return json({ error: "missing" }, 404);
     const { key, cluster } = await pusherKey();
-    const body = { name: channel.user?.username ?? channel.slug, chatroomId: channel.chatroom.id, key, cluster };
-    if (kickChannels.size >= 500) kickChannels.delete(kickChannels.keys().next().value!);
-    kickChannels.set(slug, { at: Date.now(), body, status: 200 });
-    return json(body);
+    return json({ ...channel, key, cluster });
   } catch {
     return json({ error: "upstream" }, 502);
   }

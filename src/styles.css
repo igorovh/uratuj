@@ -776,7 +776,7 @@ h3 {
   position: relative;
   display: block;
   width: min(100%, calc(100dvh - 492px - var(--chat-bar, 0px)));
-  min-width: var(--cover-min, 12rem);
+  min-width: 12rem;
   aspect-ratio: 1;
   padding: 0;
   border: 0;
@@ -1128,35 +1128,62 @@ h3 {
   font-weight: 700;
 }
 
-/* Playing with chat: a panel under the spotlight, vote counts on each row */
+/* Playing with chat: a full-width strip above the year axis, vote counts on each row */
+.year-sheet:has(> .chat-bar) {
+  grid-template-areas:
+    "head head head head head head head head head head head head"
+    "spot spot spot spot list list list list list list list list"
+    "spot spot spot spot acts acts acts acts acts acts acts acts"
+    "spot spot spot spot .    .    .    .    .    .    .    .   "
+    "chat chat chat chat chat chat chat chat chat chat chat chat"
+    "time time time time time time time time time time time time";
+  grid-template-rows: auto auto auto 1fr auto auto;
+}
+
+/* The strip takes the room of the paddings around it, so the year still fits one screen. */
+.year-sheet:has(> .chat-bar) .year-head {
+  padding-block: var(--space-xs);
+}
+
+.year-sheet:has(> .chat-bar) .spot-actions {
+  padding-top: var(--space-xs);
+}
+
+.year-sheet:has(> .chat-bar) .timeline {
+  padding-top: var(--space-lg);
+}
+
 .game[data-chat="true"] {
-  --chat-bar: 140px;
-  --cover-min: 10rem;
+  --chat-bar: 24px;
+}
+
+/* Rows give up 3px each so the larger strip still fits. */
+.year-sheet:has(> .chat-bar) .row-btn {
+  min-height: 55px;
 }
 
 .chat-bar {
-  display: grid;
-  gap: var(--space-2xs);
+  grid-area: chat;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs) var(--space-lg);
   min-width: 0;
-  margin-top: var(--space-2xs);
-  padding-top: var(--space-xs);
-  border-top: var(--rule-hair) solid var(--color-rule-2);
-  font-size: var(--text-sm);
+  min-height: 48px;
+  padding-block: var(--space-2xs);
+  font-size: var(--text-md);
   color: var(--color-ink-2);
 }
 
-.chat-bar-line {
+.chat-actions {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  min-width: 0;
-}
-
-.chat-leave {
   margin-left: auto;
 }
 
 .chat-channel {
+  flex-shrink: 0;
+  max-width: 14rem;
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
@@ -1173,8 +1200,8 @@ h3 {
 
 .chat-logo {
   flex-shrink: 0;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   fill: currentColor;
 }
 
@@ -1228,16 +1255,6 @@ h3 {
   color: var(--color-ink);
 }
 
-.chat-voting[data-result="counted"] {
-  color: var(--color-accent);
-}
-
-.chat-voting[data-result="hidden"],
-.chat-voting[data-result="range"],
-.chat-voting[data-result="idle"],
-.chat-voting[data-result="closed"] {
-  color: var(--color-error);
-}
 
 .chat-count {
   white-space: nowrap;
@@ -1248,18 +1265,47 @@ h3 {
   color: var(--color-ink);
 }
 
+.chat-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.chat-choice-label {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+.chat-choice-options {
+  display: flex;
+}
+
+.chat-who {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.chat-bar .chat-choice {
+  flex-wrap: nowrap;
+}
+
+.chat-bar .chat-platform {
+  padding: 0 var(--space-sm);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
 .chat-bar .btn {
-  min-height: 34px;
   font-size: var(--text-sm);
 }
 
-.chat-bar .btn-text {
-  min-height: 28px;
-}
-
-.chat-bar .switch {
-  justify-self: start;
-  min-height: 28px;
+.chat-bar .chat-choice-label {
+  color: var(--color-muted);
 }
 
 .row[data-chat="true"] .row-btn {
@@ -2039,8 +2085,13 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .spotlight > .chat-bar {
-    grid-column: 1 / -1;
+  .year-sheet:has(> .chat-bar) {
+    grid-template-areas: "head" "spot" "acts" "chat" "list" "time";
+    grid-template-rows: auto;
+  }
+
+  .chat-bar {
+    flex-wrap: wrap;
   }
 
   /* The two halves read as one continuous list. */
@@ -2187,13 +2238,16 @@ h3 {
     top: 0;
   }
 
-  .chat-bar {
-    width: 100%;
-    text-align: left;
+  .chat-voting {
+    flex-basis: 100%;
+    order: 1;
+    white-space: normal;
   }
 
-  .chat-voting {
-    white-space: normal;
+  .chat-actions {
+    flex-wrap: wrap;
+    order: 2;
+    margin-left: 0;
   }
 }
 

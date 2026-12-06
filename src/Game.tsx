@@ -74,8 +74,9 @@ export function Game(props: Props) {
   // The timer reads the player through a ref so playback state changes don't restart the snippet.
   const playerRef = useRef(player);
   playerRef.current = player;
-  const round = useChatRound(chat, songs.length, revealed);
   const shownCount = revealed.filter(Boolean).length;
+  // A year saved on arrival or during the reveal doesn't reopen the vote.
+  const round = useChatRound(chat, songs.length, revealed, shownCount === songs.length && !pickedId);
   const revealing = shownCount < songs.length;
   const index = YEARS.indexOf(year);
   const isLast = index === YEARS.length - 1;
@@ -363,7 +364,6 @@ export function Game(props: Props) {
               <span>Piosenka 1 z {songs.length}</span>
             </div>
           )}
-          {chat && <ChatBar chat={chat} round={round} saved={Boolean(pickedId)} />}
         </section>
 
         {songs.length === 0 ? (
@@ -422,7 +422,7 @@ export function Game(props: Props) {
                 title={`${songs[chatPick].artist}, „${songs[chatPick].title}”`}
                 onClick={() => save(songs[chatPick].id, songs[chatPick].preview)}
               >
-                Uratuj wybór czatu: <span className="num">nr {chatPick + 1}</span>
+                {`Uratuj wybór czatu: nr ${chatPick + 1}`}
               </button>
             )}
             {chatTie && !pickedId && (
@@ -456,6 +456,8 @@ export function Game(props: Props) {
             )}
           </div>
         )}
+
+        {chat && <ChatBar chat={chat} round={round} saved={Boolean(pickedId)} />}
 
         <nav className="timeline" aria-label="Lata">
           <ol>

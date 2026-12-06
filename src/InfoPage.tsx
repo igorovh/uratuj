@@ -58,7 +58,7 @@ function Privacy() {
       </p>
       <p>
         Przy Kicku nasz serwer pobiera z Kicka publiczne dane kanału (numer czatu) i trzyma je w pamięci przez kilka minut.
-        Nazwę ostatniego kanału i ustawienie „Głosowanie rusza samo” zapisujemy w pamięci przeglądarki. Od chwili
+        Nazwę ostatniego kanału i ustawienie, kiedy rusza głosowanie, zapisujemy w pamięci przeglądarki. Od chwili
         połączenia Twój adres IP widzi Twitch albo Kick (czat Kicka działa przez usługę Pusher). Ich zasady:{" "}
         <a href="https://www.twitch.tv/p/pl-pl/legal/privacy-notice/" rel="noreferrer">Twitch</a>,{" "}
         <a href="https://kick.com/privacy-policy" rel="noreferrer">Kick</a> i{" "}

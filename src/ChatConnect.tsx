@@ -2,7 +2,7 @@ import { type FormEvent, useState } from "react";
 import { siKick, siTwitch } from "simple-icons";
 import { PLATFORM_NAMES, type Platform, parseChannel } from "./chat";
 import type { ChatControl } from "./useChat";
-import { ChatChannel, ChatStatus } from "./ChatBar";
+import { ChatChannel, ChatStatus, VoteStartChoice } from "./ChatBar";
 
 const PLATFORMS: { id: Platform; icon: { path: string } }[] = [
   { id: "twitch", icon: siTwitch },
@@ -27,20 +27,9 @@ export function ChatConnect({ chat, startLabel, onStart, onClose }: Props) {
 
   const autoStart = (
     <div className="chat-option">
-      <label className="switch">
-        <input
-          type="checkbox"
-          role="switch"
-          checked={prefs.autoStart}
-          onChange={(e) => setPrefs({ ...prefs, autoStart: e.target.checked })}
-          aria-describedby="chat-auto-hint"
-        />
-        <span className="switch-track" aria-hidden="true" />
-        Głosowanie rusza samo
-      </label>
-      <p className="chat-hint" id="chat-auto-hint">
-        Włączone: czat może głosować od razu po wejściu w każdy rok. Wyłączone: w każdym roku klikasz „Start
-        głosowania”.
+      <VoteStartChoice value={prefs.voteStart ?? "revealed"} onChange={(voteStart) => setPrefs({ ...prefs, voteStart })} />
+      <p className="chat-hint">
+        Tak głosowanie ruszy samo w każdym roku. Przyciskiem „Start głosowania” możesz je też włączyć wcześniej.
       </p>
     </div>
   );

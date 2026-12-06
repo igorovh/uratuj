@@ -2,7 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type ChatMessage, type ChatState, type Platform, connectChat } from "./chat";
 import { useStored } from "./storage";
 
-export type ChatPrefs = { platform: Platform; channel: string; autoStart: boolean };
+/** When each year's vote opens on its own; the streamer can always start it by hand. */
+export type VoteStart = "now" | "revealed";
+export type ChatPrefs = { platform: Platform; channel: string; voteStart?: VoteStart };
 
 export type ChatSession = {
   platform: Platform;
@@ -12,8 +14,8 @@ export type ChatSession = {
   error?: string;
   /** The first message after connecting, which proves the chat reaches the game. */
   firstMessage: ChatMessage | null;
-  autoStart: boolean;
-  setAutoStart: (on: boolean) => void;
+  voteStart: VoteStart;
+  setVoteStart: (when: VoteStart) => void;
   subscribe: (listener: (message: ChatMessage) => void) => () => void;
   /** Votes counted in each round so far; their sum is the session total. */
   total: number;
@@ -24,7 +26,7 @@ export type ChatSession = {
 export type ChatControl = ReturnType<typeof useChat>;
 
 export function useChat() {
-  const [prefs, setPrefs] = useStored<ChatPrefs>("uratuj.chat", { platform: "twitch", channel: "", autoStart: false });
+  const [prefs, setPrefs] = useStored<ChatPrefs>("uratuj.chat", { platform: "twitch", channel: "", voteStart: "revealed" });
   const [target, setTarget] = useState<{ platform: Platform; channel: string } | null>(null);
   const [state, setState] = useState<{ state: ChatState; error?: string }>({ state: "connecting" });
   const [name, setName] = useState("");
@@ -73,14 +75,14 @@ export function useChat() {
         name,
         ...state,
         firstMessage,
-        autoStart: prefs.autoStart,
-        setAutoStart: (autoStart) => setPrefs((p) => ({ ...p, autoStart })),
+        voteStart: prefs.voteStart ?? "revealed",
+        setVoteStart: (voteStart) => setPrefs((p) => ({ ...p, voteStart })),
         subscribe,
         total: Object.values(rounds).reduce((a, b) => a + b, 0),
         reportRound,
         disconnect: () => setTarget(null),
       },
-    [target, name, state, firstMessage, prefs.autoStart, setPrefs, subscribe, rounds, reportRound],
+    [target, name, state, firstMessage, prefs.voteStart, setPrefs, subscribe, rounds, reportRound],
   );
 
   return { session, prefs, setPrefs, connect };

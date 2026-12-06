@@ -50,16 +50,23 @@ const server = Bun.serve({
     },
     "/check": new Response(Bun.file(join(import.meta.dir, "check.html"))),
     "/check/data": {
-      GET: async () => {
+      // ?mode=fix lists the songs still on Apple, with the script's suggestion if it had one.
+      GET: async (req) => {
+        const fix = new URL(req.url).searchParams.get("mode") === "fix";
         const report = new Map((await Bun.file(REPORT).json()).map((r: { id: string }) => [r.id, r]));
+        type Song = { id: string; year: number; artist: string; title: string; youtube?: { id: string; start: number } };
         const songs = (await Bun.file(SONGS).json())
-          .filter((s: { youtube?: unknown }) => s.youtube)
-          .map((s: { id: string; year: number; artist: string; title: string; youtube: { id: string; start: number } }) => {
+          .filter((s: Song) => Boolean(s.youtube) !== fix)
+          .map((s: Song) => {
             const r = report.get(s.id) ?? {};
+            const id = s.youtube?.id ?? r.youtubeId ?? null;
+            const video = r.video?.id === id ? r.video : null;
             return {
-              id: s.id, year: s.year, artist: s.artist, title: s.title, youtubeId: s.youtube.id, start: s.youtube.start,
-              legal: r.legal ?? "fan", legalNote: r.legalNote ?? "", startHow: r.startHow ?? "",
-              videoTitle: r.video?.title ?? "", channel: r.video?.channel ?? "", duration: r.video?.duration ?? null,
+              id: s.id, year: s.year, artist: s.artist, title: s.title, youtubeId: id, start: s.youtube?.start ?? r.start ?? null,
+              legal: r.legal ?? (video?.official ? "official" : "fan"), legalNote: r.legalNote ?? "", startHow: r.startHow ?? "",
+              videoTitle: video?.title ?? "", channel: video?.channel ?? "", duration: video?.duration ?? null,
+              reasons: fix ? (r.reasons ?? []) : [],
+              alternatives: fix ? [r.video, ...(r.alternatives ?? [])].filter(Boolean).map((a: { id: string; title: string; channel: string; duration: number; official: string | null }) => ({ id: a.id, title: a.title, channel: a.channel, duration: a.duration, official: a.official })) : [],
             };
           });
         const file = Bun.file(CHECK);

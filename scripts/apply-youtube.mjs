@@ -13,11 +13,11 @@ for (const [id, v] of Object.entries(review)) {
   if (v.verdict === "ok" && v.youtubeId) picks.set(id, { youtubeId: v.youtubeId, start: v.start ?? 0 });
   if (v.verdict === "bad") picks.set(id, null);
 }
-// The /check page: a corrected start is kept, a wrong recording goes back to Apple.
+// The /check page: a confirmed video and start are kept, a wrong recording goes back to Apple.
 const checks = await read("../data/youtube/check.json").catch(() => ({}));
 for (const [id, c] of Object.entries(checks)) {
   if (c.song === "wrong") picks.set(id, null);
-  else if (c.timestamp === "fixed") picks.set(id, { youtubeId: c.youtubeId, start: c.start });
+  else if (c.song === "ok" && c.youtubeId) picks.set(id, { youtubeId: c.youtubeId, start: c.start ?? 0 });
 }
 
 const slug = (text) =>

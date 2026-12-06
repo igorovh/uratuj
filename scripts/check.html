@@ -44,7 +44,7 @@
 <body>
 <main>
   <header>
-    <strong>Test piosenek z YouTube</strong>
+    <strong id="heading">Test piosenek z YouTube</strong>
     <span id="count" class="sub"></span>
     <div class="progress"><span id="bar"></span></div>
     <label class="sub"><input type="checkbox" id="todo" checked /> tylko nieocenione</label>
@@ -88,6 +88,15 @@
           <button class="maybe" data-song="unsure">? Nie wiem<kbd>5</kbd></button>
         </div>
       </div>
+      <div class="q" id="pick" hidden>
+        <h2>Film</h2>
+        <p id="pick-help"></p>
+        <div class="row" id="alts"></div>
+        <div class="row" style="margin-top: 6px">
+          <input id="video" placeholder="Wklej link albo ID filmu" size="30" />
+          <a id="search" target="_blank" rel="noreferrer">Szukaj na YouTube<kbd>Y</kbd></a>
+        </div>
+      </div>
       <input id="note" placeholder="Notatka (opcjonalnie)" style="width: 100%" />
       <div class="nav">
         <button data-act="prev">← Wstecz<kbd>P</kbd></button>
@@ -100,6 +109,8 @@
 </main>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
+const FIX = new URLSearchParams(location.search).get("mode") === "fix";
+const videoId = (v) => String(v).trim().match(/(?:v=|youtu\.be\/|embed\/|shorts\/)?([\w-]{11})(?:[?&#].*)?$/)?.[1] ?? null;
 const clock = (s) => (s == null ? "–" : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`);
 const parseTime = (v) => { const m = String(v).trim().match(/^(?:(\d+):)?(\d+)$/); return m ? Number(m[1] ?? 0) * 60 + Number(m[2]) : null; };
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -113,7 +124,12 @@ let player = null;
 const ready = new Promise((r) => (window.onYouTubeIframeAPIReady = r));
 
 async function load() {
-  const data = await (await fetch("/check/data")).json();
+  const data = await (await fetch(`/check/data${FIX ? "?mode=fix" : ""}`)).json();
+  if (FIX) {
+    document.getElementById("heading").textContent = "Poprawki: piosenki, które grają jeszcze z Apple";
+    document.getElementById("pick").hidden = false;
+    document.querySelector('[data-song="wrong"]').innerHTML = "✗ Nie ma dobrego filmu, zostaw Apple<kbd>4</kbd>";
+  }
   songs = data.songs;
   checks = data.checks;
   await ready;
@@ -142,21 +158,45 @@ function show() {
     return;
   }
   const c = checks[s.id];
-  draft = { start: c?.start ?? s.start, timestamp: c?.timestamp ?? null, song: c?.song ?? null };
+  draft = { youtubeId: c?.youtubeId ?? s.youtubeId, start: c?.start ?? s.start ?? 0, timestamp: c?.timestamp ?? null, song: c?.song ?? null };
   document.getElementById("note").value = c?.note ?? "";
   document.getElementById("song").innerHTML = `
     <div class="sub">${pos + 1} z ${order.length} na liście</div>
     <h1>${esc(s.title)}</h1>
-    <div class="sub">${esc(s.artist)}, ${s.year} &nbsp; <span class="badge ${s.legal}">${s.legal === "official" ? "OFICJALNY" : "FANOWSKI"}</span></div>`;
+    <div class="sub">${esc(s.artist)}, ${s.year} &nbsp; ${s.channel ? `<span class="badge ${s.legal}">${s.legal === "official" ? "OFICJALNY" : "FANOWSKI"}</span>` : ""}</div>
+    ${s.reasons?.length ? `<div class="sub" style="color: var(--warn)">Dlaczego tu jest: ${esc(s.reasons.join(", "))}</div>` : ""}`;
+  if (FIX) renderPick(s);
   document.getElementById("info").innerHTML = `
     <dt>Film</dt><dd>${esc(s.videoTitle)}</dd>
     <dt>Kanał</dt><dd>${esc(s.channel)}: ${esc(s.legalNote)}</dd>
     <dt>Długość</dt><dd>${clock(s.duration)}</dd>
     <dt>Skąd start</dt><dd>${esc(s.startHow)}</dd>
-    <dt>Link</dt><dd><a href="https://youtu.be/${s.youtubeId}?t=${s.start}" target="_blank" rel="noreferrer">youtu.be/${s.youtubeId}</a></dd>`;
+    ${s.youtubeId ? `<dt>Link</dt><dd><a href="https://youtu.be/${s.youtubeId}?t=${s.start ?? 0}" target="_blank" rel="noreferrer">youtu.be/${s.youtubeId}</a></dd>` : ""}`;
   document.getElementById("saved").textContent = c ? "Już ocenione, możesz zmienić." : "";
   paint();
-  player.loadVideoById({ videoId: s.youtubeId, startSeconds: draft.start });
+  cue();
+}
+
+function cue() {
+  if (draft.youtubeId) player.loadVideoById({ videoId: draft.youtubeId, startSeconds: draft.start });
+  else player.stopVideo();
+}
+
+function renderPick(s) {
+  document.getElementById("pick-help").textContent = draft.youtubeId
+    ? "Gra propozycja skryptu. Możesz wybrać inny film (6–9) albo wkleić link (V)."
+    : "Skrypt nie znalazł filmu. Wybierz z listy (6–9), wklej link (V) albo poszukaj (Y).";
+  document.getElementById("alts").innerHTML = s.alternatives.slice(0, 4).map((a, i) => `<button data-video="${a.id}" aria-pressed="${a.id === draft.youtubeId}">${esc(a.title)}<br><small class="sub">${esc(a.channel ?? "?")}, ${clock(a.duration)}${a.official ? ", oficjalny" : ""}</small><kbd>${i + 6}</kbd></button>`).join("") || '<span class="sub">brak innych propozycji</span>';
+  document.getElementById("video").value = draft.youtubeId ?? "";
+  document.getElementById("search").href = `https://www.youtube.com/results?search_query=${encodeURIComponent(s.artist + " " + s.title)}`;
+}
+
+function pickVideo(id) {
+  draft.youtubeId = id;
+  draft.song = null;
+  renderPick(order[pos]);
+  paint();
+  cue();
 }
 
 function paint() {
@@ -176,13 +216,21 @@ function setStart(t) {
 async function save() {
   const s = order[pos];
   if (!s) return;
-  if (!draft.timestamp || !draft.song) {
+  if (draft.song === "ok" && !draft.youtubeId) {
+    document.getElementById("saved").textContent = "Najpierw wybierz film.";
+    return false;
+  }
+  if (!draft.timestamp && draft.song !== "wrong") {
+    document.getElementById("saved").textContent = "Odpowiedz, czy start jest dobry (1/2).";
+    return false;
+  }
+  if (!draft.song) {
     document.getElementById("saved").textContent = "Odpowiedz na oba pytania (1/2 i 3/4/5).";
     return false;
   }
   const record = {
-    id: s.id, youtubeId: s.youtubeId,
-    timestamp: draft.timestamp === "fix" ? "bad" : draft.timestamp,
+    id: s.id, youtubeId: draft.youtubeId,
+    timestamp: draft.timestamp === "fix" ? "bad" : draft.timestamp ?? "none",
     start: draft.start, proposed: s.start, song: draft.song,
     note: document.getElementById("note").value.trim(),
   };
@@ -211,20 +259,25 @@ async function act(a) {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b || !draft) return;
-  if (b.dataset.start) { draft.timestamp = b.dataset.start === "ok" ? "ok" : draft.timestamp === "fixed" ? "fixed" : "fix"; if (b.dataset.start === "ok") draft.start = order[pos].start; paint(); if (b.dataset.start === "ok") act("replay"); }
+  if (b.dataset.video) { pickVideo(b.dataset.video); return; }
+  if (b.dataset.start) { draft.timestamp = b.dataset.start === "ok" ? "ok" : draft.timestamp === "fixed" ? "fixed" : "fix"; if (b.dataset.start === "ok") draft.start = order[pos].start ?? 0; paint(); if (b.dataset.start === "ok") act("replay"); }
   else if (b.dataset.song) { draft.song = b.dataset.song; paint(); }
   else act(b.dataset.act);
 });
 // A click in the video gives the iframe the keyboard; hand it back so the shortcuts keep working.
 window.addEventListener("blur", () => setTimeout(() => { if (document.activeElement?.tagName === "IFRAME") document.activeElement.blur(); }, 100));
 document.getElementById("start").addEventListener("change", (e) => { const t = parseTime(e.target.value); if (t != null) setStart(t), act("replay"); });
+document.getElementById("video").addEventListener("change", (e) => { const id = videoId(e.target.value); if (id) pickVideo(id), e.target.blur(); });
 document.getElementById("todo").addEventListener("change", () => { pos = 0; rebuild(); show(); });
 document.addEventListener("keydown", (e) => {
   if (!draft || e.target.matches("input")) return;
   const keys = { r: "replay", " ": "toggle", ArrowLeft: "-5", ArrowRight: "+5", ",": "-1", ".": "+1", s: "here", Enter: "next", p: "prev" };
-  if (e.key === "1") { draft.timestamp = "ok"; draft.start = order[pos].start; paint(); }
+  if (e.key === "1") { draft.timestamp = "ok"; draft.start = order[pos].start ?? 0; paint(); }
   else if (e.key === "2") { draft.timestamp = draft.timestamp === "fixed" ? "fixed" : "fix"; paint(); }
   else if (["3", "4", "5"].includes(e.key)) { draft.song = { 3: "ok", 4: "wrong", 5: "unsure" }[e.key]; paint(); }
+  else if (FIX && ["6", "7", "8", "9"].includes(e.key)) { const a = order[pos].alternatives[+e.key - 6]; if (a) pickVideo(a.id); }
+  else if (FIX && e.key === "v") document.getElementById("video").select();
+  else if (FIX && e.key === "y") window.open(document.getElementById("search").href, "_blank");
   else if (keys[e.key]) act(keys[e.key]);
   else return;
   e.preventDefault();

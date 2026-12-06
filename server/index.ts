@@ -1,11 +1,14 @@
 import { Database } from "bun:sqlite";
-import { join, normalize } from "node:path";
+import { join } from "node:path";
 import songs from "../src/data/songs.json";
 import { SHARE_CODE } from "../src/share";
-import { sharedHtml, sharedImage } from "./share";
+import { sharedHtml } from "./share";
+import { killed } from "./kill";
+import { shareImage } from "./og";
+import { htmlResponse, indexHtml, serveStatic } from "./static";
+import { flushVotes, openVotes, queueVotes, statsResponse } from "./votes";
 
 const PORT = Number(process.env.PORT ?? 3000);
-const DIST = join(import.meta.dir, "..", "dist");
 const DB_PATH = process.env.DB_PATH ?? join(import.meta.dir, "..", "data", "votes.sqlite");
 
 const songYear = new Map(songs.map((s) => [s.id, s.year]));
@@ -13,39 +16,7 @@ const VOTER_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-
 
 const db = new Database(DB_PATH, { create: true });
 db.run("PRAGMA journal_mode = WAL");
-db.run(`CREATE TABLE IF NOT EXISTS votes (
-  voter TEXT NOT NULL,
-  year INTEGER NOT NULL,
-  song TEXT NOT NULL,
-  updated_at INTEGER NOT NULL,
-  PRIMARY KEY (voter, year)
-)`);
-const upsertVote = db.prepare(
-  `INSERT INTO votes (voter, year, song, updated_at) VALUES (?, ?, ?, ?)
-   ON CONFLICT (voter, year) DO UPDATE SET song = excluded.song, updated_at = excluded.updated_at`,
-);
-const countVotes = db.prepare<{ year: number; song: string; n: number }, []>(
-  "SELECT year, song, COUNT(*) AS n FROM votes GROUP BY year, song",
-);
-const saveVotes = db.transaction((voter: string, votes: { year: number; songId: string }[]) => {
-  const now = Date.now();
-  for (const v of votes) upsertVote.run(voter, v.year, v.songId, now);
-});
-
-type YearStats = { total: number; counts: Record<string, number> };
-let statsCache: { at: number; years: Record<number, YearStats> } | null = null;
-
-function stats() {
-  if (statsCache && Date.now() - statsCache.at < 5000) return statsCache.years;
-  const years: Record<number, YearStats> = {};
-  for (const { year, song, n } of countVotes.all()) {
-    const y = (years[year] ??= { total: 0, counts: {} });
-    y.counts[song] = n;
-    y.total += n;
-  }
-  statsCache = { at: Date.now(), years };
-  return years;
-}
+openVotes(db);
 
 // Rate limits live only in memory and key on a salted IP hash, so no IP ever reaches disk.
 const SALT = crypto.randomUUID();
@@ -60,6 +31,8 @@ function limited(key: string, max: number, windowMs: number) {
   const now = Date.now();
   const bucket = buckets.get(key);
   if (!bucket || bucket.resetAt < now) {
+    // A flood of new IPs must not eat the memory; forgetting all limits is the lesser evil.
+    if (buckets.size >= 300_000) buckets.clear();
     buckets.set(key, { count: 1, resetAt: now + windowMs });
     return false;
   }
@@ -70,6 +43,7 @@ function tooManyVoters(ipKey: string, voter: string) {
   const now = Date.now();
   let entry = votersPerIp.get(ipKey);
   if (!entry || entry.resetAt < now) {
+    if (votersPerIp.size >= 200_000) votersPerIp.clear();
     entry = { voters: new Set(), resetAt: now + 24 * 60 * 60 * 1000 };
     votersPerIp.set(ipKey, entry);
   }
@@ -94,7 +68,7 @@ function clientKey(req: Request, server: Bun.Server<unknown>) {
     req.headers.get("x-real-ip") ??
     server.requestIP(req)?.address ??
     "unknown";
-  return hash(SALT + ip);
+  return Bun.hash(SALT + ip).toString(36);
 }
 
 function sameOrigin(req: Request) {
@@ -105,6 +79,7 @@ function sameOrigin(req: Request) {
 }
 
 async function handleVote(req: Request, server: Bun.Server<unknown>) {
+  if (killed("votes")) return busy();
   if (!sameOrigin(req)) return json({ error: "origin" }, 403);
   const ipKey = clientKey(req, server);
   if (limited(`vote:${ipKey}`, 60, 10 * 60 * 1000)) return json({ error: "rate" }, 429);
@@ -127,11 +102,14 @@ async function handleVote(req: Request, server: Bun.Server<unknown>) {
   if (!valid) return json({ error: "song" }, 400);
 
   const voter = hash(voterId);
-  if (tooManyVoters(ipKey, voter)) return json({ error: "rate" }, 429);
-  saveVotes(voter, votes);
-  statsCache = null;
-  return json({ ok: true, years: stats() });
+  if (tooManyVoters(ipKey, voter.slice(0, 16))) return json({ error: "rate" }, 429);
+  // Shares come from /api/stats, which Cloudflare can cache; echoing them here cost ~40 kB per vote.
+  if (!queueVotes(voter, votes)) return busy();
+  return json({ ok: true });
 }
+
+const busy = () =>
+  Response.json({ error: "busy" }, { status: 503, headers: { "cache-control": "no-store", "retry-after": "300" } });
 
 // Kick's API refuses non-browsers that send a full browser User-Agent, but lets a bare one through.
 const KICK_HEADERS = { "user-agent": "Mozilla/5.0", accept: "application/json" };
@@ -280,64 +258,26 @@ const SECURITY_HEADERS = {
   "x-content-type-options": "nosniff",
 };
 
-async function serveStatic(pathname: string) {
-  const path = normalize(join(DIST, decodeURIComponent(pathname)));
-  if (path.startsWith(DIST)) {
-    const file = Bun.file(path);
-    if (pathname !== "/" && (await file.exists())) {
-      const immutable = pathname.startsWith("/assets/");
-      return new Response(file, {
-        headers: {
-          ...SECURITY_HEADERS,
-          "cache-control": immutable ? "public, max-age=31536000, immutable" : "public, max-age=3600",
-        },
-      });
-    }
-  }
-  return new Response(Bun.file(join(DIST, "index.html")), {
-    headers: { ...SECURITY_HEADERS, "cache-control": "no-cache" },
-  });
-}
-
-// Built images stay in memory; a link always maps to the same picture.
-const images = new Map<string, Uint8Array<ArrayBuffer>>();
-
 async function handleShareImage(req: Request, srv: Bun.Server<unknown>) {
   const code = new URL(req.url).pathname.slice("/og/k/".length).replace(/\.jpg$/, "");
   if (!SHARE_CODE.test(code)) return new Response("not found", { status: 404 });
-  let image = images.get(code);
-  if (!image) {
-    if (limited(`og:${clientKey(req, srv)}`, 30, 60 * 1000)) return new Response("rate", { status: 429 });
-    const built = await sharedImage(code);
-    if (!built) return new Response("not found", { status: 404 });
-    image = new Uint8Array(built);
-    if (images.size >= 500) images.delete(images.keys().next().value!);
-    images.set(code, image);
-  }
-  return new Response(image, {
-    headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=604800, immutable" },
-  });
+  // Link previews come from a few crawler IPs, so a busy one gets the generic picture instead of an error.
+  const image = await shareImage(code, !limited(`og:${clientKey(req, srv)}`, 30, 60 * 1000));
+  return image ?? new Response("not found", { status: 404 });
 }
 
-async function handleSharePage(req: Request) {
+function handleSharePage(req: Request) {
   const code = new URL(req.url).pathname.slice("/k/".length);
-  const html = SHARE_CODE.test(code) ? sharedHtml(await Bun.file(join(DIST, "index.html")).text(), code) : null;
-  if (!html) return serveStatic("/");
-  return new Response(html, {
-    headers: { ...SECURITY_HEADERS, "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" },
-  });
+  const html = SHARE_CODE.test(code) ? sharedHtml(indexHtml(), code) : null;
+  if (!html) return serveStatic(req, SECURITY_HEADERS);
+  return htmlResponse(req, `/k/${code}`, () => html, SECURITY_HEADERS);
 }
 
 const server = Bun.serve({
   port: PORT,
   routes: {
     "/api/health": new Response("ok"),
-    "/api/stats": {
-      GET: (req, srv) => {
-        if (limited(`stats:${clientKey(req, srv)}`, 120, 60 * 1000)) return json({ error: "rate" }, 429);
-        return json({ years: stats() });
-      },
-    },
+    "/api/stats": { GET: statsResponse },
     "/api/votes": { POST: handleVote },
     "/api/kick/channel/*": { GET: handleKickChannel },
     "/api/*": json({ error: "not found" }, 404),
@@ -345,8 +285,15 @@ const server = Bun.serve({
     "/k/*": { GET: handleSharePage },
   },
   fetch(req) {
-    return serveStatic(new URL(req.url).pathname);
+    return serveStatic(req, SECURITY_HEADERS);
   },
 });
+
+for (const signal of ["SIGTERM", "SIGINT"] as const) {
+  process.on(signal, () => {
+    flushVotes();
+    process.exit(0);
+  });
+}
 
 console.log(`Listening on ${server.url}`);

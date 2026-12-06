@@ -102,6 +102,9 @@ Zmienne środowiskowe serwera:
 | --- | --- | --- |
 | `PORT` | `3000` | port HTTP |
 | `DB_PATH` | `data/votes.sqlite` | plik bazy SQLite z głosami |
+| `KILL` | puste | wyłącza części serwera przy dużym ruchu, np. `stats,votes,og,analytics` |
+
+Te same słowa można wpisać do pliku `kill` obok bazy (na produkcji `/data/kill`). Serwer czyta go co 5 sekund, więc nie trzeba restartu: `echo stats votes > /data/kill`, a `: > /data/kill` włącza wszystko z powrotem. `stats` i `votes` ukrywają procenty (gra działa dalej), `og` zamienia obrazki kaset na ogólny `og-image.png`, `analytics` usuwa skrypt Umami ze strony.
 
 Przy buildzie możesz ustawić `BASE_PATH` (domyślnie `/`), jeśli statyczna kopia gry działa pod podścieżką.
 
@@ -142,6 +145,10 @@ scripts/             resolve-songs.mjs buduje src/data/songs.json,
                      freeze-share-order.mjs zamraża kolejność dla linków
 server/index.ts      serwer Bun: API głosów, pliki statyczne, nagłówki bezpieczeństwa
 server/share.ts      tagi Open Graph i obrazek z okładkami dla /k/...
+server/og.ts         limit równoległych obrazków kaset i obrazek zastępczy
+server/votes.ts      kolejka głosów, liczniki i gotowy JSON statystyk
+server/static.ts     pliki z dist/ w pamięci (br/gzip, ETag), archiwum starych assetów
+server/kill.ts       wyłącznik awaryjny (KILL, plik /data/kill)
 src/                 frontend w React
   App.tsx            ekrany i stan gry
   Menu.tsx           ekran startowy

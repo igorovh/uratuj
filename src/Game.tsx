@@ -4,6 +4,7 @@ import type { Picks, Settings } from "./App";
 import { type Player, canPlay } from "./audio";
 import { type Song, YEARS, findSong, songsFor } from "./data";
 import { VideoSlot } from "./VideoSlot";
+import { siApplemusic, siYoutube } from "simple-icons";
 import { SongRow } from "./SongCard";
 import { StreamingLinks } from "./Streaming";
 import { PlayerBar } from "./PlayerBar";
@@ -18,6 +19,10 @@ const INTRO_MS = 1100;
 // Songs without a preview, or a preview the browser refused to autoplay, still move on.
 const NO_AUDIO_MS = 6000;
 const CASCADE_MS = 40;
+const SOURCES = [
+  { source: "youtube", label: "YouTube", icon: siYoutube },
+  { source: "apple", label: "Apple Music", icon: siApplemusic },
+] as const;
 
 // Swaps the year inside a view transition; the page turn itself lives in styles.css.
 function turnPage(direction: "next" | "prev", go: () => void) {
@@ -360,15 +365,27 @@ export function Game(props: Props) {
                     <path d="M5 4l10 8-10 8zM16 4h3v16h-3z" />
                   </svg>
                 </button>
-                {revealing && (
-                  <button
-                    type="button"
-                    className="btn btn-text"
-                    onClick={finishReveal}
-                  >
-                    Pokaż wszystkie
-                  </button>
-                )}
+                <div className="source-toggle" role="group" aria-label="Źródło dźwięku">
+                  <span>Źródło</span>
+                  {SOURCES.map(({ source, label, icon }) => (
+                    <button
+                      key={source}
+                      type="button"
+                      className="btn btn-icon"
+                      aria-pressed={(settings.source ?? "youtube") === source}
+                      aria-label={`Źródło: ${label}`}
+                      title={label}
+                      onClick={() => {
+                        setSettings({ ...settings, source });
+                        player.prefer(source);
+                      }}
+                    >
+                      <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d={icon.path} />
+                      </svg>
+                    </button>
+                  ))}
+                </div>
               </div>
               <PlayerBar
                 player={player}
@@ -379,22 +396,6 @@ export function Game(props: Props) {
               <div className="spot-full">
                 <span>Cała piosenka</span>
                 <StreamingLinks song={focus} />
-              </div>
-              <div className="spot-source" role="group" aria-label="Źródło dźwięku">
-                <span>Źródło</span>
-                {(["youtube", "apple"] as const).map((source) => (
-                  <button
-                    key={source}
-                    type="button"
-                    aria-pressed={(settings.source ?? "youtube") === source}
-                    onClick={() => {
-                      setSettings({ ...settings, source });
-                      player.prefer(source);
-                    }}
-                  >
-                    {source === "youtube" ? "YouTube" : "Apple Music"}
-                  </button>
-                ))}
               </div>
             </>
           ) : (
@@ -452,6 +453,11 @@ export function Game(props: Props) {
 
         {focus && (
           <div className="spot-actions">
+            {revealing && (
+              <button type="button" className="btn btn-quiet show-all" onClick={finishReveal}>
+                Pokaż wszystkie
+              </button>
+            )}
             {chatPick >= 0 && songs[chatPick].id !== pickedId && (
               <button
                 type="button"

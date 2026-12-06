@@ -775,7 +775,7 @@ h3 {
 .spot-cover {
   position: relative;
   display: block;
-  width: min(100%, calc(100dvh - 520px - var(--chat-bar, 0px)));
+  width: min(100%, calc(100dvh - 492px - var(--chat-bar, 0px)));
   min-width: 12rem;
   aspect-ratio: 1;
   padding: 0;
@@ -901,33 +901,38 @@ h3 {
   color: var(--color-muted);
 }
 
-.spot-source {
+/* Source switch beside the playback buttons: the chosen service is drawn in ink, the other muted. */
+.source-toggle {
   display: flex;
   align-items: center;
   gap: var(--space-2xs);
+  margin-left: var(--space-sm);
   font-family: var(--font-display);
   font-size: var(--text-sm);
-  font-variation-settings: "wdth" 100, "opsz" 12;
   color: var(--color-muted);
 }
 
-.spot-source span {
+.source-toggle span {
   margin-right: var(--space-2xs);
 }
 
-.spot-source button {
-  padding: 2px 6px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
+.source-toggle .btn[aria-pressed="false"] {
+  color: var(--color-muted);
+  border-color: var(--color-rule-2);
 }
 
-.spot-source button[aria-pressed="true"] {
-  border-bottom-color: currentColor;
+.btn-quiet {
+  color: var(--color-muted);
+  border-color: var(--color-rule-2);
+}
+
+.btn-quiet:hover {
   color: var(--color-ink);
+}
+
+/* Under the first column of songs, apart from the save buttons on the right. */
+.spot-actions .show-all {
+  margin-right: auto;
 }
 
 .spotlight > .btn {
@@ -2123,7 +2128,6 @@ h3 {
 
   .spotlight > .player,
   .spotlight > .spot-full,
-  .spotlight > .spot-source,
   .spotlight > .reveal-controls {
     grid-column: 1 / -1;
   }
@@ -2240,7 +2244,6 @@ h3 {
 
   .reveal-controls,
   .spot-full,
-  .spot-source,
   .spot-actions {
     justify-content: center;
   }

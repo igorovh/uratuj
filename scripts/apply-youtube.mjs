@@ -13,6 +13,12 @@ for (const [id, v] of Object.entries(review)) {
   if (v.verdict === "ok" && v.youtubeId) picks.set(id, { youtubeId: v.youtubeId, start: v.start ?? 0 });
   if (v.verdict === "bad") picks.set(id, null);
 }
+// The /check page: a corrected start is kept, a wrong recording goes back to Apple.
+const checks = await read("../data/youtube/check.json").catch(() => ({}));
+for (const [id, c] of Object.entries(checks)) {
+  if (c.song === "wrong") picks.set(id, null);
+  else if (c.timestamp === "fixed") picks.set(id, { youtubeId: c.youtubeId, start: c.start });
+}
 
 const slug = (text) =>
   text
@@ -37,6 +43,10 @@ for (const file of (await readdir(RAW)).filter((f) => f.endsWith(".json"))) {
       song.youtubeId = pick.youtubeId;
       song.start = pick.start;
       set++;
+    } else if (song.youtubeId && !song.itunesId) {
+      // Without an Apple ID the song would go silent; it needs another video instead.
+      console.log(`no Apple fallback, find another video: ${id}`);
+      continue;
     } else if (song.youtubeId) {
       delete song.youtubeId;
       delete song.start;

@@ -52,6 +52,9 @@ function migrateLegacy() {
   const legacy = db.query("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'votes'").get();
   if (!legacy) return;
   const started = Date.now();
+  // A copy to roll back to: the old server only knows the `votes` table.
+  const file = db.query<{ file: string }, []>("SELECT file FROM pragma_database_list WHERE name = 'main'").get()?.file;
+  if (file) db.run("VACUUM INTO ?", [file.replace(/\.sqlite$/, "") + "-before-ballots.sqlite"]);
   db.transaction(() => {
     const insert = db.prepare("INSERT OR REPLACE INTO ballots (voter, year, song, updated_at) VALUES (?, ?, ?, ?)");
     for (const row of db.query<{ voter: string; year: number; song: string; updated_at: number }, []>("SELECT * FROM votes").iterate()) {

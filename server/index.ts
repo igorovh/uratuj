@@ -3,6 +3,7 @@ import { join, normalize } from "node:path";
 import songs from "../src/data/songs.json";
 import { SHARE_CODE } from "../src/share";
 import { sharedHtml, sharedImage } from "./share";
+import { adminRoutes } from "./admin";
 
 const PORT = Number(process.env.PORT ?? 3000);
 const DIST = join(import.meta.dir, "..", "dist");
@@ -20,6 +21,7 @@ db.run(`CREATE TABLE IF NOT EXISTS votes (
   updated_at INTEGER NOT NULL,
   PRIMARY KEY (voter, year)
 )`);
+db.run("CREATE INDEX IF NOT EXISTS votes_year_song ON votes (year, song)");
 const upsertVote = db.prepare(
   `INSERT INTO votes (voter, year, song, updated_at) VALUES (?, ?, ?, ?)
    ON CONFLICT (voter, year) DO UPDATE SET song = excluded.song, updated_at = excluded.updated_at`,
@@ -340,6 +342,7 @@ const server = Bun.serve({
     },
     "/api/votes": { POST: handleVote },
     "/api/kick/channel/*": { GET: handleKickChannel },
+    ...adminRoutes({ db, dist: DIST, clientKey }),
     "/api/*": json({ error: "not found" }, 404),
     "/og/k/*": { GET: handleShareImage },
     "/k/*": { GET: handleSharePage },

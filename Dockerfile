@@ -11,7 +11,7 @@ ENV NODE_ENV=production PORT=3000 DB_PATH=/data/votes.sqlite
 COPY --from=build /app/dist ./dist
 COPY server ./server
 COPY src/data ./src/data
-COPY src/share.ts ./src/share.ts
+COPY src/share.ts src/data.ts ./src/
 COPY --from=build /app/node_modules/jpeg-js ./node_modules/jpeg-js
 RUN mkdir -p /data && chown bun:bun /data
 USER bun

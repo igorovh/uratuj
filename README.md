@@ -102,6 +102,7 @@ Zmienne środowiskowe serwera:
 | --- | --- | --- |
 | `PORT` | `3000` | port HTTP |
 | `DB_PATH` | `data/votes.sqlite` | plik bazy SQLite z głosami |
+| `ADMIN_TOKEN` | brak | włącza panel statystyk pod `/admin` (min. 16 znaków); kod służy tylko do dodania pierwszego klucza dostępu (passkey) |
 
 Przy buildzie możesz ustawić `BASE_PATH` (domyślnie `/`), jeśli statyczna kopia gry działa pod podścieżką.
 

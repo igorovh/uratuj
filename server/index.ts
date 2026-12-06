@@ -4,6 +4,7 @@ import songs from "../src/data/songs.json";
 import { SHARE_CODE } from "../src/share";
 import { sharedHtml, sharedImage } from "./share";
 import { adminRoutes } from "./admin";
+import { chatLog } from "./chatLog";
 
 const PORT = Number(process.env.PORT ?? 3000);
 const DIST = join(import.meta.dir, "..", "dist");
@@ -330,6 +331,8 @@ async function handleSharePage(req: Request) {
   });
 }
 
+const chat = chatLog({ db, clientKey, limited, sameOrigin });
+
 const server = Bun.serve({
   port: PORT,
   routes: {
@@ -342,7 +345,8 @@ const server = Bun.serve({
     },
     "/api/votes": { POST: handleVote },
     "/api/kick/channel/*": { GET: handleKickChannel },
-    ...adminRoutes({ db, dist: DIST, clientKey }),
+    ...chat.routes,
+    ...adminRoutes({ db, dist: DIST, clientKey, chatStats: chat.stats }),
     "/api/*": json({ error: "not found" }, 404),
     "/og/k/*": { GET: handleShareImage },
     "/k/*": { GET: handleSharePage },

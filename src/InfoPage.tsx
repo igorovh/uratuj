@@ -25,7 +25,7 @@ function Privacy() {
       <h1 className="cover-title">Prywatność</h1>
       <p className="standfirst">
         Krótko: nie zbieramy danych, po których da się Cię rozpoznać. Nie ma kont, ciasteczek ani reklam. Liczymy tylko
-        anonimowe odwiedziny.
+        anonimowe odwiedziny. Jedyny wyjątek to nazwa kanału, gdy połączysz grę z czatem.
       </p>
 
       <h2>Kto prowadzi stronę</h2>
@@ -55,6 +55,12 @@ function Privacy() {
         Gdy połączysz grę z czatem Twitcha albo Kicka, Twoja przeglądarka sama łączy się z czatem tego kanału, bez
         logowania. Wiadomości czyta tylko po to, żeby policzyć głosy, czyli numery piosenek. Nie zapisujemy ich i nie
         wysyłamy na nasz serwer. Głosy czatu nie trafiają do statystyk gry.
+      </p>
+      <p>
+        Gdy połączenie się uda, zapisujemy na serwerze platformę (Twitch albo Kick), publiczną nazwę kanału i godzinę
+        połączenia. Bez adresu IP i bez losowego numeru przeglądarki. Dzięki temu wiemy, kto streamuje grę. Trzymamy to
+        12 miesięcy, w naszym uzasadnionym interesie (art. 6 ust. 1 lit. f RODO). Jeśli chcesz usunąć swój kanał, napisz
+        na GitHubie.
       </p>
       <p>
         Przy Kicku nasz serwer pobiera z Kicka publiczne dane kanału (numer czatu) i trzyma je w pamięci przez kilka minut.

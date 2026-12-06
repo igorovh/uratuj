@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { ApiError, addPasskey, fetchStats, forgetToken, logout, savedToken, signIn, type AdminStats } from "./api";
+import { ApiError, addPasskey, fetchStats, forgetToken, logout, savedToken, signIn, type AdminStats, type ChatConnect } from "./api";
 
 const fmt = new Intl.NumberFormat("pl-PL");
 const pct = (share: number) => `${Math.round(share * 100)}%`;
@@ -176,6 +176,24 @@ function Dashboard({ stats }: { stats: AdminStats }) {
         <Kpi label="Głosy 24 h" value={votes.last24h} />
       </dl>
 
+      <Section title={`Streamerzy (${stats.chat.channels.length})`}>
+        {stats.chat.latest.length ? (
+          <div className="admin-two">
+            <div>
+              <h3>Ostatnie połączenia</h3>
+              <ChatTable rows={stats.chat.latest} />
+            </div>
+            <div>
+              <h3>Kanały</h3>
+              <ChatTable rows={stats.chat.channels} />
+            </div>
+          </div>
+        ) : (
+          <p className="admin-note">Nikt jeszcze nie połączył gry z czatem.</p>
+        )}
+        <p className="admin-note">Powtórne połączenie tego samego kanału w ciągu 10 minut liczy się raz.</p>
+      </Section>
+
       <Section title="Ostatnie 30 dni">
         <div className="admin-two">
           <Bars title="Nowi gracze na dzień" data={stats.daily.map((d) => ({ label: d.day.slice(5), value: d.newPlayers }))} />
@@ -310,6 +328,43 @@ const REASONS = {
   moved: "inny rok w songs.json",
   hidden: "poza 20 piosenkami roku",
 };
+
+const CHANNEL_URLS = { twitch: "https://www.twitch.tv/", kick: "https://kick.com/" };
+const when = (at: number) =>
+  new Date(at).toLocaleString("pl-PL", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
+
+function ChatTable({ rows }: { rows: (ChatConnect & { n?: number; first?: number })[] }) {
+  const grouped = rows[0]?.n !== undefined;
+  return (
+    <div className="admin-scroll admin-chat">
+      <table className="admin-table">
+        <thead>
+          <tr>
+            <th>Kanał</th>
+            <th>{grouped ? "Ostatnio" : "Kiedy"}</th>
+            {grouped && <th className="num">Razy</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={`${r.platform}-${r.channel}-${grouped ? "" : r.at}`}>
+              <td>
+                <a href={CHANNEL_URLS[r.platform] + r.channel} target="_blank" rel="noreferrer">
+                  {r.channel}
+                </a>{" "}
+                <span className="admin-platform">{r.platform === "twitch" ? "Twitch" : "Kick"}</span>
+              </td>
+              <td className="num-left" title={r.first ? `Pierwszy raz: ${when(r.first)}` : undefined}>
+                {when(r.at)}
+              </td>
+              {grouped && <td className="num">{r.n}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 function Kpi({ label, value }: { label: string; value: number }) {
   return (

@@ -12,7 +12,13 @@ export type AdminStats = {
   topSongs: RankedSong[];
   unvoted: SongRef[];
   orphans: { song: string; year: number; n: number; reason: "missing" | "moved" | "hidden"; title?: string; artist?: string }[];
+  chat: {
+    latest: ChatConnect[];
+    channels: (ChatConnect & { n: number; first: number })[];
+  };
 };
+
+export type ChatConnect = { platform: "twitch" | "kick"; channel: string; at: number };
 
 const KEY = "uratuj.admin";
 export const savedToken = () => sessionStorage.getItem(KEY);

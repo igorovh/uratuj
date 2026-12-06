@@ -11,6 +11,7 @@ type Deps = {
   db: Database;
   dist: string;
   clientKey: (req: Request, server: Bun.Server<unknown>) => string;
+  chatStats: () => unknown;
 };
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -82,7 +83,7 @@ function warsawOffset(at: number) {
   return m ? (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3])) * 60_000 : 0;
 }
 
-export function adminRoutes({ db, dist, clientKey }: Deps): Routes {
+export function adminRoutes({ db, dist, clientKey, chatStats }: Deps): Routes {
   const setupToken = process.env.ADMIN_TOKEN ?? "";
   if (setupToken.length < 16) {
     if (setupToken) console.warn("ADMIN_TOKEN is shorter than 16 characters, so the admin panel stays off");
@@ -370,6 +371,7 @@ export function adminRoutes({ db, dist, clientKey }: Deps): Routes {
       topSongs: top.slice(0, 25).map((r) => ({ ...brief(r.song), n: r.n, share: r.share })),
       unvoted,
       orphans,
+      chat: chatStats(),
     };
   }
 

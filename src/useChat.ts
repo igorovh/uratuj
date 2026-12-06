@@ -25,6 +25,15 @@ export type ChatSession = {
 
 export type ChatControl = ReturnType<typeof useChat>;
 
+/** Tells the server which channel played, so the owner sees who streams the game. */
+function logConnect(platform: Platform, channel: string) {
+  fetch(`${import.meta.env.BASE_URL}api/chat/connect`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ platform, channel }),
+  }).catch(() => {});
+}
+
 export function useChat() {
   const [prefs, setPrefs] = useStored<ChatPrefs>("uratuj.chat", { platform: "twitch", channel: "", voteStart: "revealed" });
   const [target, setTarget] = useState<{ platform: Platform; channel: string } | null>(null);
@@ -40,8 +49,15 @@ export function useChat() {
     setName(target.channel);
     setFirstMessage(null);
     setRounds({});
+    let logged = false;
     return connectChat(target.platform, target.channel, {
-      onState: (next, error) => setState({ state: next, error }),
+      onState: (next, error) => {
+        setState({ state: next, error });
+        if (next === "connected" && !logged) {
+          logged = true;
+          logConnect(target.platform, target.channel);
+        }
+      },
       onName: setName,
       onMessage: (message) => {
         setFirstMessage((first) => first ?? message);

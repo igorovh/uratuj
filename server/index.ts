@@ -3,6 +3,7 @@ import { join, normalize } from "node:path";
 import songs from "../src/data/songs.json";
 import { SHARE_CODE } from "../src/share";
 import { sharedHtml, sharedImage } from "./share";
+import { handleAdminSong } from "./admin";
 
 const PORT = Number(process.env.PORT ?? 3000);
 const DIST = join(import.meta.dir, "..", "dist");
@@ -341,6 +342,7 @@ const server = Bun.serve({
     },
     "/api/votes": { POST: handleVote },
     "/api/kick/channel/*": { GET: handleKickChannel },
+    "/api/admin/song": { POST: handleAdminSong },
     "/api/*": json({ error: "not found" }, 404),
     "/og/k/*": { GET: handleShareImage },
     "/k/*": { GET: handleSharePage },

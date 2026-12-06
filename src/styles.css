@@ -1125,6 +1125,51 @@ h3 {
   padding-top: var(--space-lg);
 }
 
+/* Temporary admin panel (VITE_ADMIN=1 builds only); remove before release. */
+.admin-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  margin-bottom: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px dashed var(--color-rule-2);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.admin-panel strong {
+  color: var(--color-accent);
+}
+
+.admin-panel .admin-song {
+  color: var(--color-ink);
+  max-width: 22ch;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.admin-panel label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.admin-panel input {
+  padding: 4px 6px;
+  border: 1px solid var(--color-rule-2);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.admin-panel .btn {
+  min-height: 30px;
+  padding: 0 var(--space-sm);
+  font-size: var(--text-sm);
+}
+
 .timeline ol {
   display: flex;
   align-items: flex-end;

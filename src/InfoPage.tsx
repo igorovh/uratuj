@@ -2,6 +2,7 @@ export type InfoTopic = "privacy" | "about" | "terms";
 
 const ISSUES = "https://github.com/igorovh/uratuj/issues";
 const AUTHOR = "https://github.com/igorovh";
+const EMAIL = "contact@igor.ovh";
 const ORIGINAL = "https://saveonegame.com";
 
 type Props = { topic: InfoTopic; onBack: () => void };
@@ -25,12 +26,13 @@ function Privacy() {
       <h1 className="cover-title">Prywatność</h1>
       <p className="standfirst">
         Krótko: nie zbieramy danych, po których da się Cię rozpoznać. Nie ma kont, ciasteczek ani reklam. Liczymy tylko
-        anonimowe odwiedziny.
+        anonimowe odwiedziny. Jedyny wyjątek to nazwa kanału, gdy połączysz grę z czatem.
       </p>
 
       <h2>Kto prowadzi stronę</h2>
       <p>
-        Stronę prowadzi <a href={AUTHOR}>igorovh</a>. Pytania i prośby zgłoś na <a href={ISSUES}>GitHubie</a>.
+        Stronę prowadzi <a href={AUTHOR}>igorovh</a>. Pytania i prośby zgłoś na <a href={ISSUES}>GitHubie</a>{" "}
+        albo napisz na <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
 
       <h2>Co zostaje w Twojej przeglądarce</h2>
@@ -55,6 +57,12 @@ function Privacy() {
         Gdy połączysz grę z czatem Twitcha albo Kicka, Twoja przeglądarka sama łączy się z czatem tego kanału, bez
         logowania. Wiadomości czyta tylko po to, żeby policzyć głosy, czyli numery piosenek. Nie zapisujemy ich i nie
         wysyłamy na nasz serwer. Głosy czatu nie trafiają do statystyk gry.
+      </p>
+      <p>
+        Gdy połączenie się uda, zapisujemy na serwerze platformę (Twitch albo Kick), publiczną nazwę kanału i godzinę
+        połączenia. Bez adresu IP i bez losowego numeru przeglądarki. Dzięki temu wiemy, kto streamuje grę. Trzymamy to
+        12 miesięcy, w naszym uzasadnionym interesie (art. 6 ust. 1 lit. f RODO). Jeśli chcesz usunąć swój kanał, napisz
+        na <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
       <p>
         Przy Kicku nasz serwer pobiera z Kicka publiczne dane kanału (numer czatu) i trzyma je w pamięci przez kilka minut.
@@ -89,7 +97,8 @@ function Privacy() {
 
       <h2>Twoje prawa</h2>
       <p>
-        Możesz poprosić o usunięcie swoich głosów. Podaj wtedy losowy numer z pamięci przeglądarki, bo tylko po nim
+        Możesz poprosić o usunięcie swoich głosów lub kanału, pisząc na <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Przy
+        głosach podaj losowy numer z pamięci przeglądarki, bo tylko po nim
         możemy je znaleźć. Jeśli uważasz, że naruszamy Twoją prywatność, możesz złożyć skargę do Prezesa UODO.
       </p>
     </article>

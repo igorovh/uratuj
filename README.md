@@ -103,6 +103,7 @@ Zmienne środowiskowe serwera:
 | `PORT` | `3000` | port HTTP |
 | `DB_PATH` | `data/votes.sqlite` | plik bazy SQLite z głosami |
 | `KILL` | puste | wyłącza części serwera przy dużym ruchu, np. `stats,votes,og,analytics` |
+| `ADMIN_TOKEN` | brak | włącza panel statystyk pod `/admin` (min. 16 znaków); kod służy tylko do dodania pierwszego klucza dostępu (passkey) |
 
 Te same słowa można wpisać do pliku `kill` obok bazy (na produkcji `/data/kill`). Serwer czyta go co 5 sekund, więc nie trzeba restartu: `echo stats votes > /data/kill`, a `: > /data/kill` włącza wszystko z powrotem. `stats` i `votes` ukrywają procenty (gra działa dalej), `og` zamienia obrazki kaset na ogólny `og-image.png`, `analytics` usuwa skrypt Umami ze strony.
 

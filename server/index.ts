@@ -3,12 +3,15 @@ import { join } from "node:path";
 import songs from "../src/data/songs.json";
 import { SHARE_CODE } from "../src/share";
 import { sharedHtml } from "./share";
+import { adminRoutes } from "./admin";
+import { chatLog } from "./chatLog";
 import { killed } from "./kill";
 import { shareImage } from "./og";
 import { htmlResponse, indexHtml, serveStatic } from "./static";
 import { flushVotes, openVotes, queueVotes, statsResponse } from "./votes";
 
 const PORT = Number(process.env.PORT ?? 3000);
+const DIST = join(import.meta.dir, "..", "dist");
 const DB_PATH = process.env.DB_PATH ?? join(import.meta.dir, "..", "data", "votes.sqlite");
 
 const songYear = new Map(songs.map((s) => [s.id, s.year]));
@@ -273,6 +276,8 @@ function handleSharePage(req: Request) {
   return htmlResponse(req, `/k/${code}`, () => html, SECURITY_HEADERS);
 }
 
+const chat = chatLog({ db, clientKey, limited, sameOrigin });
+
 const server = Bun.serve({
   port: PORT,
   routes: {
@@ -280,6 +285,8 @@ const server = Bun.serve({
     "/api/stats": { GET: statsResponse },
     "/api/votes": { POST: handleVote },
     "/api/kick/channel/*": { GET: handleKickChannel },
+    ...chat.routes,
+    ...adminRoutes({ db, dist: DIST, clientKey, chatStats: chat.stats }),
     "/api/*": json({ error: "not found" }, 404),
     "/og/k/*": { GET: handleShareImage },
     "/k/*": { GET: handleSharePage },

@@ -45,7 +45,11 @@ h3 {
 .row-num,
 .row-share,
 .tape-year,
-.tape-share {
+.tape-share,
+.chat-bar,
+.chat-connect-status,
+.chat-platform,
+.row-votes {
   font-family: var(--font-display);
   font-weight: 500;
   font-variation-settings: "wdth" 100, "opsz" 12;
@@ -125,7 +129,9 @@ h3 {
 .year-cell:focus-visible,
 .player-toggle:focus-visible,
 .colophon a:focus-visible,
-.info-body a:focus-visible {
+.info-body a:focus-visible,
+.chat-platform:focus-visible,
+.chat-input:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
   transition: none;
@@ -1122,6 +1128,296 @@ h3 {
   font-weight: 700;
 }
 
+/* Playing with chat: the masthead carries the chat, each row its vote count */
+.chat-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs) var(--space-md);
+  min-width: 0;
+  padding-inline: var(--space-md);
+  border-inline: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+/* The year axis already shows where the player is, so the folio makes room for the chat. */
+.game[data-chat="true"] .folio {
+  display: none;
+}
+
+.chat-channel {
+  flex-shrink: 0;
+  max-width: 14rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.chat-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-logo {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.chat-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  white-space: nowrap;
+}
+
+.chat-state::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-rule-2);
+}
+
+.chat-state[data-state="connected"]::before {
+  background: var(--color-accent);
+}
+
+.chat-state[data-state="error"] {
+  color: var(--color-error);
+}
+
+.chat-state[data-state="error"]::before {
+  background: var(--color-error);
+}
+
+.chat-state[data-state="reconnecting"]::before,
+.chat-state[data-state="connecting"]::before {
+  animation: chat-blink 1s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes chat-blink {
+  to {
+    opacity: 0.25;
+  }
+}
+
+.chat-voting {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+
+.chat-voting[data-open="true"] {
+  color: var(--color-ink);
+}
+
+.chat-count {
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+
+.chat-count > .num {
+  color: var(--color-ink);
+}
+
+.chat-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-left: auto;
+}
+
+.chat-bar .btn {
+  min-height: 34px;
+  font-size: var(--text-sm);
+}
+
+.row[data-chat="true"] .row-btn {
+  position: relative;
+  grid-template-columns: 1.75rem 44px minmax(0, 1fr) auto auto auto;
+}
+
+.row-votes {
+  display: grid;
+  justify-items: end;
+  min-width: 3ch;
+  line-height: 1.1;
+}
+
+.row-votes-count {
+  font-size: var(--text-md);
+  color: var(--color-ink);
+}
+
+.row-votes-share {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+/* The vote share runs along the row's bottom rule, so counting never changes the row height. */
+.row-bar {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: calc(var(--share) * 100%);
+  height: 3px;
+  background: var(--color-rule-2);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+.row[data-lead="true"] .row-bar {
+  background: var(--color-accent);
+}
+
+.row[data-lead="true"] .row-votes-count {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.row[data-lead="true"] .row-num {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.btn-chat {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Connecting to chat, on the cover */
+.chat-toggle {
+  justify-self: start;
+}
+
+.chat-panel {
+  padding: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  align-self: start;
+  background: var(--color-paper-2);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.chat-connect {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  max-width: 40rem;
+}
+
+.chat-connect-title {
+  font-size: var(--text-2xl);
+  line-height: 1;
+}
+
+.chat-connect-lead,
+.chat-test {
+  max-width: 52ch;
+  color: var(--color-ink);
+}
+
+.chat-test::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-xs);
+  border-radius: 50%;
+  background: var(--color-rule-2);
+  vertical-align: 0.1em;
+  animation: chat-blink 1s var(--ease-in-out) infinite alternate;
+}
+
+.chat-test[data-ok="true"]::before {
+  background: var(--color-accent);
+  animation: none;
+}
+
+.chat-connect-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-lg);
+  font-size: var(--text-md);
+}
+
+.chat-platforms {
+  display: flex;
+}
+
+.chat-platform {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: var(--control);
+  padding: 0 var(--space-md);
+  border: var(--rule-hair) solid var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.chat-platform + .chat-platform {
+  border-left: 0;
+}
+
+.chat-platform:hover {
+  background: var(--color-paper-3);
+}
+
+.chat-platform[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.chat-field {
+  display: grid;
+  gap: var(--space-2xs);
+  width: 100%;
+}
+
+.chat-field label {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+.chat-field-row {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.chat-input {
+  flex: 1;
+  min-width: 0;
+  max-width: 22rem;
+  min-height: var(--control);
+  padding: 0 var(--space-sm);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.chat-input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.chat-error {
+  font-size: var(--text-sm);
+  color: var(--color-error);
+}
+
 /* Asked before leaving a year without a saved song */
 .confirm {
   width: min(92vw, 28rem);
@@ -1695,6 +1991,21 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .game .topbar {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  /* Too narrow for one masthead line, so the chat drops to its own row under it. */
+  .chat-bar {
+    order: 1;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    padding: var(--space-xs) 0;
+    border-inline: 0;
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+
   /* The two halves read as one continuous list. */
   .side + .side .rows {
     border-top: 0;
@@ -1837,6 +2148,15 @@ h3 {
 
   .decade-name {
     top: 0;
+  }
+
+  .chat-voting {
+    white-space: normal;
+  }
+
+  .chat-actions {
+    flex-wrap: wrap;
+    margin-left: 0;
   }
 }
 

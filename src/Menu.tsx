@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { siKick, siTwitch } from "simple-icons";
 import type { Picks, Settings } from "./App";
 import { FIRST_YEAR, LAST_YEAR, YEARS } from "./data";
 import { YearGrid } from "./YearGrid";
 import { ThemeToggle } from "./ThemeToggle";
 import { Record } from "./Record";
+import { ChatConnect } from "./ChatConnect";
+import type { ChatControl } from "./useChat";
 
 const EDITIONS = [
   { label: "Piosenki", ready: true },
@@ -17,14 +20,25 @@ type Props = {
   settings: Settings;
   theme: "light" | "dark";
   setSettings: (s: Settings) => void;
+  chat: ChatControl;
   onStart: (year: number) => void;
   onSummary: () => void;
 };
 
-export function Menu({ picks, settings, theme, setSettings, onStart, onSummary }: Props) {
+export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSummary }: Props) {
   const [choosingYear, setChoosingYear] = useState(false);
+  const [withChat, setWithChat] = useState(Boolean(chat.session));
+  const chatPanel = useRef<HTMLElement>(null);
+  const opened = useRef(withChat);
+
+  // Opening the panel scrolls to it, since it sits below the cover; a panel open on arrival stays put.
+  useEffect(() => {
+    if (withChat && !opened.current) chatPanel.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    opened.current = withChat;
+  }, [withChat]);
   const saved = Object.keys(picks).length;
   const nextYear = YEARS.find((y) => !picks[y]);
+  const startLabel = saved === 0 ? "Zaczynamy" : nextYear ? `Graj dalej od ${nextYear}` : "Zagraj jeszcze raz";
 
   return (
     <div className="page menu">
@@ -56,7 +70,7 @@ export function Menu({ picks, settings, theme, setSettings, onStart, onSummary }
           </p>
           <div className="actions">
             <button type="button" className="btn btn-primary" onClick={() => onStart(nextYear ?? FIRST_YEAR)}>
-              {saved === 0 ? "Zaczynamy" : nextYear ? `Graj dalej od ${nextYear}` : "Zagraj jeszcze raz"}
+              {startLabel}
             </button>
             <button
               type="button"
@@ -70,9 +84,29 @@ export function Menu({ picks, settings, theme, setSettings, onStart, onSummary }
               Moja kaseta <span className="btn-count">{saved} z {YEARS.length}</span>
             </button>
           </div>
+          <button
+            type="button"
+            className="btn chat-toggle"
+            aria-expanded={withChat}
+            aria-controls="chat-panel"
+            onClick={() => setWithChat((v) => !v)}
+          >
+            {[siTwitch, siKick].map((icon) => (
+              <svg key={icon.slug} className="chat-logo" viewBox="0 0 24 24" aria-hidden="true">
+                <path d={icon.path} />
+              </svg>
+            ))}
+            {chat.session ? `Grasz z czatem: ${chat.session.name}` : "Graj z czatem Twitch lub Kick"}
+          </button>
         </div>
         <Record year={nextYear ?? FIRST_YEAR} />
       </main>
+
+      {withChat && (
+        <section className="chat-panel" id="chat-panel" ref={chatPanel} aria-label="Graj z czatem">
+          <ChatConnect chat={chat} startLabel={startLabel} onStart={() => onStart(nextYear ?? FIRST_YEAR)} />
+        </section>
+      )}
 
       {choosingYear && (
         <section className="year-picker" aria-label="Wybierz rok">

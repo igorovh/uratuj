@@ -50,6 +50,21 @@ function Privacy() {
         interesie: żeby statystyki były uczciwe (art. 6 ust. 1 lit. f RODO).
       </p>
 
+      <h2>Granie z czatem</h2>
+      <p>
+        Gdy połączysz grę z czatem Twitcha albo Kicka, Twoja przeglądarka sama łączy się z czatem tego kanału, bez
+        logowania. Wiadomości czyta tylko po to, żeby policzyć głosy, czyli numery piosenek. Nie zapisujemy ich i nie
+        wysyłamy na nasz serwer. Głosy czatu nie trafiają do statystyk gry.
+      </p>
+      <p>
+        Przy Kicku nasz serwer pobiera z Kicka publiczne dane kanału (numer czatu) i trzyma je w pamięci przez kilka minut.
+        Nazwę ostatniego kanału i ustawienie „Startuj głosowanie od razu” zapisujemy w pamięci przeglądarki. Od chwili
+        połączenia Twój adres IP widzi Twitch albo Kick (czat Kicka działa przez usługę Pusher). Ich zasady:{" "}
+        <a href="https://www.twitch.tv/p/pl-pl/legal/privacy-notice/" rel="noreferrer">Twitch</a>,{" "}
+        <a href="https://kick.com/privacy-policy" rel="noreferrer">Kick</a> i{" "}
+        <a href="https://pusher.com/legal/privacy-policy/" rel="noreferrer">Pusher</a>.
+      </p>
+
       <h2>Statystyki odwiedzin</h2>
       <p>
         Odwiedziny liczymy narzędziem <a href="https://umami.is" rel="noreferrer">Umami</a> na naszym własnym serwerze. Nie

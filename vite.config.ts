@@ -6,6 +6,6 @@ export default defineConfig({
   // The GitHub Pages mirror lives under /uratuj/; the Coolify server serves from the root.
   base: process.env.BASE_PATH ?? "/",
   server: {
-    proxy: { "/api": "http://localhost:3000" },
+    proxy: { "/api": `http://localhost:${process.env.API_PORT ?? 3000}` },
   },
 });

@@ -9,6 +9,7 @@ import { Summary } from "./Summary";
 import { InfoPage, type InfoTopic } from "./InfoPage";
 import { useTheme } from "./ThemeToggle";
 import { decodePicks } from "./share";
+import { useChat } from "./useChat";
 
 export type Picks = Record<number, string>;
 export type Settings = {
@@ -47,6 +48,7 @@ export function App() {
   const theme = useTheme(settings.theme);
   const stats = useVotes(picks);
   const topic = useHashTopic();
+  const chat = useChat();
   // A shared tape lives only in the URL and never touches the visitor's own picks.
   const [shared, setShared] = useState(() => decodePicks(location.pathname.match(/^\/k\/([^/]+)$/)?.[1] ?? ""));
 
@@ -94,6 +96,7 @@ export function App() {
         theme={theme}
         setSettings={setSettings}
         player={player}
+        chat={chat.session}
         onPick={(id) => setPicks((p) => ({ ...p, [screen.year]: id }))}
         onPrev={index > 0 ? () => goTo({ name: "game", year: YEARS[index - 1] }) : undefined}
         onNext={() => goTo(nextScreen)}
@@ -128,6 +131,7 @@ export function App() {
       settings={settings}
       theme={theme}
       setSettings={setSettings}
+      chat={chat}
       onStart={(year) => goTo({ name: "game", year })}
       onSummary={() => goTo({ name: "summary" })}
     />

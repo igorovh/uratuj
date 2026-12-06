@@ -1,0 +1,136 @@
+import { type FormEvent, useState } from "react";
+import { siKick, siTwitch } from "simple-icons";
+import { PLATFORM_NAMES, type Platform, parseChannel } from "./chat";
+import type { ChatControl } from "./useChat";
+import { ChatChannel, ChatStatus } from "./ChatBar";
+
+const PLATFORMS: { id: Platform; icon: { path: string } }[] = [
+  { id: "twitch", icon: siTwitch },
+  { id: "kick", icon: siKick },
+];
+const ON_PLATFORM: Record<Platform, string> = { twitch: "na Twitchu", kick: "na Kicku" };
+
+type Props = { chat: ChatControl; startLabel: string; onStart: () => void };
+
+/** Picks the channel, connects, and waits for one chat message before the game starts. */
+export function ChatConnect({ chat, startLabel, onStart }: Props) {
+  const { session, prefs, setPrefs, connect } = chat;
+  const [input, setInput] = useState(prefs.channel);
+  const [invalid, setInvalid] = useState(false);
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const channel = parseChannel(prefs.platform, input);
+    setInvalid(!channel);
+    if (channel) connect(prefs.platform, channel);
+  };
+
+  const autoStart = (
+    <label className="switch">
+      <input
+        type="checkbox"
+        role="switch"
+        checked={prefs.autoStart}
+        onChange={(e) => setPrefs({ ...prefs, autoStart: e.target.checked })}
+      />
+      <span className="switch-track" aria-hidden="true" />
+      Startuj głosowanie od razu w każdym roku
+    </label>
+  );
+
+  if (!session) {
+    return (
+      <form className="chat-connect" onSubmit={submit} noValidate>
+        <h2 className="chat-connect-title">Graj z czatem</h2>
+        <p className="chat-connect-lead">
+          Widzowie głosują, pisząc na czacie numer piosenki z listy. Ty widzisz wyniki i decydujesz, którą uratować.
+        </p>
+        <div className="chat-platforms" role="group" aria-label="Platforma">
+          {PLATFORMS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              className="chat-platform"
+              aria-pressed={prefs.platform === p.id}
+              onClick={() => setPrefs({ ...prefs, platform: p.id })}
+            >
+              <svg className="chat-logo" viewBox="0 0 24 24" aria-hidden="true">
+                <path d={p.icon.path} />
+              </svg>
+              {PLATFORM_NAMES[p.id]}
+            </button>
+          ))}
+        </div>
+        <div className="chat-field">
+          <label htmlFor="chat-channel">Nazwa kanału {ON_PLATFORM[prefs.platform]}</label>
+          <div className="chat-field-row">
+            <input
+              id="chat-channel"
+              className="chat-input"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="np. igorovh"
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              aria-invalid={invalid}
+              aria-describedby={invalid ? "chat-channel-error" : undefined}
+            />
+            <button type="submit" className="btn btn-primary">
+              Połącz
+            </button>
+          </div>
+          {invalid && (
+            <p className="chat-error" id="chat-channel-error">
+              Wpisz samą nazwę kanału albo wklej link do niego.
+            </p>
+          )}
+        </div>
+        {autoStart}
+      </form>
+    );
+  }
+
+  const tested = Boolean(session.firstMessage);
+  return (
+    <div className="chat-connect">
+      <h2 className="chat-connect-title">Graj z czatem</h2>
+      <p className="chat-connect-status">
+        <ChatChannel chat={session} />
+        <ChatStatus chat={session} />
+      </p>
+      {session.state === "error" ? (
+        <p className="chat-connect-lead">Sprawdź nazwę kanału i spróbuj jeszcze raz.</p>
+      ) : tested ? (
+        <p className="chat-test" data-ok="true" role="status">
+          Połączenie działa stabilnie. Pierwsza wiadomość przyszła od <strong>{session.firstMessage!.user}</strong>.
+        </p>
+      ) : (
+        <p className="chat-test" role="status">
+          Test połączenia: poproś czat, żeby ktoś napisał „1”. Gdy wiadomość dotrze, zobaczysz to tutaj.
+        </p>
+      )}
+      {autoStart}
+      <div className="actions">
+        {session.state === "error" ? (
+          <button type="button" className="btn btn-primary" onClick={session.disconnect}>
+            Zmień kanał
+          </button>
+        ) : tested ? (
+          <button type="button" className="btn btn-primary" onClick={onStart}>
+            {startLabel}
+          </button>
+        ) : (
+          <button type="button" className="btn" onClick={onStart}>
+            Pomiń test
+          </button>
+        )}
+        {session.state !== "error" && (
+          <button type="button" className="btn btn-text" onClick={session.disconnect}>
+            Rozłącz
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

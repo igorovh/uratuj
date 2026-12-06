@@ -133,6 +133,58 @@ async function handleVote(req: Request, server: Bun.Server<unknown>) {
   return json({ ok: true, years: stats() });
 }
 
+// Kick's API refuses non-browsers that send a full browser User-Agent, but lets a bare one through.
+const KICK_HEADERS = { "user-agent": "Mozilla/5.0", accept: "application/json" };
+const KICK_SLUG = /^[a-z0-9_-]{2,25}$/;
+const kickChannels = new Map<string, { at: number; body: unknown; status: number }>();
+let kickPusher: { at: number; key: string; cluster: string } | null = null;
+
+// Kick rotates its Pusher key, so ask its realtime endpoint which one the web client gets now.
+async function pusherKey() {
+  if (kickPusher && Date.now() - kickPusher.at < 30 * 60 * 1000) return kickPusher;
+  const res = await fetch("https://web.kick.com/api/v1/realtime/connection", {
+    method: "POST",
+    headers: { ...KICK_HEADERS, "content-type": "application/json" },
+    body: JSON.stringify({
+      client: { id: crypto.randomUUID(), type: "web" },
+      capabilities: { accepted_providers: [{ provider: "pusher" }] },
+    }),
+  });
+  const data = (await res.json()) as {
+    data?: { connections?: { provider: string; credentials: { app_key?: string; cluster?: string } }[] };
+  };
+  const pusher = data.data?.connections?.find((c) => c.provider === "pusher")?.credentials;
+  if (!pusher?.app_key || !pusher.cluster) throw new Error("no pusher key");
+  kickPusher = { at: Date.now(), key: pusher.app_key, cluster: pusher.cluster };
+  return kickPusher;
+}
+
+async function handleKickChannel(req: Request, srv: Bun.Server<unknown>) {
+  const slug = decodeURIComponent(new URL(req.url).pathname.slice("/api/kick/channel/".length)).toLowerCase();
+  if (!KICK_SLUG.test(slug)) return json({ error: "slug" }, 400);
+  const cached = kickChannels.get(slug);
+  if (cached && Date.now() - cached.at < 10 * 60 * 1000) return json(cached.body, cached.status);
+  if (limited(`kick:${clientKey(req, srv)}`, 20, 60 * 1000)) return json({ error: "rate" }, 429);
+
+  try {
+    const res = await fetch(`https://kick.com/api/v2/channels/${slug}`, { headers: KICK_HEADERS });
+    if (res.status === 404) {
+      kickChannels.set(slug, { at: Date.now(), body: { error: "missing" }, status: 404 });
+      return json({ error: "missing" }, 404);
+    }
+    if (!res.ok) return json({ error: "upstream" }, 502);
+    const channel = (await res.json()) as { slug: string; user?: { username?: string }; chatroom?: { id?: number } };
+    if (!channel.chatroom?.id) return json({ error: "missing" }, 404);
+    const { key, cluster } = await pusherKey();
+    const body = { name: channel.user?.username ?? channel.slug, chatroomId: channel.chatroom.id, key, cluster };
+    if (kickChannels.size >= 500) kickChannels.delete(kickChannels.keys().next().value!);
+    kickChannels.set(slug, { at: Date.now(), body, status: 200 });
+    return json(body);
+  } catch {
+    return json({ error: "upstream" }, 502);
+  }
+}
+
 const SECURITY_HEADERS = {
   "content-security-policy": [
     "default-src 'self'",
@@ -141,7 +193,7 @@ const SECURITY_HEADERS = {
     "media-src https://*.itunes.apple.com https://*.apple.com",
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self' data:",
-    "connect-src 'self' https://umami.igor.ovh",
+    "connect-src 'self' https://umami.igor.ovh wss://irc-ws.chat.twitch.tv wss://*.pusher.com",
     "frame-ancestors 'none'",
   ].join("; "),
   "referrer-policy": "no-referrer",
@@ -207,6 +259,7 @@ const server = Bun.serve({
       },
     },
     "/api/votes": { POST: handleVote },
+    "/api/kick/channel/*": { GET: handleKickChannel },
     "/api/*": json({ error: "not found" }, 404),
     "/og/k/*": { GET: handleShareImage },
     "/k/*": { GET: handleSharePage },

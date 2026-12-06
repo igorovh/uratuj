@@ -1,6 +1,9 @@
 import type { CSSProperties } from "react";
 import type { Song } from "./data";
 
+/** Chat votes for one song in the current round. */
+export type RowVotes = { count: number; share: number; lead: boolean };
+
 type Props = {
   song: Song;
   number: number;
@@ -12,12 +15,14 @@ type Props = {
   /** Fraction of players who saved this song; null until the player has picked. */
   share: number | null;
   state: "open" | "saved" | "lost";
+  /** Set while playing with chat; hidden songs never get any. */
+  votes?: RowVotes;
   onPlay: () => void;
   onReveal: () => void;
 };
 
 export function SongRow(props: Props) {
-  const { song, number, style, shown, current, focused, playing, share, state, onPlay, onReveal } = props;
+  const { song, number, style, shown, current, focused, playing, share, state, votes, onPlay, onReveal } = props;
   if (!shown) {
     return (
       <li className="row row-hidden" style={style}>
@@ -40,7 +45,15 @@ export function SongRow(props: Props) {
   }
 
   return (
-    <li className="row" style={style} data-state={state} data-current={current} data-focused={focused}>
+    <li
+      className="row"
+      style={style}
+      data-state={state}
+      data-current={current}
+      data-focused={focused}
+      data-chat={Boolean(votes)}
+      data-lead={votes?.lead}
+    >
       <button
         type="button"
         className="row-btn"
@@ -69,6 +82,19 @@ export function SongRow(props: Props) {
           <span className="row-share num">
             {Math.round(share * 100)}%<span className="visually-hidden"> osób wybrało tę piosenkę</span>
           </span>
+        )}
+        {votes && (
+          <>
+            <span className="row-votes num">
+              <span className="row-votes-count">{votes.count}</span>
+              <span className="row-votes-share">{Math.round(votes.share * 100)}%</span>
+              <span className="visually-hidden">
+                {" "}
+                głosów czatu{votes.lead ? ", prowadzi" : ""}
+              </span>
+            </span>
+            <span className="row-bar" style={{ "--share": votes.share } as CSSProperties} aria-hidden="true" />
+          </>
         )}
       </button>
     </li>

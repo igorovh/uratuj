@@ -9,6 +9,9 @@ import { PlayerBar } from "./PlayerBar";
 import { ThemeToggle } from "./ThemeToggle";
 import { HelpTip } from "./HelpTip";
 import type { YearStats } from "./votes";
+import type { ChatSession } from "./useChat";
+import { useChatRound } from "./useChatRound";
+import { ChatBar } from "./ChatBar";
 
 const INTRO_MS = 1100;
 // Songs without a preview, or a preview the browser refused to autoplay, still move on.
@@ -33,6 +36,7 @@ type Props = {
   theme: "light" | "dark";
   setSettings: (s: Settings) => void;
   player: Player;
+  chat: ChatSession | null;
   onPick: (id: string) => void;
   onPrev?: () => void;
   onNext: () => void;
@@ -44,7 +48,7 @@ type Props = {
 type Target = number | "summary";
 
 export function Game(props: Props) {
-  const { year, picks, stats, settings, theme, setSettings, player, onPick, onExit } = props;
+  const { year, picks, stats, settings, theme, setSettings, player, chat, onPick, onExit } = props;
   const go = (target: Target) =>
     target === "summary"
       ? turnPage("next", props.onSummary)
@@ -70,6 +74,7 @@ export function Game(props: Props) {
   // The timer reads the player through a ref so playback state changes don't restart the snippet.
   const playerRef = useRef(player);
   playerRef.current = player;
+  const round = useChatRound(chat, songs.length, revealed);
   const shownCount = revealed.filter(Boolean).length;
   const revealing = shownCount < songs.length;
   const index = YEARS.indexOf(year);
@@ -168,6 +173,8 @@ export function Game(props: Props) {
   // Saving keeps the player in the year, so the shares show up right away.
   const save = (id: string, preview: string | null) => {
     onPick(id);
+    // The pick settles the year, so the chat stops voting; the streamer can reopen it.
+    round.stop();
     setFocusId(id);
     finishReveal();
     if (player.loadedId !== id) player.play(id, preview);
@@ -221,11 +228,14 @@ export function Game(props: Props) {
     togglePause();
   };
   const showPause = revealing ? !paused : focusPlaying;
+  const showVotes = Boolean(chat) && (round.status !== "idle" || round.votes > 0);
+  const chatPick = round.leaders.length === 1 ? round.leaders[0] : -1;
+  const chatTie = round.leaders.length > 1;
   const half = Math.ceil(songs.length / 2);
   const sides = [songs.slice(0, half), songs.slice(half)];
 
   return (
-    <div className="page game">
+    <div className="page game" data-chat={Boolean(chat)}>
       <header className="topbar">
         <button type="button" className="btn btn-text" onClick={onExit}>
           Menu
@@ -233,6 +243,7 @@ export function Game(props: Props) {
         <p className="folio">
           Rok {index + 1} z {YEARS.length}
         </p>
+        {chat && <ChatBar chat={chat} round={round} saved={Boolean(pickedId)} />}
         <div className="topbar-end">
           <label className="switch">
             <input
@@ -360,7 +371,7 @@ export function Game(props: Props) {
         ) : (
           <div className="tracklist">
             {sides.map((side, s) => (
-              <section key={s} className="side" aria-label={s === 0 ? "Piosenki 1–8" : "Piosenki 9–16"}>
+              <section key={s} className="side" aria-label={s === 0 ? `Piosenki 1–${half}` : `Piosenki ${half + 1}–${songs.length}`}>
                 <ol className="rows" start={s * half + 1}>
                   {side.map((song, j) => {
                     const i = s * half + j;
@@ -376,6 +387,15 @@ export function Game(props: Props) {
                         playing={player.playingId === song.id}
                         share={share(song.id)}
                         state={!pickedId ? "open" : pickedId === song.id ? "saved" : "lost"}
+                        votes={
+                          showVotes
+                            ? {
+                                count: round.counts[i],
+                                share: round.votes ? round.counts[i] / round.votes : 0,
+                                lead: round.leaders.includes(i),
+                              }
+                            : undefined
+                        }
                         onPlay={() => {
                           // Listening again mid-reveal pauses the reveal instead of skipping to the end.
                           if (revealing) setPaused(true);
@@ -394,6 +414,22 @@ export function Game(props: Props) {
 
         {focus && (
           <div className="spot-actions">
+            {chatPick >= 0 && songs[chatPick].id !== pickedId && (
+              <button
+                type="button"
+                className="btn btn-chat"
+                aria-label={`Uratuj wybór czatu: ${songs[chatPick].artist}, ${songs[chatPick].title}`}
+                title={`${songs[chatPick].artist}, „${songs[chatPick].title}”`}
+                onClick={() => save(songs[chatPick].id, songs[chatPick].preview)}
+              >
+                Uratuj wybór czatu: <span className="num">nr {chatPick + 1}</span>
+              </button>
+            )}
+            {chatTie && !pickedId && (
+              <button type="button" className="btn" disabled>
+                Remis na czacie
+              </button>
+            )}
             {pickedId && focus.id !== pickedId && (
               <button
                 type="button"

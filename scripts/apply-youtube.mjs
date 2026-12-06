@@ -1,15 +1,18 @@
-// Copies reviewed picks from a find-youtube.mjs report into data/raw: node scripts/apply-youtube.mjs <report.json>
-// Takes entries marked "accept": true, plus every "auto" one with --auto. Run `npm run songs` afterwards.
+// Copies verdicts from the review page (data/youtube/review.json) into data/raw: node scripts/apply-youtube.mjs [--auto]
+// "ok" sets youtubeId and start, "bad" removes them; --auto also takes unreviewed AUTO picks. Run `npm run songs` after.
 import { readdir, readFile, writeFile } from "node:fs/promises";
 
-const [reportPath, flag] = process.argv.slice(2);
-if (!reportPath) throw new Error("usage: apply-youtube.mjs <report.json> [--auto]");
-const report = JSON.parse(await readFile(reportPath, "utf8"));
-const picks = new Map(
-  report
-    .filter((r) => r?.youtubeId && r.start !== null && (r.accept === true || (flag === "--auto" && r.status === "auto")))
-    .map((r) => [r.id, r]),
-);
+const auto = process.argv.includes("--auto");
+const read = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
+const review = await read("../data/youtube/review.json").catch(() => ({}));
+const report = await read("../data/youtube/report.json");
+
+const picks = new Map();
+if (auto) for (const r of report) if (r.status === "auto" && r.youtubeId) picks.set(r.id, { youtubeId: r.youtubeId, start: r.start });
+for (const [id, v] of Object.entries(review)) {
+  if (v.verdict === "ok" && v.youtubeId) picks.set(id, { youtubeId: v.youtubeId, start: v.start ?? 0 });
+  if (v.verdict === "bad") picks.set(id, null);
+}
 
 const slug = (text) =>
   text
@@ -21,18 +24,26 @@ const slug = (text) =>
     .replace(/^-|-$/g, "");
 
 const RAW = new URL("../data/raw/", import.meta.url);
-let applied = 0;
+let set = 0;
+let removed = 0;
 for (const file of (await readdir(RAW)).filter((f) => f.endsWith(".json"))) {
   const raw = JSON.parse(await readFile(new URL(file, RAW), "utf8"));
   let changed = false;
   for (const song of raw) {
-    const pick = picks.get(`${song.year}-${slug(song.artist)}-${slug(song.title)}`);
-    if (!pick) continue;
-    song.youtubeId = pick.youtubeId;
-    song.start = pick.start;
+    const id = `${song.year}-${slug(song.artist)}-${slug(song.title)}`;
+    if (!picks.has(id)) continue;
+    const pick = picks.get(id);
+    if (pick) {
+      song.youtubeId = pick.youtubeId;
+      song.start = pick.start;
+      set++;
+    } else if (song.youtubeId) {
+      delete song.youtubeId;
+      delete song.start;
+      removed++;
+    } else continue;
     changed = true;
-    applied++;
   }
   if (changed) await writeFile(new URL(file, RAW), JSON.stringify(raw, null, 2) + "\n");
 }
-console.log(`${applied} of ${picks.size} picks written to data/raw`);
+console.log(`data/raw: ${set} songs on YouTube set, ${removed} moved back to Apple`);

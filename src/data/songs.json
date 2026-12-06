@@ -351,6 +351,15 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/54/2e/7a/542e7a7f-29f0-3db2-711d-66794b1c7657/mzaf_9300688506826107791.plus.aac.p.m4a"
  },
  {
+  "id": "1981-kombi-krolowie-zycia",
+  "year": 1981,
+  "artist": "Kombi",
+  "title": "Królowie życia",
+  "itunesId": 1485460638,
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/14/26/d9/1426d9de-75d3-4ddc-067e-85be91bcd606/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/28/fa/4d/28fa4d4f-c423-047a-a7d2-5cebfba31c84/mzaf_15211599157508610231.plus.aac.p.m4a"
+ },
+ {
   "id": "1982-budka-suflera-za-ostatni-grosz",
   "year": 1982,
   "artist": "Budka Suflera",
@@ -459,15 +468,6 @@
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5d/90/10/5d9010e4-1428-abeb-59c4-153d421927f6/mzaf_12160990530078843694.plus.aac.p.m4a"
  },
  {
-  "id": "1982-kombi-krolowie-zycia",
-  "year": 1982,
-  "artist": "Kombi",
-  "title": "Królowie życia",
-  "itunesId": 1485460638,
-  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/14/26/d9/1426d9de-75d3-4ddc-067e-85be91bcd606/cover.jpg/600x600bb.jpg",
-  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/28/fa/4d/28fa4d4f-c423-047a-a7d2-5cebfba31c84/mzaf_15211599157508610231.plus.aac.p.m4a"
- },
- {
   "id": "1982-tsa-zwierzenia-kontestatora",
   "year": 1982,
   "artist": "TSA",
@@ -529,6 +529,15 @@
   "itunesId": 1533412139,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7a/b3/d4/7ab3d476-6c8b-4f7d-5208-f770ee101148/cover.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/2c/00/20/2c002029-6132-83b3-6807-e0bf8a14b290/mzaf_16400247067750195375.plus.aac.p.m4a"
+ },
+ {
+  "id": "1982-maanam-o-nie-rob-tyle-halasu",
+  "year": 1982,
+  "artist": "Maanam",
+  "title": "O! nie rób tyle hałasu",
+  "itunesId": 1049025569,
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/e4/64/56/e4645650-a43b-5c1c-45a1-3d8898796383/825646968527.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/69/35/d0/6935d0ed-547e-07f0-6c07-9a0df5f85691/mzaf_5697859844503488811.plus.aac.p.m4a"
  },
  {
   "id": "1983-lady-pank-kryzysowa-narzeczona",
@@ -1600,6 +1609,15 @@
   "itunesId": 1056745486,
   "art": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/97/6b/c8976be8-e315-16ce-5d18-ddcea51c0871/5907812249236.jpg/600x600bb.jpg",
   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/aa/b3/a6aab3d3-ef2b-4cba-b253-beaf2a3fab96/mzaf_15507784544761550262.plus.aac.p.m4a"
+ },
+ {
+  "id": "1988-ira-zostan-tu",
+  "year": 1988,
+  "artist": "Ira",
+  "title": "Zostań tu",
+  "itunesId": 1484001943,
+  "art": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/83/94/07/839407da-1fa6-5d82-dcb5-d9bcd70d6763/cover.jpg/600x600bb.jpg",
+  "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/72/6a/be/726abe46-3928-7104-21a0-0dd82a789382/mzaf_6789399747027013289.plus.aac.p.m4a"
  },
  {
   "id": "1989-wojciech-gassowski-gdzie-sie-podzialy-tamte-prywatki",

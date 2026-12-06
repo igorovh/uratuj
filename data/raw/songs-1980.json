@@ -234,6 +234,12 @@
     "itunesId": 1840175936
   },
   {
+    "year": 1981,
+    "artist": "Kombi",
+    "title": "Królowie życia",
+    "itunesId": 1485460638
+  },
+  {
     "year": 1982,
     "artist": "Budka Suflera",
     "title": "Za ostatni grosz",
@@ -307,12 +313,6 @@
   },
   {
     "year": 1982,
-    "artist": "Kombi",
-    "title": "Królowie życia",
-    "itunesId": 1485460638
-  },
-  {
-    "year": 1982,
     "artist": "TSA",
     "title": "Zwierzenia kontestatora",
     "itunesId": 1781241665
@@ -352,6 +352,12 @@
     "artist": "Izabela Trojanowska",
     "title": "Układy",
     "itunesId": 1533412139
+  },
+  {
+    "year": 1982,
+    "artist": "Maanam",
+    "title": "O! nie rób tyle hałasu",
+    "itunesId": 1049025569
   },
   {
     "year": 1983,
@@ -1066,6 +1072,12 @@
     "artist": "Hanna Banaszak",
     "title": "Samba przed rozstaniem",
     "itunesId": 1056745486
+  },
+  {
+    "year": 1988,
+    "artist": "Ira",
+    "title": "Zostań tu",
+    "itunesId": 1484001943
   },
   {
     "year": 1989,

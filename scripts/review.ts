@@ -7,9 +7,6 @@ const ROOT = join(import.meta.dir, "..");
 const REPORT = join(ROOT, "data/youtube/report.json");
 const REVIEW = join(ROOT, "data/youtube/review.json");
 const RAW = join(ROOT, "data/raw");
-const SONGS = join(ROOT, "src/data/songs.json");
-// Answers from the /check page: is the start right, is it the right recording.
-const CHECK = join(ROOT, "data/youtube/check.json");
 const PORT = Number(process.env.PORT ?? 3025);
 
 type Verdict = { verdict: "ok" | "bad" | "later"; youtubeId: string | null; start: number | null; note?: string; at: string };
@@ -48,44 +45,6 @@ const server = Bun.serve({
     "/data": {
       GET: async () => Response.json({ report: await Bun.file(REPORT).json(), review: await readReview(), game: await inGame() }),
     },
-    "/check": new Response(Bun.file(join(import.meta.dir, "check.html"))),
-    "/check/data": {
-      // ?mode=fix lists the songs still on Apple, with the script's suggestion if it had one.
-      GET: async (req) => {
-        const fix = new URL(req.url).searchParams.get("mode") === "fix";
-        const report = new Map((await Bun.file(REPORT).json()).map((r: { id: string }) => [r.id, r]));
-        type Song = { id: string; year: number; artist: string; title: string; youtube?: { id: string; start: number } };
-        const songs = (await Bun.file(SONGS).json())
-          .filter((s: Song) => Boolean(s.youtube) !== fix)
-          .map((s: Song) => {
-            const r = report.get(s.id) ?? {};
-            const id = s.youtube?.id ?? r.youtubeId ?? null;
-            const video = r.video?.id === id ? r.video : null;
-            return {
-              id: s.id, year: s.year, artist: s.artist, title: s.title, youtubeId: id, start: s.youtube?.start ?? r.start ?? null,
-              legal: r.legal ?? (video?.official ? "official" : "fan"), legalNote: r.legalNote ?? "", startHow: r.startHow ?? "",
-              videoTitle: video?.title ?? "", channel: video?.channel ?? "", duration: video?.duration ?? null,
-              reasons: fix ? (r.reasons ?? []) : [],
-              alternatives: fix ? [r.video, ...(r.alternatives ?? [])].filter(Boolean).map((a: { id: string; title: string; channel: string; duration: number; official: string | null }) => ({ id: a.id, title: a.title, channel: a.channel, duration: a.duration, official: a.official })) : [],
-            };
-          });
-        const file = Bun.file(CHECK);
-        return Response.json({ songs, checks: (await file.exists()) ? await file.json() : {} });
-      },
-    },
-    "/check/save": {
-      POST: async (req) => {
-        const record = await req.json();
-        saving = saving.then(async () => {
-          const file = Bun.file(CHECK);
-          const checks = (await file.exists()) ? await file.json() : {};
-          checks[record.id] = { ...record, at: new Date().toISOString() };
-          await Bun.write(CHECK, JSON.stringify(checks, null, 1) + "\n");
-        });
-        await saving;
-        return Response.json({ ok: true });
-      },
-    },
     "/verdict": {
       POST: async (req) => {
         const { id, verdict, youtubeId, start, note } = await req.json();
@@ -104,4 +63,4 @@ const server = Bun.serve({
   },
 });
 
-console.log(`Review at ${server.url}, quick check of the songs in the game at ${server.url}check`);
+console.log(`Review at ${server.url}`);

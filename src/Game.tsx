@@ -4,7 +4,6 @@ import type { Picks, Settings } from "./App";
 import { type Player, canPlay } from "./audio";
 import { type Song, YEARS, findSong, songsFor } from "./data";
 import { VideoSlot } from "./VideoSlot";
-import { ADMIN, AdminPanel } from "./AdminPanel";
 import { siApplemusic, siYoutube } from "simple-icons";
 import { SongRow } from "./SongCard";
 import { StreamingLinks } from "./Streaming";
@@ -512,7 +511,6 @@ export function Game(props: Props) {
         {chat && <ChatBar chat={chat} round={round} saved={Boolean(pickedId)} />}
 
         <nav className="timeline" aria-label="Lata">
-          {ADMIN && focus && <AdminPanel song={focus} player={player} />}
           <ol>
             {YEARS.map((y) => (
               <li key={y}>

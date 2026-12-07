@@ -17,6 +17,8 @@ export type Settings = {
   volume: number;
   /** Missing means "follow the system setting". */
   theme?: "light" | "dark";
+  /** Missing means YouTube, with the Apple preview as the fallback. */
+  source?: "youtube" | "apple";
 };
 
 type Screen = { name: "menu" } | { name: "game"; year: number } | { name: "summary" };
@@ -44,7 +46,7 @@ export function App() {
     fast: false,
     volume: 0.7,
   });
-  const player = usePlayer(settings.volume);
+  const player = usePlayer(settings.volume, settings.source ?? "youtube");
   const theme = useTheme(settings.theme);
   const stats = useVotes(picks);
   const topic = useHashTopic();

@@ -1,12 +1,12 @@
 import { type CSSProperties, useEffect, useState } from "react";
-import type { Player } from "./audio";
+import type { Media, Player } from "./audio";
 import { findSong } from "./data";
 import { StreamingLinks } from "./Streaming";
 
 // "spot" sits under a cover that already names the song and plays it, so it keeps only the seek row and the volume.
 type Props = { player: Player; volume: number; onVolume: (volume: number) => void; variant?: "bar" | "spot" };
 
-function useProgress(el: HTMLAudioElement) {
+function useProgress(el: Media) {
   const [progress, setProgress] = useState({ time: 0, duration: 0 });
   useEffect(() => {
     const update = () => setProgress({ time: el.currentTime, duration: Number.isFinite(el.duration) ? el.duration : 0 });

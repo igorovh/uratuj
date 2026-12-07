@@ -1,4 +1,5 @@
 // Reads data/raw/*.json, fills in cover art and preview URLs from the iTunes API, writes src/data/songs.json.
+// A raw song may add youtubeId and start (seconds) to play 30 s of a YouTube video instead.
 import { readdir, readFile, writeFile, mkdir } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
@@ -33,21 +34,25 @@ const songs = [];
 const missing = [];
 for (const s of raw) {
   let hit = byId.get(s.itunesId);
-  if (!hit?.previewUrl) {
+  // A YouTube song without an Apple ID isn't on Apple; a search there finds live takes or other artists.
+  if (!hit?.previewUrl && !s.youtubeId) {
     const results = await itunes(
       `search?country=pl&entity=song&limit=5&term=${encodeURIComponent(`${s.artist} ${s.title}`)}`,
     );
     hit = results.find((r) => r.previewUrl);
   }
-  if (!hit) missing.push(`${s.year} ${s.artist} - ${s.title}`);
+  if (!hit && !s.youtubeId) missing.push(`${s.year} ${s.artist} - ${s.title}`);
   songs.push({
     id: `${s.year}-${slug(s.artist)}-${slug(s.title)}`,
     year: s.year,
     artist: s.artist,
     title: s.title,
     itunesId: hit?.trackId ?? null,
-    art: hit?.artworkUrl100?.replace("100x100bb", "600x600bb") ?? null,
+    // YouTube songs missing from Apple show the video thumbnail; mqdefault is 16:9 without letterbox bars.
+    art: hit?.artworkUrl100?.replace("100x100bb", "600x600bb") ?? (s.youtubeId ? `https://i.ytimg.com/vi/${s.youtubeId}/mqdefault.jpg` : null),
     preview: hit?.previewUrl ?? null,
+    // Reviewed picks from find-youtube.mjs; the Apple preview stays as the fallback.
+    ...(s.youtubeId && { source: "youtube", youtube: { id: s.youtubeId, start: s.start ?? 0 } }),
   });
 }
 

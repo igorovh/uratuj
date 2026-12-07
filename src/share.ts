@@ -2,6 +2,7 @@ import songs from "./data/songs.json";
 import v1 from "./data/share-v1.json";
 import v2 from "./data/share-v2.json";
 import v3 from "./data/share-v3.json";
+import v4 from "./data/share-v4.json";
 
 type Picks = Record<number, string>;
 
@@ -10,8 +11,8 @@ const DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz";
 
 // Each version freezes the song order of every year, so editing songs.json never changes what an old link shows.
 // v1 links have no prefix: 46 years, one hex digit each. Later versions start with "v<n>-".
-const VERSIONS: Record<number, string[][]> = { 1: v1, 2: v2, 3: v3 };
-const CURRENT = 3;
+const VERSIONS: Record<number, string[][]> = { 1: v1, 2: v2, 3: v3, 4: v4 };
+const CURRENT = 4;
 const known = new Set(songs.map((s) => s.id));
 
 export const SHARE_CODE = /^(?:v(\d+)-)?([0-9a-z-]{1,60})$/;

@@ -8,6 +8,9 @@ export type Song = {
   itunesId: number | null;
   art: string | null;
   preview: string | null;
+  /** Missing means the Apple preview; "youtube" plays `youtube` and keeps the preview as a fallback. */
+  source?: "apple" | "youtube";
+  youtube?: { id: string; start: number };
 };
 
 export const FIRST_YEAR = 1980;

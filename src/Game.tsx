@@ -366,26 +366,33 @@ export function Game(props: Props) {
                     <path d="M5 4l10 8-10 8zM16 4h3v16h-3z" />
                   </svg>
                 </button>
+                {/* A source the song doesn't have is greyed out; the one that actually plays is marked. */}
                 <div className="source-toggle" role="group" aria-label="Źródło dźwięku">
                   <span>Źródło</span>
-                  {SOURCES.map(({ source, label, icon }) => (
-                    <button
-                      key={source}
-                      type="button"
-                      className="btn btn-icon"
-                      aria-pressed={(settings.source ?? "youtube") === source}
-                      aria-label={`Źródło: ${label}`}
-                      title={label}
-                      onClick={() => {
-                        setSettings({ ...settings, source });
-                        player.prefer(source);
-                      }}
-                    >
-                      <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d={icon.path} />
-                      </svg>
-                    </button>
-                  ))}
+                  {SOURCES.map(({ source, label, icon }) => {
+                    const has = (s: "youtube" | "apple") => (s === "youtube" ? Boolean(focus.youtube) : Boolean(focus.preview));
+                    const wanted = settings.source ?? "youtube";
+                    const plays = has(wanted) ? wanted : wanted === "youtube" ? "apple" : "youtube";
+                    return (
+                      <button
+                        key={source}
+                        type="button"
+                        className="btn btn-icon"
+                        aria-pressed={plays === source}
+                        disabled={!has(source)}
+                        aria-label={has(source) ? `Źródło: ${label}` : `${label}: brak tej piosenki`}
+                        title={has(source) ? label : `${label}: brak tej piosenki`}
+                        onClick={() => {
+                          setSettings({ ...settings, source });
+                          player.prefer(source);
+                        }}
+                      >
+                        <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d={icon.path} />
+                        </svg>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
               <PlayerBar

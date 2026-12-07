@@ -19,7 +19,9 @@
     "year": 2020,
     "artist": "Męskie Granie Orkiestra 2020",
     "title": "Świt",
-    "itunesId": 1521472435
+    "itunesId": 1521472435,
+    "youtubeId": "sMIMn9_nFpo",
+    "start": 27
   },
   {
     "year": 2020,
@@ -33,13 +35,17 @@
     "year": 2020,
     "artist": "Baranovski",
     "title": "Lubię być z nią",
-    "itunesId": 1529117795
+    "itunesId": 1529117795,
+    "youtubeId": "7yHroW3bcDo",
+    "start": 56
   },
   {
     "year": 2020,
     "artist": "Krzysztof Zalewski",
     "title": "Annuszka",
-    "itunesId": 6808215294
+    "itunesId": 6808215294,
+    "youtubeId": "kH-b7BdfbYA",
+    "start": 31
   },
   {
     "year": 2020,
@@ -69,7 +75,9 @@
     "year": 2020,
     "artist": "Viki Gabor i Kayah",
     "title": "Ramię w ramię",
-    "itunesId": 1492322955
+    "itunesId": 1492322955,
+    "youtubeId": "h2DtbkBr65A",
+    "start": 22
   },
   {
     "year": 2020,
@@ -98,7 +106,9 @@
     "year": 2020,
     "artist": "Smolasty i Szpaku",
     "title": "Tequila",
-    "itunesId": 1540597407
+    "itunesId": 1540597407,
+    "youtubeId": "yb2XRpBwQSc",
+    "start": 69
   },
   {
     "year": 2020,
@@ -136,37 +146,49 @@
     "year": 2020,
     "artist": "PRO8L3M",
     "title": "Zadzwoń do mnie",
-    "itunesId": 1678494422
+    "itunesId": 1678494422,
+    "youtubeId": "rafCt4jl5ek",
+    "start": 105
   },
   {
     "year": 2020,
     "artist": "Wiatr, be vis i Sobel",
     "title": "Testarossa",
-    "itunesId": 1525934905
+    "itunesId": 1525934905,
+    "youtubeId": "xm_ujA1CXCc",
+    "start": 26
   },
   {
     "year": 2021,
     "artist": "sanah i Vito Bambino",
     "title": "Ale jazz!",
-    "itunesId": 1547656609
+    "itunesId": 1547656609,
+    "youtubeId": "hHb3owr6PQg",
+    "start": 21
   },
   {
     "year": 2021,
     "artist": "Daria Zawiałow i Dawid Podsiadło",
     "title": "Za krótki sen",
-    "itunesId": 1560407459
+    "itunesId": 1560407459,
+    "youtubeId": "xagIRaOFfS0",
+    "start": 29
   },
   {
     "year": 2021,
     "artist": "Męskie Granie Orkiestra 2021",
     "title": "I ciebie też, bardzo",
-    "itunesId": 1574525856
+    "itunesId": 1574525856,
+    "youtubeId": "ZTYSAl9Npqw",
+    "start": 51
   },
   {
     "year": 2021,
     "artist": "Sobel i sanah",
     "title": "Cześć, jak się masz?",
-    "itunesId": 1589457835
+    "itunesId": 1589457835,
+    "youtubeId": "DnePdjIA0wk",
+    "start": 22
   },
   {
     "year": 2021,
@@ -188,7 +210,9 @@
     "year": 2021,
     "artist": "Margaret",
     "title": "Tak na oko",
-    "itunesId": 1573286409
+    "itunesId": 1573286409,
+    "youtubeId": "aWnxXjr_qgg",
+    "start": 18
   },
   {
     "year": 2021,
@@ -218,13 +242,17 @@
     "year": 2021,
     "artist": "Mata i Trooh Hippi",
     "title": "Patoreakcja",
-    "itunesId": 1765755066
+    "itunesId": 1765755066,
+    "youtubeId": "t4O1LLk6qlY",
+    "start": 213
   },
   {
     "year": 2021,
     "artist": "Sobel i Piotrek Lewandowski",
     "title": "Fiołkowe pole",
-    "itunesId": 1562159456
+    "itunesId": 1562159456,
+    "youtubeId": "1rTV7DCnF3Y",
+    "start": 17
   },
   {
     "year": 2021,
@@ -253,7 +281,9 @@
     "year": 2021,
     "artist": "Roksana Węgiel",
     "title": "Korona",
-    "itunesId": 1571104548
+    "itunesId": 1571104548,
+    "youtubeId": "Q5As_wiR4DE",
+    "start": 34
   },
   {
     "year": 2021,
@@ -267,19 +297,25 @@
     "year": 2021,
     "artist": "Kinny Zimmer",
     "title": "Rozmazana kreska",
-    "itunesId": 1765741859
+    "itunesId": 1765741859,
+    "youtubeId": "aNqnTVR-KPQ",
+    "start": 10
   },
   {
     "year": 2021,
     "artist": "Avi, Louis Villain i Sarius",
     "title": "Apollo",
-    "itunesId": 1565979486
+    "itunesId": 1565979486,
+    "youtubeId": "sSuJLLdyVSc",
+    "start": 0
   },
   {
     "year": 2021,
     "artist": "Kizo, Wac Toja i BeMelo",
     "title": "Nasze lato",
-    "itunesId": 1694538517
+    "itunesId": 1694538517,
+    "youtubeId": "zFLHN043EwE",
+    "start": 26
   },
   {
     "year": 2022,
@@ -293,25 +329,33 @@
     "year": 2022,
     "artist": "sanah i Kwiat Jabłoni",
     "title": "Szary świat",
-    "itunesId": 1614280917
+    "itunesId": 1614280917,
+    "youtubeId": "hgoSlepPeq8",
+    "start": 22
   },
   {
     "year": 2022,
     "artist": "Smolasty i Young Leosia",
     "title": "Boję się kochać",
-    "itunesId": 1611367582
+    "itunesId": 1611367582,
+    "youtubeId": "e6U374Pd18Y",
+    "start": 21
   },
   {
     "year": 2022,
     "artist": "Sylwia Grzeszczak",
     "title": "Dżungla",
-    "itunesId": 1609976762
+    "itunesId": 1609976762,
+    "youtubeId": "80Xc03-5SVY",
+    "start": 30
   },
   {
     "year": 2022,
     "artist": "Mrozu i Vito Bambino",
     "title": "Za daleko",
-    "itunesId": 1614916181
+    "itunesId": 1614916181,
+    "youtubeId": "wOBByEBgGFU",
+    "start": 35
   },
   {
     "year": 2022,
@@ -341,13 +385,17 @@
     "year": 2022,
     "artist": "Gibbs & Kiełas",
     "title": "Piękny świat",
-    "itunesId": 1697048268
+    "itunesId": 1697048268,
+    "youtubeId": "bH28HGZ1SMI",
+    "start": 40
   },
   {
     "year": 2022,
     "artist": "Pezet & Auer",
     "title": "Dom nad wodą",
-    "itunesId": 1657136204
+    "itunesId": 1657136204,
+    "youtubeId": "vAxJ6J-bk0U",
+    "start": 62
   },
   {
     "year": 2022,
@@ -368,7 +416,9 @@
     "year": 2022,
     "artist": "Dawid Podsiadło",
     "title": "To co masz Ty!",
-    "itunesId": 1647750455
+    "itunesId": 1647750455,
+    "youtubeId": "zfL1I7WpEdk",
+    "start": 33
   },
   {
     "year": 2022,
@@ -381,19 +431,25 @@
     "year": 2022,
     "artist": "Natalia Szroeder i Vito Bambino",
     "title": "Późne godziny",
-    "itunesId": 1611164662
+    "itunesId": 1611164662,
+    "youtubeId": "YnKne1Vln50",
+    "start": 0
   },
   {
     "year": 2022,
     "artist": "Otsochodzi",
     "title": "Luty",
-    "itunesId": 1633619683
+    "itunesId": 1633619683,
+    "youtubeId": "joGbJTxzmrQ",
+    "start": 0
   },
   {
     "year": 2022,
     "artist": "SB Maffija",
     "title": "Lawenda",
-    "itunesId": 1765563174
+    "itunesId": 1765563174,
+    "youtubeId": "Qsqp34TbskQ",
+    "start": 10
   },
   {
     "year": 2022,
@@ -415,19 +471,25 @@
     "year": 2022,
     "artist": "Malik Montana, DaChoyce i SRNO",
     "title": "Jetlag",
-    "itunesId": 1607985611
+    "itunesId": 1607985611,
+    "youtubeId": "SIVmcg3-9HA",
+    "start": 36
   },
   {
     "year": 2023,
     "artist": "sanah",
     "title": "Marcepan",
-    "itunesId": 1681811928
+    "itunesId": 1681811928,
+    "youtubeId": "5n73uAAe8Hg",
+    "start": 0
   },
   {
     "year": 2023,
     "artist": "Kizo i Bletka",
     "title": "Taxi",
-    "itunesId": 1677636923
+    "itunesId": 1677636923,
+    "youtubeId": "gtdjggvaqsg",
+    "start": 33
   },
   {
     "year": 2023,
@@ -441,7 +503,9 @@
     "year": 2023,
     "artist": "Daria Zawiałow",
     "title": "Fifi Hollywood",
-    "itunesId": 1685961391
+    "itunesId": 1685961391,
+    "youtubeId": "dhVNVdi8aJI",
+    "start": 37
   },
   {
     "year": 2023,
@@ -455,7 +519,9 @@
     "year": 2023,
     "artist": "Męskie Granie Orkiestra 2023",
     "title": "Supermoce",
-    "itunesId": 1686911971
+    "itunesId": 1686911971,
+    "youtubeId": "pKqVj-ermPY",
+    "start": 32
   },
   {
     "year": 2023,
@@ -501,7 +567,9 @@
     "year": 2023,
     "artist": "Białas i Sobel",
     "title": "Uzi",
-    "itunesId": 1765742971
+    "itunesId": 1765742971,
+    "youtubeId": "uFNrEkqRnbE",
+    "start": 43
   },
   {
     "year": 2023,
@@ -521,7 +589,9 @@
     "year": 2023,
     "artist": "Blacha 2115 & Venom Valentino",
     "title": "Jolie Jolie",
-    "itunesId": 1704664644
+    "itunesId": 1704664644,
+    "youtubeId": "2eMXuFdh8Vw",
+    "start": 16
   },
   {
     "year": 2023,
@@ -551,13 +621,17 @@
     "year": 2023,
     "artist": "Gibbs, Jonatan i 4money",
     "title": "Stan",
-    "itunesId": 1697474830
+    "itunesId": 1697474830,
+    "youtubeId": "efQJmUr4wAM",
+    "start": 20
   },
   {
     "year": 2023,
     "artist": "club2020, OKI, Otsochodzi, Taco Hemingway i Young Leosia",
     "title": "Malibu Barbie",
-    "itunesId": 1674060069
+    "itunesId": 1674060069,
+    "youtubeId": "qundeyQtsQU",
+    "start": 33
   },
   {
     "year": 2024,
@@ -579,13 +653,17 @@
     "year": 2024,
     "artist": "Kizo, Bletka i BeMelo",
     "title": "100 BPM",
-    "itunesId": 1750268244
+    "itunesId": 1750268244,
+    "youtubeId": "w4k_6tUw2mQ",
+    "start": 16
   },
   {
     "year": 2024,
     "artist": "Jonatan, Bletka i Gibbs",
     "title": "Róż",
-    "itunesId": 1754952360
+    "itunesId": 1754952360,
+    "youtubeId": "mq5g5sLCJRI",
+    "start": 37
   },
   {
     "year": 2024,
@@ -607,7 +685,9 @@
     "year": 2024,
     "artist": "White 2115 i Mata",
     "title": "1 na 100",
-    "itunesId": 1755175079
+    "itunesId": 1755175079,
+    "youtubeId": "6-UVT5r8Ml0",
+    "start": 34
   },
   {
     "year": 2024,
@@ -627,7 +707,9 @@
     "year": 2024,
     "artist": "Bambi",
     "title": "Madonna",
-    "itunesId": 1765327141
+    "itunesId": 1765327141,
+    "youtubeId": "NvGWfLG4mPQ",
+    "start": 50
   },
   {
     "year": 2024,
@@ -641,7 +723,9 @@
     "year": 2024,
     "artist": "Oki i Sobel",
     "title": "Ile lat?",
-    "itunesId": 1743144287
+    "itunesId": 1743144287,
+    "youtubeId": "ZdlK06nUVfc",
+    "start": 16
   },
   {
     "year": 2024,
@@ -700,7 +784,9 @@
     "year": 2024,
     "artist": "Malik Montana i Enzo EBK",
     "title": "911",
-    "itunesId": 1753742261
+    "itunesId": 1753742261,
+    "youtubeId": "3i1DR4aQlag",
+    "start": 70
   },
   {
     "year": 2025,
@@ -722,31 +808,41 @@
     "year": 2025,
     "artist": "Wiktor Dyduła i Kasia Sienkiewicz",
     "title": "Nie mówię tak, nie mówię nie",
-    "itunesId": 1800220665
+    "itunesId": 1800220665,
+    "youtubeId": "lIfjmOZQ9Yw",
+    "start": 17
   },
   {
     "year": 2025,
     "artist": "Bungee i Tuszol",
     "title": "Tak to lata",
-    "itunesId": 1823660514
+    "itunesId": 1823660514,
+    "youtubeId": "faQdSdaOyPY",
+    "start": 19
   },
   {
     "year": 2025,
     "artist": "Wiktoria Kida i Księga Żywiołów",
     "title": "Oj, dziewczyno!",
-    "itunesId": 1807743613
+    "itunesId": 1807743613,
+    "youtubeId": "ZnkeaLUT1x4",
+    "start": 17
   },
   {
     "year": 2025,
     "artist": "Kuban i Zalia",
     "title": "Kyoto",
-    "itunesId": 1796857973
+    "itunesId": 1796857973,
+    "youtubeId": "wWvQNGPXmnc",
+    "start": 18
   },
   {
     "year": 2025,
     "artist": "Miü i Zalia",
     "title": "Dopóki się nie znudzisz",
-    "itunesId": 1830987251
+    "itunesId": 1830987251,
+    "youtubeId": "jn6ZnlgfnO4",
+    "start": 23
   },
   {
     "year": 2025,
@@ -760,13 +856,17 @@
     "year": 2025,
     "artist": "Fukaj i Vito Bambino",
     "title": "Zabiorę cię tam",
-    "itunesId": 1832474332
+    "itunesId": 1832474332,
+    "youtubeId": "QBEfTXp8Ru4",
+    "start": 25
   },
   {
     "year": 2025,
     "artist": "Sentino i BNP",
     "title": "Casablanca",
-    "itunesId": 1810642830
+    "itunesId": 1810642830,
+    "youtubeId": "B0B_mQZfeiY",
+    "start": 23
   },
   {
     "year": 2025,
@@ -788,13 +888,17 @@
     "year": 2025,
     "artist": "Ekipa, Modelki, Qry i Wersow",
     "title": "Santa Cruz",
-    "itunesId": 1818657638
+    "itunesId": 1818657638,
+    "youtubeId": "rqAOKd7Qf-8",
+    "start": 15
   },
   {
     "year": 2025,
     "artist": "Bedoes 2115 i Kubi Producent",
     "title": "Kamień z serca",
-    "itunesId": 1856758808
+    "itunesId": 1856758808,
+    "youtubeId": "WFCr2UrLOV8",
+    "start": 97
   },
   {
     "year": 2025,
@@ -808,7 +912,9 @@
     "year": 2025,
     "artist": "Męskie Granie Orkiestra 2025",
     "title": "To bardzo ziemskie",
-    "itunesId": 1817628232
+    "itunesId": 1817628232,
+    "youtubeId": "_Ni2JeYITgY",
+    "start": 23
   },
   {
     "year": 2025,
@@ -830,37 +936,49 @@
     "year": 2025,
     "artist": "Fukaj, charlie moncler i Hubert.",
     "title": "NIE CHCĘ WRACAĆ",
-    "itunesId": 1814852042
+    "itunesId": 1814852042,
+    "youtubeId": "zDIPIqWF6LY",
+    "start": 56
   },
   {
     "year": 2025,
     "artist": "Majki, Kumi i Major SPZ",
     "title": "Uno Momento",
-    "itunesId": 1797345904
+    "itunesId": 1797345904,
+    "youtubeId": "N0cGVaG5i_4",
+    "start": 70
   },
   {
     "year": 2026,
     "artist": "White 2115, VVSimon, Palar i PMBTZ",
     "title": "CALIFORNIA LOVE",
-    "itunesId": 1884289321
+    "itunesId": 1884289321,
+    "youtubeId": "krJ0X7Lm5E8",
+    "start": 24
   },
   {
     "year": 2026,
     "artist": "MIÜ, Pezet i Bedoes 2115",
     "title": "fantazje",
-    "itunesId": 1883059814
+    "itunesId": 1883059814,
+    "youtubeId": "MACm2kA9S64",
+    "start": 19
   },
   {
     "year": 2026,
     "artist": "Tax Free, Malik Montana, Kazior i CUZCO$",
     "title": "After",
-    "itunesId": 1867178514
+    "itunesId": 1867178514,
+    "youtubeId": "kMYQtp1lahk",
+    "start": 15
   },
   {
     "year": 2026,
     "artist": "Męskie Granie Orkiestra 2026",
     "title": "Nareszcie",
-    "itunesId": 1893020735
+    "itunesId": 1893020735,
+    "youtubeId": "zzpKrH1eb3g",
+    "start": 20
   },
   {
     "year": 2026,
@@ -874,7 +992,9 @@
     "year": 2026,
     "artist": "Sequento, Cypis i Balanga",
     "title": "Stan Deweloperski",
-    "itunesId": 6762762139
+    "itunesId": 6762762139,
+    "youtubeId": "3MxWtNOuL0c",
+    "start": 14
   },
   {
     "year": 2026,
@@ -886,7 +1006,9 @@
     "year": 2026,
     "artist": "Hellfield, Sentino i CrackHouse",
     "title": "Mallorca",
-    "itunesId": 6766554835
+    "itunesId": 6766554835,
+    "youtubeId": "fDbEXrUwwR0",
+    "start": 21
   },
   {
     "year": 2026,
@@ -900,7 +1022,9 @@
     "year": 2026,
     "artist": "Gibbs, Kukon i Jonatan",
     "title": "Ty masz",
-    "itunesId": 1893386762
+    "itunesId": 1893386762,
+    "youtubeId": "UlmwxR1h290",
+    "start": 22
   },
   {
     "year": 2026,
@@ -922,19 +1046,25 @@
     "year": 2026,
     "artist": "rydawarrior i CUZCO$",
     "title": "NOWE CIOCIE",
-    "itunesId": 6770927849
+    "itunesId": 6770927849,
+    "youtubeId": "f2WYLQxQZUY",
+    "start": 13
   },
   {
     "year": 2026,
     "artist": "Kizo, MIÜ, Diiya i clearmind",
     "title": "POLSKA VIXA",
-    "itunesId": 1886708898
+    "itunesId": 1886708898,
+    "youtubeId": "awIcYaClQ94",
+    "start": 22
   },
   {
     "year": 2026,
     "artist": "Major SPZ i Kemzy",
     "title": "Tajlandia",
-    "itunesId": 6777977267
+    "itunesId": 6777977267,
+    "youtubeId": "oZ3ij9c1Rgk",
+    "start": 16
   },
   {
     "year": 2026,
@@ -962,7 +1092,9 @@
     "year": 2026,
     "artist": "OKI, Ewa Farna, Young Igi i Otsochodzi",
     "title": "jeszcze raz?",
-    "itunesId": 6772375137
+    "itunesId": 6772375137,
+    "youtubeId": "TKO3i8qWzMs",
+    "start": 12
   },
   {
     "year": 2026,

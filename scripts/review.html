@@ -146,7 +146,7 @@ function render() {
     if (f === "todo") return !v;
     if (f === "game") return Boolean(game[s.id]);
     if (f === "fan") return Boolean(game[s.id]) && s.legal === "fan";
-    if (f === "listen") return Boolean(game[s.id]) && /SZACUNEK|przesunięty|rozjechany/.test(s.startHow ?? "");
+    if (f === "listen") return Boolean(game[s.id]) && /SZACUNEK|przesunięty|rozjechany|OD POCZĄTKU/.test(s.startHow ?? "");
     if (["ok", "bad", "later"].includes(f)) return v === f;
     if (f === "all") return true;
     return kind(s) === f;

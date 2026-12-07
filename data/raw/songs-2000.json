@@ -59,25 +59,33 @@
     "year": 2000,
     "artist": "Golec uOrkiestra",
     "title": "Słodycze",
-    "itunesId": 670237026
+    "itunesId": 670237026,
+    "youtubeId": "FWgDQILC91c",
+    "start": 0
   },
   {
     "year": 2000,
     "artist": "Big Cyc",
     "title": "Świat według Kiepskich",
-    "itunesId": 1576671916
+    "itunesId": 1576671916,
+    "youtubeId": "sOPysIhN-V4",
+    "start": 65
   },
   {
     "year": 2000,
     "artist": "Anna Maria Jopek",
     "title": "Szepty i łzy",
-    "itunesId": 1443789376
+    "itunesId": 1443789376,
+    "youtubeId": "zQh_s1bSNeg",
+    "start": 0
   },
   {
     "year": 2000,
     "artist": "Kayah",
     "title": "JakaJaKayah",
-    "itunesId": 286240377
+    "itunesId": 286240377,
+    "youtubeId": "oquEGEO89dM",
+    "start": 147
   },
   {
     "year": 2000,
@@ -99,7 +107,9 @@
     "year": 2000,
     "artist": "Kazik",
     "title": "Gdybym wiedział to, co wiem",
-    "itunesId": 1097891008
+    "itunesId": 1097891008,
+    "youtubeId": "MQpZorFQNHY",
+    "start": 97
   },
   {
     "year": 2000,
@@ -113,7 +123,9 @@
     "year": 2000,
     "artist": "Sami",
     "title": "Lato 2000",
-    "itunesId": 1515887652
+    "itunesId": 1515887652,
+    "youtubeId": "xP1KzFFdKpE",
+    "start": 0
   },
   {
     "year": 2000,
@@ -127,7 +139,9 @@
     "year": 2000,
     "artist": "Kaliber 44",
     "title": "Konfrontacje",
-    "itunesId": 1098846986
+    "itunesId": 1098846986,
+    "youtubeId": "s51nWSRncw8",
+    "start": 19
   },
   {
     "year": 2000,
@@ -179,19 +193,25 @@
     "year": 2001,
     "artist": "Krzysztof Krawczyk i Goran Bregović",
     "title": "Mój przyjacielu",
-    "itunesId": 1712454103
+    "itunesId": 1712454103,
+    "youtubeId": "jKIXZ4i8LSI",
+    "start": 0
   },
   {
     "year": 2001,
     "artist": "Hey",
     "title": "Cisza, ja i czas",
-    "itunesId": 473546774
+    "itunesId": 473546774,
+    "youtubeId": "n6HNquM4ZpM",
+    "start": 27
   },
   {
     "year": 2001,
     "artist": "Brathanki",
     "title": "W kinie, w Lublinie – kochaj mnie",
-    "itunesId": 977940561
+    "itunesId": 977940561,
+    "youtubeId": "T6ToEC88E34",
+    "start": 49
   },
   {
     "year": 2001,
@@ -217,19 +237,25 @@
     "year": 2001,
     "artist": "Maanam",
     "title": "Chińskie morze",
-    "itunesId": 693095993
+    "itunesId": 693095993,
+    "youtubeId": "Al6M5K-e9_Y",
+    "start": 27
   },
   {
     "year": 2001,
     "artist": "Tede",
     "title": "Wyścig szczurów",
-    "itunesId": 1651250743
+    "itunesId": 1651250743,
+    "youtubeId": "1iUxwWoTHr8",
+    "start": 27
   },
   {
     "year": 2001,
     "artist": "Magda Femme",
     "title": "Kłamstwo",
-    "itunesId": 1571517897
+    "itunesId": 1571517897,
+    "youtubeId": "q6vvtukJiEk",
+    "start": 40
   },
   {
     "year": 2001,
@@ -265,7 +291,9 @@
     "year": 2001,
     "artist": "Yugoton i Kazik",
     "title": "Malcziki",
-    "itunesId": 1019522665
+    "itunesId": 1019522665,
+    "youtubeId": "iNxDj-i-yi8",
+    "start": 75
   },
   {
     "year": 2001,
@@ -302,7 +330,9 @@
     "year": 2002,
     "artist": "Kasia Klich",
     "title": "Lepszy model",
-    "itunesId": 977939664
+    "itunesId": 977939664,
+    "youtubeId": "K-O2UH-vjC8",
+    "start": 29
   },
   {
     "year": 2002,
@@ -316,13 +346,17 @@
     "year": 2002,
     "artist": "Edyta Górniak",
     "title": "Nie proszę o więcej",
-    "itunesId": 894484581
+    "itunesId": 894484581,
+    "youtubeId": "A18GEn7fios",
+    "start": 116
   },
   {
     "year": 2002,
     "artist": "Krzysztof Krawczyk",
     "title": "Bo jesteś Ty",
-    "itunesId": 1857617715
+    "itunesId": 1857617715,
+    "youtubeId": "OlZvCVBFcSE",
+    "start": 0
   },
   {
     "year": 2002,
@@ -360,13 +394,17 @@
     "year": 2002,
     "artist": "Ira",
     "title": "Bez ciebie znikam",
-    "itunesId": 1866441924
+    "itunesId": 1866441924,
+    "youtubeId": "Qf25PsKi1iA",
+    "start": 0
   },
   {
     "year": 2002,
     "artist": "Virgin",
     "title": "To ty",
-    "itunesId": 1443518212
+    "itunesId": 1443518212,
+    "youtubeId": "_useLfFYzR0",
+    "start": 45
   },
   {
     "year": 2002,
@@ -388,7 +426,9 @@
     "year": 2002,
     "artist": "Abradab",
     "title": "Miasto jest nasze",
-    "itunesId": 1568160234
+    "itunesId": 1568160234,
+    "youtubeId": "qB81nRlTcRE",
+    "start": 27
   },
   {
     "year": 2002,
@@ -401,7 +441,9 @@
     "year": 2002,
     "artist": "O.S.T.R.",
     "title": "Tabasko",
-    "itunesId": 1746025910
+    "itunesId": 1746025910,
+    "youtubeId": "sCyngTP56yg",
+    "start": 0
   },
   {
     "year": 2002,
@@ -462,7 +504,9 @@
     "year": 2003,
     "artist": "Ich Troje",
     "title": "Babski świat",
-    "itunesId": 1442551183
+    "itunesId": 1442551183,
+    "youtubeId": "YA2WysXjyPE",
+    "start": 54
   },
   {
     "year": 2003,
@@ -492,13 +536,17 @@
     "year": 2003,
     "artist": "Trzeci Wymiar feat. Teka",
     "title": "Skamieniali",
-    "itunesId": 962749207
+    "itunesId": 962749207,
+    "youtubeId": "wKsCURzLXfM",
+    "start": 0
   },
   {
     "year": 2003,
     "artist": "Kasia Klich",
     "title": "Calvados",
-    "itunesId": 1022639298
+    "itunesId": 1022639298,
+    "youtubeId": "X9ypHwB6NhM",
+    "start": 26
   },
   {
     "year": 2003,
@@ -520,19 +568,25 @@
     "year": 2003,
     "artist": "Blue Café",
     "title": "Do nieba, do piekła",
-    "itunesId": 691284703
+    "itunesId": 691284703,
+    "youtubeId": "vENlHEshdG8",
+    "start": 35
   },
   {
     "year": 2003,
     "artist": "Andrzej Piaseczny",
     "title": "Jedna na milion",
-    "itunesId": 1300774908
+    "itunesId": 1300774908,
+    "youtubeId": "Wv5XmVLSLa4",
+    "start": 0
   },
   {
     "year": 2003,
     "artist": "Smolik",
     "title": "Kremowa rewolucja",
-    "itunesId": 1360496724
+    "itunesId": 1360496724,
+    "youtubeId": "09wdNeCedOE",
+    "start": 0
   },
   {
     "year": 2003,
@@ -599,7 +653,9 @@
     "year": 2004,
     "artist": "Monika Brodka",
     "title": "Dziewczyna mojego chłopaka",
-    "itunesId": 339038396
+    "itunesId": 339038396,
+    "youtubeId": "pd_pBQrobcY",
+    "start": 73
   },
   {
     "year": 2004,
@@ -613,7 +669,9 @@
     "year": 2004,
     "artist": "Myslovitz",
     "title": "Życie to surfing",
-    "itunesId": 690424571
+    "itunesId": 690424571,
+    "youtubeId": "KnFebRHYWMY",
+    "start": 203
   },
   {
     "year": 2004,
@@ -635,13 +693,17 @@
     "year": 2004,
     "artist": "Coma",
     "title": "Spadam",
-    "itunesId": 981560166
+    "itunesId": 981560166,
+    "youtubeId": "nQg6U56JIzs",
+    "start": 0
   },
   {
     "year": 2004,
     "artist": "WWO",
     "title": "U ciebie w mieście",
-    "itunesId": 1465920031
+    "itunesId": 1465920031,
+    "youtubeId": "XFCqP0tWTx8",
+    "start": 52
   },
   {
     "year": 2004,
@@ -655,13 +717,17 @@
     "year": 2004,
     "artist": "Chylińska",
     "title": "Winna",
-    "itunesId": 692036327
+    "itunesId": 692036327,
+    "youtubeId": "dz9DLEDQt6Q",
+    "start": 28
   },
   {
     "year": 2004,
     "artist": "Krzysztof Krawczyk & Edyta Bartosiewicz",
     "title": "Trudno tak (razem być nam ze sobą)",
-    "itunesId": 1857602525
+    "itunesId": 1857602525,
+    "youtubeId": "xvFkSFt5_PQ",
+    "start": 45
   },
   {
     "year": 2004,
@@ -691,13 +757,17 @@
     "year": 2004,
     "artist": "White House feat. Sokół i WWO",
     "title": "Każdy ponad każdym",
-    "itunesId": 1699368713
+    "itunesId": 1699368713,
+    "youtubeId": "9c7HVMDp43s",
+    "start": 46
   },
   {
     "year": 2004,
     "artist": "Monika Brodka",
     "title": "Ten",
-    "itunesId": 339038391
+    "itunesId": 339038391,
+    "youtubeId": "EGa7CMTtLbY",
+    "start": 44
   },
   {
     "year": 2004,
@@ -711,31 +781,41 @@
     "year": 2004,
     "artist": "Pezet/Noon",
     "title": "Szósty zmysł",
-    "itunesId": 1465915639
+    "itunesId": 1465915639,
+    "youtubeId": "EwJ-PrWbfK4",
+    "start": 25
   },
   {
     "year": 2005,
     "artist": "Hey",
     "title": "Mimo wszystko",
-    "itunesId": 1082713917
+    "itunesId": 1082713917,
+    "youtubeId": "TG_s-S9AoRY",
+    "start": 29
   },
   {
     "year": 2005,
     "artist": "Maria Peszek",
     "title": "Moje miasto",
-    "itunesId": 1502588796
+    "itunesId": 1502588796,
+    "youtubeId": "sVFZRGEE2EM",
+    "start": 63
   },
   {
     "year": 2005,
     "artist": "Lao Che",
     "title": "Zrzuty",
-    "itunesId": 615320583
+    "itunesId": 615320583,
+    "youtubeId": "vdcVntjegg0",
+    "start": 0
   },
   {
     "year": 2005,
     "artist": "Zakopower",
     "title": "Kiebyś Ty...",
-    "itunesId": 1502706566
+    "itunesId": 1502706566,
+    "youtubeId": "ap7oBCKQoU8",
+    "start": 158
   },
   {
     "year": 2005,
@@ -749,7 +829,9 @@
     "year": 2005,
     "artist": "Mezo, Tabb & Kasia Wilk",
     "title": "Ważne",
-    "itunesId": 582261059
+    "itunesId": 582261059,
+    "youtubeId": "N2yRRgFUhxA",
+    "start": 12
   },
   {
     "year": 2005,
@@ -763,7 +845,9 @@
     "year": 2005,
     "artist": "Virgin",
     "title": "Znak pokoju",
-    "itunesId": 1443009596
+    "itunesId": 1443009596,
+    "youtubeId": "Ie2YHBKFXI4",
+    "start": 35
   },
   {
     "year": 2005,
@@ -801,13 +885,17 @@
     "year": 2005,
     "artist": "Kazik",
     "title": "Los się musi odmienić",
-    "itunesId": 1097930957
+    "itunesId": 1097930957,
+    "youtubeId": "4atH-nkC83U",
+    "start": 189
   },
   {
     "year": 2005,
     "artist": "Kult",
     "title": "Kocham cię a miłością swoją",
-    "itunesId": 1097934632
+    "itunesId": 1097934632,
+    "youtubeId": "um3a_kstBZ4",
+    "start": 30
   },
   {
     "year": 2005,
@@ -829,13 +917,17 @@
     "year": 2005,
     "artist": "Monika Brodka",
     "title": "Miałeś być",
-    "itunesId": 1018447413
+    "itunesId": 1018447413,
+    "youtubeId": "MomYIzZIsYg",
+    "start": 0
   },
   {
     "year": 2005,
     "artist": "Andrzej Piaseczny",
     "title": "…i jeszcze",
-    "itunesId": 767782023
+    "itunesId": 767782023,
+    "youtubeId": "a_2l7ftgdyI",
+    "start": 22
   },
   {
     "year": 2005,
@@ -889,7 +981,9 @@
     "year": 2006,
     "artist": "Gosia Andrzejewicz",
     "title": "Pozwól żyć",
-    "itunesId": 598923125
+    "itunesId": 598923125,
+    "youtubeId": "vZjAam9UOqE",
+    "start": 25
   },
   {
     "year": 2006,
@@ -911,7 +1005,9 @@
     "year": 2006,
     "artist": "Mezo feat. Mietek Szcześniak",
     "title": "Wstawaj",
-    "itunesId": 592101827
+    "itunesId": 592101827,
+    "youtubeId": "qrCbj-suSLo",
+    "start": 71
   },
   {
     "year": 2006,
@@ -925,7 +1021,9 @@
     "year": 2006,
     "artist": "Elektryczne Gitary",
     "title": "Nie urosnę",
-    "itunesId": 252662805
+    "itunesId": 252662805,
+    "youtubeId": "M3aBJTrwI1Q",
+    "start": 0
   },
   {
     "year": 2006,
@@ -947,7 +1045,9 @@
     "year": 2006,
     "artist": "Molesta Ewenement i Jamal",
     "title": "Tak miało być",
-    "itunesId": 1514186032
+    "itunesId": 1514186032,
+    "youtubeId": "AfeeTZmXL7w",
+    "start": 31
   },
   {
     "year": 2006,
@@ -977,7 +1077,9 @@
     "year": 2006,
     "artist": "Monika Brodka",
     "title": "Miał być ślub",
-    "itunesId": 285146612
+    "itunesId": 285146612,
+    "youtubeId": "hYg3rzXYNDI",
+    "start": 0
   },
   {
     "year": 2006,
@@ -991,13 +1093,17 @@
     "year": 2006,
     "artist": "T.Love",
     "title": "Gnijący świat",
-    "itunesId": 691290217
+    "itunesId": 691290217,
+    "youtubeId": "4VeIWEN18P0",
+    "start": 27
   },
   {
     "year": 2006,
     "artist": "Gosia Andrzejewicz",
     "title": "Słowa",
-    "itunesId": 598923109
+    "itunesId": 598923109,
+    "youtubeId": "mBaFa8IznHQ",
+    "start": 0
   },
   {
     "year": 2007,
@@ -1035,7 +1141,9 @@
     "year": 2007,
     "artist": "Strachy na Lachy",
     "title": "Czerwony autobus",
-    "itunesId": 1098883963
+    "itunesId": 1098883963,
+    "youtubeId": "Z8btJPu4aHA",
+    "start": 20
   },
   {
     "year": 2007,
@@ -1049,13 +1157,17 @@
     "year": 2007,
     "artist": "Happysad",
     "title": "Milowy las",
-    "itunesId": 1097943978
+    "itunesId": 1097943978,
+    "youtubeId": "gPEsc-zjN44",
+    "start": 0
   },
   {
     "year": 2007,
     "artist": "Patrycja Markowska",
     "title": "Świat się pomylił",
-    "itunesId": 691873971
+    "itunesId": 691873971,
+    "youtubeId": "S06eUO2eiGM",
+    "start": 24
   },
   {
     "year": 2007,
@@ -1069,13 +1181,17 @@
     "year": 2007,
     "artist": "Pezet",
     "title": "Gdyby miało nie być jutra",
-    "itunesId": 1834444829
+    "itunesId": 1834444829,
+    "youtubeId": "wfoXjocuvEo",
+    "start": 0
   },
   {
     "year": 2007,
     "artist": "Katarzyna Nosowska",
     "title": "Era retuszera",
-    "itunesId": 1442462166
+    "itunesId": 1442462166,
+    "youtubeId": "wUcIbPOMisY",
+    "start": 0
   },
   {
     "year": 2007,
@@ -1113,7 +1229,9 @@
     "year": 2007,
     "artist": "Kombii",
     "title": "Ślad",
-    "itunesId": 1443803503
+    "itunesId": 1443803503,
+    "youtubeId": "Nz8dfYQRd24",
+    "start": 0
   },
   {
     "year": 2007,
@@ -1135,13 +1253,17 @@
     "year": 2007,
     "artist": "Katarzyna Nosowska",
     "title": "Nerwy i wiktoriańscy lekarze",
-    "itunesId": 1442462381
+    "itunesId": 1442462381,
+    "youtubeId": "sGINMwfafmY",
+    "start": 0
   },
   {
     "year": 2007,
     "artist": "Strachy na Lachy",
     "title": "Walka Jakuba z aniołem",
-    "itunesId": 1098883969
+    "itunesId": 1098883969,
+    "youtubeId": "FzLZhDC2Kf0",
+    "start": 24
   },
   {
     "year": 2008,
@@ -1163,7 +1285,9 @@
     "year": 2008,
     "artist": "Sylwia Grzeszczak & Liber",
     "title": "Nowe szanse",
-    "itunesId": 594154095
+    "itunesId": 594154095,
+    "youtubeId": "lQLqDiGBomY",
+    "start": 39
   },
   {
     "year": 2008,
@@ -1177,7 +1301,9 @@
     "year": 2008,
     "artist": "Maria Peszek",
     "title": "Rosół",
-    "itunesId": 1502711352
+    "itunesId": 1502711352,
+    "youtubeId": "8jfCUwAszrc",
+    "start": 38
   },
   {
     "year": 2008,
@@ -1191,7 +1317,9 @@
     "year": 2008,
     "artist": "Feel & Iwona Węgrowska",
     "title": "Pokonaj siebie",
-    "itunesId": 688381197
+    "itunesId": 688381197,
+    "youtubeId": "yqY7ooTELCg",
+    "start": 82
   },
   {
     "year": 2008,
@@ -1221,13 +1349,17 @@
     "year": 2008,
     "artist": "Kasia Kowalska",
     "title": "A ty, czego chcesz?",
-    "itunesId": 1443754321
+    "itunesId": 1443754321,
+    "youtubeId": "4cBMNrV_W5Y",
+    "start": 0
   },
   {
     "year": 2008,
     "artist": "Coma",
     "title": "Zero Osiem Wojna",
-    "itunesId": 1076272984
+    "itunesId": 1076272984,
+    "youtubeId": "n07YSW3i74A",
+    "start": 29
   },
   {
     "year": 2008,
@@ -1241,13 +1373,17 @@
     "year": 2008,
     "artist": "Ewelina Flinta & Łukasz Zagrobelny",
     "title": "Nie kłam, że kochasz mnie",
-    "itunesId": 763078958
+    "itunesId": 763078958,
+    "youtubeId": "oW4HEwua1Do",
+    "start": 54
   },
   {
     "year": 2008,
     "artist": "Andrzej Piaseczny",
     "title": "15 dni",
-    "itunesId": 767893436
+    "itunesId": 767893436,
+    "youtubeId": "k5B4cjwiTaI",
+    "start": 11
   },
   {
     "year": 2008,
@@ -1261,31 +1397,41 @@
     "year": 2008,
     "artist": "Czesław Śpiewa",
     "title": "Maszynka do świerkania",
-    "itunesId": 1849707774
+    "itunesId": 1849707774,
+    "youtubeId": "qHqTTSjWBvg",
+    "start": 0
   },
   {
     "year": 2008,
     "artist": "Czesław Śpiewa",
     "title": "Mieszko i Dobrawa jako początek Państwa Polskiego",
-    "itunesId": 496210807
+    "itunesId": 496210807,
+    "youtubeId": "j7chSY0WYrs",
+    "start": 0
   },
   {
     "year": 2008,
     "artist": "O.S.T.R.",
     "title": "1980",
-    "itunesId": 1746012807
+    "itunesId": 1746012807,
+    "youtubeId": "m1MhY87gmcI",
+    "start": 27
   },
   {
     "year": 2008,
     "artist": "Sokół i Pono",
     "title": "Ty przecież wiesz co",
-    "itunesId": 1567499605
+    "itunesId": 1567499605,
+    "youtubeId": "QxIlPcw-GAU",
+    "start": 29
   },
   {
     "year": 2009,
     "artist": "Agnieszka Chylińska",
     "title": "Nie mogę cię zapomnieć",
-    "itunesId": 689105745
+    "itunesId": 689105745,
+    "youtubeId": "7it3_FnMN28",
+    "start": 0
   },
   {
     "year": 2009,
@@ -1307,13 +1453,17 @@
     "year": 2009,
     "artist": "Andrzej Piaseczny",
     "title": "Chodź, przytul, przebacz",
-    "itunesId": 317277572
+    "itunesId": 317277572,
+    "youtubeId": "R8Yucw6A8fk",
+    "start": 67
   },
   {
     "year": 2009,
     "artist": "Happysad",
     "title": "Mów mi dobrze",
-    "itunesId": 585585390
+    "itunesId": 585585390,
+    "youtubeId": "JUBkQNxYz9U",
+    "start": 25
   },
   {
     "year": 2009,
@@ -1341,7 +1491,9 @@
     "year": 2009,
     "artist": "Feel",
     "title": "Pokaż mi niebo",
-    "itunesId": 692630273
+    "itunesId": 692630273,
+    "youtubeId": "46PDpzvINgU",
+    "start": 215
   },
   {
     "year": 2009,
@@ -1355,7 +1507,9 @@
     "year": 2009,
     "artist": "Kayah",
     "title": "Jak skała",
-    "itunesId": 1821196962
+    "itunesId": 1821196962,
+    "youtubeId": "uWuJoLL4olE",
+    "start": 0
   },
   {
     "year": 2009,
@@ -1377,7 +1531,9 @@
     "year": 2009,
     "artist": "Grubson",
     "title": "Na szczycie",
-    "itunesId": 633589134
+    "itunesId": 633589134,
+    "youtubeId": "eQDospPrwMo",
+    "start": 77
   },
   {
     "year": 2009,
@@ -1423,6 +1579,8 @@
     "year": 2009,
     "artist": "Grubson",
     "title": "Nowa fala",
-    "itunesId": 633589131
+    "itunesId": 633589131,
+    "youtubeId": "WLpgbROQO8U",
+    "start": 0
   }
 ]

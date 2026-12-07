@@ -77,7 +77,7 @@ function spread<T>(items: T[], count: number) {
   return Array.from({ length: count }, (_, i) => items[Math.round((i * (items.length - 1)) / (count - 1))]);
 }
 
-/** A square mosaic of the tape's covers, small enough for a "summary" card. */
+/** A square mosaic of the tape's covers, small enough for a "summary" card; `complete` is false if a cover failed. */
 export async function sharedImage(code: string) {
   const saved = savedSongs(code);
   if (!saved?.length) return null;
@@ -111,5 +111,5 @@ export async function sharedImage(code: string) {
       }
     }
   });
-  return jpeg.encode({ data, width: SIZE, height: SIZE }, 85).data;
+  return { jpeg: jpeg.encode({ data, width: SIZE, height: SIZE }, 85).data, complete: covers.every(Boolean) };
 }

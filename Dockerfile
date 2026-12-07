@@ -11,9 +11,10 @@ ENV NODE_ENV=production PORT=3000 DB_PATH=/data/votes.sqlite
 COPY --from=build /app/dist ./dist
 COPY server ./server
 COPY src/data ./src/data
-COPY src/share.ts ./src/share.ts
+COPY src/share.ts src/data.ts ./src/
 COPY --from=build /app/node_modules/jpeg-js ./node_modules/jpeg-js
-RUN mkdir -p /data && chown bun:bun /data
+# Coolify's healthcheck tries curl first and logs "curl: not found" before falling back to wget.
+RUN apk add --no-cache curl && mkdir -p /data && chown bun:bun /data
 USER bun
 VOLUME /data
 EXPOSE 3000

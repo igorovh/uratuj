@@ -66,7 +66,7 @@ export function Summary(props: Props) {
             {props.shared ? (
               <>
                 <button type="button" className="btn btn-primary" onClick={props.onImport}>
-                  Zapisz jako moje wybory
+                  Zapisz moje wybory
                 </button>
                 <button type="button" className="btn" onClick={props.onOwn}>
                   Złóż swoją kasetę

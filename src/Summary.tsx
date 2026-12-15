@@ -16,7 +16,7 @@ type Props = {
   onExit: () => void;
 } & (
   | { shared?: false; onRestart: () => void; onJump: (year: number) => void }
-  | { shared: true; onOwn: () => void }
+  | { shared: true; onOwn: () => void; onImport: () => void }
 );
 
 const DECADES = [1980, 1990, 2000, 2010, 2020];
@@ -64,9 +64,14 @@ export function Summary(props: Props) {
           </p>
           <div className="actions">
             {props.shared ? (
-              <button type="button" className="btn btn-primary" onClick={props.onOwn}>
-                Złóż swoją kasetę
-              </button>
+              <>
+                <button type="button" className="btn btn-primary" onClick={props.onImport}>
+                  Zapisz jako moje wybory
+                </button>
+                <button type="button" className="btn" onClick={props.onOwn}>
+                  Złóż swoją kasetę
+                </button>
+              </>
             ) : (
               <>
                 <button type="button" className="btn btn-primary" onClick={share} disabled={saved === 0}>

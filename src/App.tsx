@@ -48,7 +48,7 @@ export function App() {
   });
   const player = usePlayer(settings.volume, settings.source ?? "youtube");
   const theme = useTheme(settings.theme);
-  const stats = useVotes(picks);
+  const { stats, adopt } = useVotes(picks);
   const topic = useHashTopic();
   const chat = useChat();
   // A shared tape lives only in the URL and never touches the visitor's own picks.
@@ -70,6 +70,18 @@ export function App() {
       history.replaceState(null, "", "/");
       setShared(null);
     };
+    const importShared = () => {
+      const own = Object.keys(picks).length;
+      const fromTape = Object.keys(shared).length;
+      if (own > 0 && !confirm(`Masz już ${own} wyborów na tym urządzeniu. Zastąpić je wyborami z kasety (${fromTape})?`))
+        return;
+      adopt(shared);
+      setPicks(shared);
+      player.stop();
+      history.replaceState(null, "", "/");
+      setShared(null);
+      setScreen({ name: "summary" });
+    };
     return (
       <Summary
         shared
@@ -79,6 +91,7 @@ export function App() {
         volume={settings.volume}
         onVolume={(volume) => setSettings({ ...settings, volume })}
         onOwn={leave}
+        onImport={importShared}
         onExit={leave}
       />
     );

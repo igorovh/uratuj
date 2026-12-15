@@ -36,7 +36,7 @@ export function useVotes(picks: Picks) {
   const [stats, setStats] = useState<{ years: Stats; base: Picks } | null>(null);
   const [sent, setSent] = useStored<Picks>("uratuj.sent", {});
   const [attempt, setAttempt] = useState(0);
-  const current = useRef({ picks, sent, sending: false, failures: 0, nextAt: 0 });
+  const current = useRef({ picks, sent, sending: false, failures: 0, nextAt: 0, gen: 0 });
   current.current.picks = picks;
   current.current.sent = sent;
 
@@ -54,8 +54,12 @@ export function useVotes(picks: Picks) {
       const pending = pendingVotes(c.picks, c.sent);
       if (pending.length === 0 || c.sending) return;
       c.sending = true;
-      const markSent = () =>
+      const gen = c.gen;
+      const markSent = () => {
+        // Picks imported while the request was in flight already count as sent.
+        if (current.current.gen !== gen) return;
         setSent((s) => ({ ...s, ...Object.fromEntries(pending.map((v) => [v.year, v.songId])) }));
+      };
       try {
         const res = await fetch(`${API}/votes`, {
           method: "POST",
@@ -99,7 +103,15 @@ export function useVotes(picks: Picks) {
     return () => document.removeEventListener("visibilitychange", onHide);
   }, [send]);
 
-  return useMemo(() => (stats ? withUnsent(stats.years, picks, stats.base) : null), [stats, picks]);
+  // Imported picks are already in the global stats from the device that shared the tape.
+  const adopt = useCallback((imported: Picks) => {
+    current.current.gen += 1;
+    setSent((s) => ({ ...s, ...imported }));
+    setStats((s) => (s ? { ...s, base: { ...s.base, ...imported } } : s));
+  }, [setSent]);
+
+  const shown = useMemo(() => (stats ? withUnsent(stats.years, picks, stats.base) : null), [stats, picks]);
+  return { stats: shown, adopt };
 }
 
 function backOff(c: { failures: number }, serverWait: number) {

@@ -73,8 +73,11 @@ export function App() {
     const importShared = () => {
       const own = Object.keys(picks).length;
       const fromTape = Object.keys(shared).length;
-      if (own > 0 && !confirm(`Masz już ${own} wyborów na tym urządzeniu. Zastąpić je wyborami z kasety (${fromTape})?`))
-        return;
+      const question =
+        own > 0
+          ? `Masz już ${own} wyborów na tym urządzeniu. Zastąpić je wyborami z kasety (${fromTape})?`
+          : `Na tym urządzeniu nie masz jeszcze wyborów. Zapisać wybory z kasety (${fromTape}) jako swoje?`;
+      if (!confirm(question)) return;
       adopt(shared);
       setPicks(shared);
       player.stop();

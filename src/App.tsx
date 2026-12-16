@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { YEARS } from "./data";
+import { FULL_SIZE, type Size, YEARS } from "./data";
 import { useStored } from "./storage";
 import { usePlayer } from "./audio";
-import { useVotes } from "./votes";
+import { type PickSizes, useVotes } from "./votes";
 import { Menu } from "./Menu";
 import { Game } from "./Game";
 import { Summary } from "./Summary";
@@ -10,6 +10,7 @@ import { InfoPage, type InfoTopic } from "./InfoPage";
 import { useTheme } from "./ThemeToggle";
 import { decodePicks } from "./share";
 import { useChat } from "./useChat";
+import { Curate } from "./Curate";
 
 export type Picks = Record<number, string>;
 export type Settings = {
@@ -19,6 +20,8 @@ export type Settings = {
   theme?: "light" | "dark";
   /** Missing means YouTube, with the Apple preview as the fallback. */
   source?: "youtube" | "apple";
+  /** Songs per year; missing means all of them. */
+  size?: Size;
 };
 
 type Screen = { name: "menu" } | { name: "game"; year: number } | { name: "summary" };
@@ -42,13 +45,14 @@ function useHashTopic() {
 export function App() {
   const [screen, setScreen] = useState<Screen>({ name: "menu" });
   const [picks, setPicks] = useStored<Picks>("uratuj.picks", {});
+  const [sizes, setSizes] = useStored<PickSizes>("uratuj.sizes", {});
   const [settings, setSettings] = useStored<Settings>("uratuj.settings", {
     fast: false,
     volume: 0.7,
   });
   const player = usePlayer(settings.volume, settings.source ?? "youtube");
   const theme = useTheme(settings.theme);
-  const { stats, adopt } = useVotes(picks);
+  const { stats, adopt } = useVotes(picks, sizes);
   const topic = useHashTopic();
   const chat = useChat();
   // A shared tape lives only in the URL and never touches the visitor's own picks.
@@ -58,6 +62,21 @@ export function App() {
     player.stop();
     setScreen(next);
   };
+
+  if (import.meta.env.DEV && new URLSearchParams(location.search).has("roboczy")) {
+    return (
+      <Curate
+        settings={settings}
+        theme={theme}
+        setSettings={setSettings}
+        player={player}
+        onExit={() => {
+          player.stop();
+          location.href = location.pathname;
+        }}
+      />
+    );
+  }
 
   if (topic) {
     // Clearing the hash instead of history.back() keeps visitors who opened the page from a link on the site.
@@ -80,6 +99,7 @@ export function App() {
       if (!confirm(question)) return;
       adopt(shared);
       setPicks(shared);
+      setSizes({});
       player.stop();
       history.replaceState(null, "", "/");
       setShared(null);
@@ -109,13 +129,18 @@ export function App() {
         key={screen.year}
         year={screen.year}
         picks={picks}
-        stats={stats?.[screen.year]}
+        stats={stats}
         settings={settings}
         theme={theme}
         setSettings={setSettings}
         player={player}
         chat={chat.session}
-        onPick={(id) => setPicks((p) => ({ ...p, [screen.year]: id }))}
+        onPick={(id) => {
+          // Saving the same song again in a shorter version doesn't weaken the vote it already has.
+          if (picks[screen.year] === id) return;
+          setPicks((p) => ({ ...p, [screen.year]: id }));
+          setSizes((s) => ({ ...s, [screen.year]: settings.size ?? FULL_SIZE }));
+        }}
         onPrev={index > 0 ? () => goTo({ name: "game", year: YEARS[index - 1] }) : undefined}
         onNext={() => goTo(nextScreen)}
         onJump={(year) => goTo({ name: "game", year })}
@@ -129,12 +154,14 @@ export function App() {
     return (
       <Summary
         picks={picks}
+        sizes={sizes}
         stats={stats}
         player={player}
         volume={settings.volume}
         onVolume={(volume) => setSettings({ ...settings, volume })}
         onRestart={() => {
           setPicks({});
+          setSizes({});
           goTo({ name: "game", year: YEARS[0] });
         }}
         onJump={(year) => goTo({ name: "game", year })}

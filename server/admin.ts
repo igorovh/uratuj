@@ -1,8 +1,9 @@
 import type { Database } from "bun:sqlite";
 import { timingSafeEqual } from "node:crypto";
 import { join } from "node:path";
-import { YEARS, songsFor, type Song } from "../src/data";
+import { FULL_SIZE, SIZES, YEARS, songsFor, type Song } from "../src/data";
 import songs from "../src/data/songs.json";
+import { votesIn } from "./votes";
 
 type Handler = (req: Request, server: Bun.Server<unknown>) => Response | Promise<Response>;
 type Routes = Record<string, Handler | { GET?: Handler; POST?: Handler }>;
@@ -280,10 +281,6 @@ export function adminRoutes({ db, dist, clientKey, chatStats }: Deps): Routes {
   const perVoter = db.prepare<{ n: number; first: number; last: number }, []>(
     "SELECT COUNT(*) AS n, MIN(updated_at) AS first, MAX(updated_at) AS last FROM ballots GROUP BY voter",
   );
-  // Kept up to date with every saved vote, so no GROUP BY over all ballots.
-  const perSong = db.prepare<{ year: number; song: string; n: number }, []>(
-    "SELECT year, song, n FROM tallies WHERE n > 0",
-  );
   // Integer division buckets by Warsaw day; DST shifts the edge by an hour on two days a year.
   const perDay = db.prepare<{ d: number; n: number }, [number, number]>(
     "SELECT (updated_at + ?1) / 86400000 AS d, COUNT(*) AS n FROM ballots WHERE updated_at >= ?2 GROUP BY d",
@@ -314,29 +311,28 @@ export function adminRoutes({ db, dist, clientKey, chatStats }: Deps): Routes {
       return { day: new Date(d * DAY).toISOString().slice(0, 10), newPlayers: newPerDay.get(d) ?? 0, votes: votesPerDay.get(d) ?? 0 };
     });
 
-    const byYear = new Map<number, Map<string, number>>();
-    for (const r of perSong.all()) {
-      const m = byYear.get(r.year) ?? new Map<string, number>();
-      m.set(r.song, r.n);
-      byYear.set(r.year, m);
-    }
+    // Only the full version gives every song the same chance, so the song tables use its votes alone.
+    const byYear = votesIn(FULL_SIZE);
+    const bySize = SIZES.map((size) => ({
+      size,
+      n: [...votesIn(size).values()].flatMap((counts) => [...counts.values()]).reduce((a, b) => a + b, 0),
+    }));
 
     const top: { song: Song; n: number; share: number }[] = [];
     const unvoted: ReturnType<typeof brief>[] = [];
     const orphans: { song: string; year: number; n: number; reason: "missing" | "moved" | "hidden"; title?: string; artist?: string }[] = [];
-    let totalVotes = 0;
     const perYear = YEARS.map((year) => {
       const inGame = songsFor(year);
       const ids = new Set(inGame.map((s) => s.id));
       const counts = byYear.get(year) ?? new Map<string, number>();
       let votes = 0;
       for (const [song, n] of counts) {
+        if (n <= 0) continue;
         votes += n;
         if (ids.has(song)) continue;
         const info = songInfo.get(song);
         orphans.push({ song, year, n, reason: !info ? "missing" : info.year !== year ? "moved" : "hidden", title: info?.title, artist: info?.artist });
       }
-      totalVotes += votes;
       const ranked = inGame
         .map((song) => ({ song, n: counts.get(song.id) ?? 0, share: votes ? (counts.get(song.id) ?? 0) / votes : 0 }))
         .sort((a, b) => b.n - a.n);
@@ -365,7 +361,7 @@ export function adminRoutes({ db, dist, clientKey, chatStats }: Deps): Routes {
         new7d: voters.filter((v) => v.first >= now - 7 * DAY).length,
         finished: voters.filter((v) => v.n >= FINISHED_YEARS).length,
       },
-      votes: { total: totalVotes, last24h: countSince.get(now - DAY)!.n },
+      votes: { total: bySize.reduce((sum, v) => sum + v.n, 0), last24h: countSince.get(now - DAY)!.n, bySize },
       daily,
       yearsPerPlayer,
       perYear,

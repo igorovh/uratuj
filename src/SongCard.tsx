@@ -9,12 +9,17 @@ type Props = {
   number: number;
   style: CSSProperties;
   shown: boolean;
+  /** Short lists show bigger covers. */
+  bigArt?: boolean;
   current: boolean;
   focused: boolean;
   playing: boolean;
   /** Fraction of players who saved this song; null until the player has picked. */
   share: number | null;
   state: "open" | "saved" | "lost";
+  /** Working mode: label for the saved tag, and a multi-select button next to the row. */
+  savedTag?: string;
+  onToggle?: () => void;
   /** Set while playing with chat; hidden songs never get any. */
   votes?: RowVotes;
   onPlay: () => void;
@@ -22,7 +27,7 @@ type Props = {
 };
 
 export function SongRow(props: Props) {
-  const { song, number, style, shown, current, focused, playing, share, state, votes, onPlay, onReveal } = props;
+  const { song, number, style, shown, bigArt, current, focused, playing, share, state, savedTag, onToggle, votes, onPlay, onReveal } = props;
   if (!shown) {
     return (
       <li className="row row-hidden" style={style}>
@@ -51,6 +56,7 @@ export function SongRow(props: Props) {
       data-state={state}
       data-current={current}
       data-focused={focused}
+      data-curate={Boolean(onToggle)}
       data-chat={Boolean(votes)}
       data-lead={votes?.lead}
     >
@@ -71,13 +77,13 @@ export function SongRow(props: Props) {
           )}
         </span>
         <span className="row-thumb">
-          {song.art && <img src={song.art.replace("600x600", "120x120")} alt="" width={120} height={120} />}
+          {song.art && <img src={song.art.replace("600x600", bigArt ? "240x240" : "120x120")} alt="" width={120} height={120} />}
         </span>
         <span className="row-text">
           <span className="row-title">{song.title}</span>
           <span className="row-artist">{song.artist}</span>
         </span>
-        {state === "saved" && <span className="tag">uratowana</span>}
+        {state === "saved" && <span className="tag">{savedTag ?? "uratowana"}</span>}
         {share !== null && (
           <span className="row-share num">
             {Math.round(share * 100)}%<span className="visually-hidden"> osób wybrało tę piosenkę</span>
@@ -97,6 +103,21 @@ export function SongRow(props: Props) {
           </>
         )}
       </button>
+      {onToggle && (
+        <button
+          type="button"
+          className="row-pick"
+          aria-pressed={state === "saved"}
+          aria-label={`${state === "saved" ? "Usuń z krótkiej listy" : "Dodaj do krótkiej listy"}: ${song.artist}, ${song.title}`}
+          title={state === "saved" ? "Usuń z krótkiej listy" : "Dodaj do krótkiej listy"}
+          onClick={onToggle}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4.5" y="4.5" width="15" height="15" />
+            {state === "saved" && <path d="M8.5 12.5l2.6 2.6 4.4-5.6" />}
+          </svg>
+        </button>
+      )}
     </li>
   );
 }

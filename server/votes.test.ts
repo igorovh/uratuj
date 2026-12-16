@@ -1,0 +1,88 @@
+import { Database } from "bun:sqlite";
+import { beforeEach, expect, test } from "bun:test";
+import { FULL_SIZE, type Size, songsFor } from "../src/data";
+import { type Stats, type StatsResponse, fromResponse, voteKey, withUnsent, yearStats } from "../src/voteStats";
+import { flushVotes, openVotes, queueVotes, rebuildStats, statsResponse } from "./votes";
+
+const YEAR = 1980;
+const full = songsFor(YEAR).map((s) => s.id);
+const top10 = songsFor(YEAR, 10).map((s) => s.id);
+const top5 = songsFor(YEAR, 5).map((s) => s.id);
+const outside = full.find((id) => !top5.includes(id))!;
+
+let db: Database;
+beforeEach(() => openVotes((db = new Database(":memory:"))));
+
+function vote(voter: number, songId: string, size?: Size) {
+  expect(queueVotes(voter.toString(16).padStart(64, "0").slice(-32), [{ year: YEAR, songId, size }])).toBe(true);
+  flushVotes();
+}
+
+async function stats() {
+  rebuildStats();
+  return (await statsResponse(new Request("http://x/api/stats")).json()) as StatsResponse;
+}
+
+const shares = async (ids: string[], size: Size) => yearStats(fromResponse(await stats()), YEAR, ids, size);
+
+test("a vote counts in its own version and in shorter ones, never in longer ones", async () => {
+  vote(1, top5[0], 20);
+  vote(2, top5[1], 10);
+  vote(3, top5[2], 5);
+  expect((await shares(top5, 5)).total).toBe(3);
+  expect((await shares(top10, 10)).total).toBe(2);
+  expect((await shares(full, 20)).total).toBe(1);
+});
+
+test("votes for songs outside the top don't lower the shares inside it", async () => {
+  vote(1, top5[0], 20);
+  vote(2, outside, 20);
+  expect(await shares(top5, 5)).toEqual({ total: 1, counts: { [top5[0]]: 1 } });
+  expect((await shares(full, 20)).total).toBe(2);
+});
+
+test("a saved song from outside the top is compared only with votes of people who could see it", async () => {
+  vote(1, outside, 20);
+  vote(2, top5[0], 5);
+  expect(await shares([...top5, outside], 5)).toEqual({ total: 1, counts: { [outside]: 1 } });
+});
+
+test("changing a vote moves it between versions, and a restart counts the same", async () => {
+  vote(1, top5[0], 20);
+  vote(1, top5[0], 5);
+  vote(1, top5[1], 5);
+  const live = await stats();
+  expect(live.years[YEAR].total).toBe(0);
+  expect(live.shorter![5]![YEAR]).toEqual({ [top5[1]]: 1 });
+  openVotes(db);
+  expect((await stats()).shorter).toEqual(live.shorter);
+});
+
+test("a page loaded before the shorter versions votes in the full one", async () => {
+  vote(1, top5[0]);
+  expect((await stats()).years[YEAR].counts).toEqual({ [top5[0]]: 1 });
+});
+
+test("old ballots become full-version votes, and the previous server can write during the deploy", async () => {
+  const old = new Database(":memory:");
+  old.run(`CREATE TABLE ballots (
+    voter BLOB NOT NULL, year INTEGER NOT NULL, song TEXT NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (voter, year)
+  ) WITHOUT ROWID`);
+  const insert = old.prepare(
+    `INSERT INTO ballots (voter, year, song, updated_at) VALUES (?, ?, ?, ?)
+     ON CONFLICT (voter, year) DO UPDATE SET song = excluded.song, updated_at = excluded.updated_at`,
+  );
+  insert.run(Buffer.from("01", "hex"), YEAR, top5[0], 1);
+  openVotes(old);
+  insert.run(Buffer.from("02", "hex"), YEAR, outside, 2);
+  openVotes(old);
+  expect((await stats()).years[YEAR]).toEqual({ total: 2, counts: { [top5[0]]: 1, [outside]: 1 } });
+});
+
+test("an unsent change of vote moves locally from the old version to the new one", () => {
+  const base: Stats = { [FULL_SIZE]: { [YEAR]: { [top5[0]]: 3 } } };
+  // A bare ID is what browsers stored before the shorter versions.
+  const shown = withUnsent(base, { [YEAR]: voteKey(top5[1], 5) }, { [YEAR]: top5[0] });
+  expect(yearStats(shown, YEAR, full, 20).counts).toEqual({ [top5[0]]: 2 });
+  expect(yearStats(shown, YEAR, top5, 5)).toEqual({ total: 3, counts: { [top5[0]]: 2, [top5[1]]: 1 } });
+});

@@ -10,7 +10,7 @@ import { StreamingLinks } from "./Streaming";
 import { PlayerBar } from "./PlayerBar";
 import { ThemeToggle } from "./ThemeToggle";
 import { HelpTip } from "./HelpTip";
-import type { YearStats } from "./votes";
+import { type Stats, yearStats } from "./voteStats";
 import type { ChatSession } from "./useChat";
 import { useChatRound } from "./useChatRound";
 import { ChatBar } from "./ChatBar";
@@ -34,15 +34,23 @@ function turnPage(direction: "next" | "prev", go: () => void) {
 // "z N osób" takes the genitive: "osoby" for 1, "osób" for every other count.
 const people = (n: number) => (n === 1 ? "osoby" : "osób");
 
+export type CurateMode = {
+  selected: ReadonlySet<string>;
+  target: number;
+  saveError?: boolean;
+  onToggle: (id: string) => void;
+};
+
 type Props = {
   year: number;
   picks: Picks;
-  stats?: YearStats;
+  stats?: Stats | null;
   settings: Settings;
   theme: "light" | "dark";
   setSettings: (s: Settings) => void;
   player: Player;
   chat: ChatSession | null;
+  curate?: CurateMode;
   onPick: (id: string) => void;
   onPrev?: () => void;
   onNext: () => void;
@@ -54,19 +62,28 @@ type Props = {
 type Target = number | "summary";
 
 export function Game(props: Props) {
-  const { year, picks, stats, settings, theme, setSettings, player, chat, onPick, onExit } = props;
+  const { year, picks, settings, theme, setSettings, player, chat, curate, onPick, onExit } = props;
   const go = (target: Target) =>
     target === "summary"
-      ? turnPage("next", props.onSummary)
+      ? curate
+        ? props.onExit()
+        : turnPage("next", props.onSummary)
       : turnPage(target < year ? "prev" : "next", () => props.onJump(target));
-  const songs = useMemo(() => songsFor(year), [year]);
-  const pickedId = picks[year];
+  const pickedId = curate ? undefined : picks[year];
+  // A song saved in a longer version stays listed for the whole visit, even after switching to another one.
+  const [savedBefore] = useState(pickedId);
+  const size = curate ? undefined : settings.size;
+  const songs = useMemo(() => songsFor(year, size, savedBefore), [year, size, savedBefore]);
+  const stats = useMemo(
+    () => yearStats(props.stats ?? null, year, songs.map((s) => s.id), size),
+    [props.stats, year, songs, size],
+  );
   const picked = pickedId ? findSong(pickedId) : undefined;
 
   const allShown = () => songs.map(() => true);
   // Which songs are uncovered; clicking a hidden one uncovers only that one.
   const [revealed, setRevealed] = useState<boolean[]>(() =>
-    settings.fast || pickedId ? allShown() : songs.map(() => false),
+    settings.fast || pickedId || Boolean(curate?.selected.size) ? allShown() : songs.map(() => false),
   );
   // Song the automatic reveal is on; -1 during the year intro.
   const [current, setCurrent] = useState(-1);
@@ -88,7 +105,7 @@ export function Game(props: Props) {
   const isLast = index === YEARS.length - 1;
   const nextTarget: Target = isLast ? "summary" : YEARS[index + 1];
 
-  const navigate = (target: Target) => (pickedId ? go(target) : setPending(target));
+  const navigate = (target: Target) => (curate || pickedId ? go(target) : setPending(target));
 
   // Pausing or playing in YouTube's own controls holds or resumes the reveal, like the pause button.
   useEffect(() => {
@@ -203,18 +220,22 @@ export function Game(props: Props) {
     if (player.loadedId !== song.id) player.play(song);
   };
 
-  const showShares = Boolean(pickedId && stats?.total);
-  const share = (id: string) => (showShares ? (stats!.counts[id] ?? 0) / stats!.total : null);
+  const showShares = Boolean(pickedId && stats.total);
+  const share = (id: string) => (showShares ? (stats.counts[id] ?? 0) / stats.total : null);
   const sameChoice = picked && showShares ? Math.round(share(picked.id)! * 100) : null;
-  const status = picked
-    ? `Uratowane: ${picked.artist}, „${picked.title}”.${
-        sameChoice !== null ? ` Tak samo wybrało ${sameChoice}% z ${stats!.total} ${people(stats!.total)}.` : ""
-      }`
-    : shownCount === 0
-      ? "Za chwilę pierwsza piosenka."
-      : revealing
-        ? `${paused ? "Pauza. " : ""}Odkryte: ${shownCount} z ${songs.length}.`
-        : "Którą ratujesz? Kliknij okładkę, żeby posłuchać jeszcze raz.";
+  const status = curate
+    ? `${revealing ? `${paused ? "Pauza. " : ""}Odkryte: ${shownCount} z ${songs.length}. ` : ""}Wybrano: ${curate.selected.size} z ${songs.length}.${
+        curate.selected.size === curate.target ? " Cel osiągnięty." : ` Cel: ${curate.target}.`
+      }${curate.saveError ? " Nie zapisano zmian." : ""}`
+    : picked
+      ? `Uratowane: ${picked.artist}, „${picked.title}”.${
+          sameChoice !== null ? ` Tak samo wybrało ${sameChoice}% z ${stats.total} ${people(stats.total)}.` : ""
+        }`
+      : shownCount === 0
+        ? "Za chwilę pierwsza piosenka."
+        : revealing
+          ? `${paused ? "Pauza. " : ""}Odkryte: ${shownCount} z ${songs.length}.`
+          : "Którą ratujesz? Kliknij okładkę, żeby posłuchać jeszcze raz.";
   const focus =
     songs.find((s) => s.id === focusId) ?? picked ?? (current >= 0 ? songs[current] : revealing ? undefined : songs[0]);
   const focusPlaying = Boolean(focus) && player.playingId === focus?.id;
@@ -254,8 +275,10 @@ export function Game(props: Props) {
   const showVotes = Boolean(chat) && (round.status !== "idle" || round.votes > 0);
   const chatPick = round.leaders.length === 1 ? round.leaders[0] : -1;
   const chatTie = round.leaders.length > 1;
-  const half = Math.ceil(songs.length / 2);
-  const sides = [songs.slice(0, half), songs.slice(half)];
+  // A saved song from outside the top can add one row, hence the spare place in each step.
+  const rowSize = songs.length <= 6 ? "huge" : songs.length <= 11 ? "large" : songs.length <= 16 ? "medium" : undefined;
+  const half = rowSize === "huge" ? songs.length : Math.ceil(songs.length / 2);
+  const sides = [songs.slice(0, half), songs.slice(half)].filter((side) => side.length > 0);
 
   return (
     <div className="page game" data-chat={Boolean(chat)}>
@@ -415,7 +438,7 @@ export function Game(props: Props) {
         {songs.length === 0 ? (
           <p className="empty">Na ten rok nie mamy jeszcze piosenek.</p>
         ) : (
-          <div className="tracklist">
+          <div className="tracklist" data-size={rowSize} style={{ "--rows": half } as CSSProperties}>
             {sides.map((side, s) => (
               <section key={s} className="side" aria-label={s === 0 ? `Piosenki 1–${half}` : `Piosenki ${half + 1}–${songs.length}`}>
                 <ol className="rows" start={s * half + 1}>
@@ -428,11 +451,24 @@ export function Game(props: Props) {
                         number={i + 1}
                         style={{ "--enter": `${Math.max(0, burst.indexOf(i)) * CASCADE_MS}ms` } as CSSProperties}
                         shown={revealed[i]}
+                        bigArt={Boolean(rowSize)}
                         current={revealing && i === current}
                         focused={focus?.id === song.id}
                         playing={player.playingId === song.id}
                         share={share(song.id)}
-                        state={!pickedId ? "open" : pickedId === song.id ? "saved" : "lost"}
+                        state={
+                          curate
+                            ? curate.selected.has(song.id)
+                              ? "saved"
+                              : "open"
+                            : !pickedId
+                              ? "open"
+                              : pickedId === song.id
+                                ? "saved"
+                                : "lost"
+                        }
+                        savedTag={curate ? "wybrana" : undefined}
+                        onToggle={curate ? () => curate.onToggle(song.id) : undefined}
                         votes={
                           showVotes
                             ? {
@@ -465,45 +501,71 @@ export function Game(props: Props) {
                 Pokaż wszystkie
               </button>
             )}
-            {chatPick >= 0 && songs[chatPick].id !== pickedId && (
-              <button
-                type="button"
-                className="btn btn-chat"
-                aria-label={`Uratuj wybór czatu: ${songs[chatPick].artist}, ${songs[chatPick].title}`}
-                title={`${songs[chatPick].artist}, „${songs[chatPick].title}”`}
-                onClick={() => save(songs[chatPick])}
-              >
-                {`Uratuj wybór czatu: nr ${chatPick + 1}`}
-              </button>
-            )}
-            {chatTie && !pickedId && (
-              <button type="button" className="btn" disabled>
-                Remis na czacie
-              </button>
-            )}
-            {pickedId && focus.id !== pickedId && (
-              <button
-                type="button"
-                className="btn"
-                aria-label={`Uratuj jednak: ${focus.artist}, ${focus.title}`}
-                onClick={() => save(focus)}
-              >
-                Uratuj jednak tę
-              </button>
-            )}
-            {pickedId ? (
-              <button type="button" className="btn btn-primary" onClick={() => go(nextTarget)}>
-                {isLast ? "Zobacz kasetę" : `Przejdź do ${nextTarget}`}
-              </button>
+            {curate ? (
+              <>
+                <button
+                  type="button"
+                  className={curate.selected.has(focus.id) ? "btn" : "btn btn-primary"}
+                  aria-pressed={curate.selected.has(focus.id)}
+                  aria-label={`${curate.selected.has(focus.id) ? "Usuń z krótkiej listy" : "Zaznacz do krótkiej listy"}: ${focus.artist}, ${focus.title}`}
+                  title={curate.selected.has(focus.id) ? "Kliknij, żeby usunąć" : "Dodaj do skróconej listy"}
+                  onClick={() => curate.onToggle(focus.id)}
+                >
+                  {curate.selected.has(focus.id) ? "Zaznaczona ✓" : "Zaznacz do skróconej"}
+                </button>
+                {isLast ? (
+                  <button type="button" className="btn" onClick={onExit}>
+                    Wróć do menu
+                  </button>
+                ) : (
+                  <button type="button" className="btn" onClick={() => go(nextTarget)}>
+                    Przejdź do {nextTarget}
+                  </button>
+                )}
+              </>
             ) : (
-              <button
-                type="button"
-                className="btn btn-primary"
-                aria-label={`Uratuj: ${focus.artist}, ${focus.title}`}
-                onClick={() => save(focus)}
-              >
-                Uratuj tę piosenkę
-              </button>
+              <>
+                {chatPick >= 0 && songs[chatPick].id !== pickedId && (
+                  <button
+                    type="button"
+                    className="btn btn-chat"
+                    aria-label={`Uratuj wybór czatu: ${songs[chatPick].artist}, ${songs[chatPick].title}`}
+                    title={`${songs[chatPick].artist}, „${songs[chatPick].title}”`}
+                    onClick={() => save(songs[chatPick])}
+                  >
+                    {`Uratuj wybór czatu: nr ${chatPick + 1}`}
+                  </button>
+                )}
+                {chatTie && !pickedId && (
+                  <button type="button" className="btn" disabled>
+                    Remis na czacie
+                  </button>
+                )}
+                {pickedId && focus.id !== pickedId && (
+                  <button
+                    type="button"
+                    className="btn"
+                    aria-label={`Uratuj jednak: ${focus.artist}, ${focus.title}`}
+                    onClick={() => save(focus)}
+                  >
+                    Uratuj jednak tę
+                  </button>
+                )}
+                {pickedId ? (
+                  <button type="button" className="btn btn-primary" onClick={() => go(nextTarget)}>
+                    {isLast ? "Zobacz kasetę" : `Przejdź do ${nextTarget}`}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    aria-label={`Uratuj: ${focus.artist}, ${focus.title}`}
+                    onClick={() => save(focus)}
+                  >
+                    Uratuj tę piosenkę
+                  </button>
+                )}
+              </>
             )}
           </div>
         )}
@@ -520,7 +582,7 @@ export function Game(props: Props) {
                   data-saved={Boolean(picks[y])}
                   data-decade={y % 10 === 0}
                   aria-current={y === year ? "page" : undefined}
-                  aria-label={`${y}${picks[y] ? ", uratowane" : ""}`}
+                  aria-label={`${y}${picks[y] ? (curate ? ", wybrane" : ", uratowane") : ""}`}
                   title={String(y)}
                   onClick={() => y !== year && navigate(y)}
                 >

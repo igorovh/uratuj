@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { siKick, siTwitch } from "simple-icons";
 import type { Picks, Settings } from "./App";
-import { FIRST_YEAR, LAST_YEAR, YEARS } from "./data";
+import { FIRST_YEAR, FULL_SIZE, LAST_YEAR, YEARS } from "./data";
+import { SizeChoice } from "./SizeChoice";
 import { YearGrid } from "./YearGrid";
 import { ThemeToggle } from "./ThemeToggle";
 import { Record } from "./Record";
@@ -38,6 +39,7 @@ export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSum
   const saved = Object.keys(picks).length;
   const nextYear = YEARS.find((y) => !picks[y]);
   const startLabel = saved === 0 ? "Zaczynamy" : nextYear ? `Graj dalej od ${nextYear}` : "Zagraj jeszcze raz";
+  const sizeChoice = <SizeChoice value={settings.size} onChange={(size) => setSettings({ ...settings, size })} />;
 
   return (
     <div className="page menu">
@@ -83,6 +85,7 @@ export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSum
               Moja kaseta <span className="btn-count">{saved} z {YEARS.length}</span>
             </button>
           </div>
+          {sizeChoice}
           <button
             type="button"
             className="btn chat-toggle"
@@ -97,7 +100,7 @@ export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSum
             {chat.session ? `Grasz z czatem: ${chat.session.name}` : "Graj z czatem Twitch lub Kick"}
           </button>
         </div>
-        <Record year={nextYear ?? FIRST_YEAR} />
+        <Record year={nextYear ?? FIRST_YEAR} songs={settings.size ?? FULL_SIZE} />
       </main>
 
       <dialog
@@ -110,6 +113,7 @@ export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSum
           <ChatConnect
             chat={chat}
             startLabel={startLabel}
+            sizeChoice={sizeChoice}
             onStart={() => onStart(nextYear ?? FIRST_YEAR)}
             onClose={() => setWithChat(false)}
           />

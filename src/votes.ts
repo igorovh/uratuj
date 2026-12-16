@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Picks } from "./App";
+import type { Size } from "./data";
 import { useStored } from "./storage";
+import { type Stats, type StatsResponse, fromResponse, parseVote, voteKey, withUnsent } from "./voteStats";
 
-export type YearStats = { total: number; counts: Record<string, number> };
-export type Stats = Record<number, YearStats>;
+/** The version each pick was made in; missing means all 20 songs. */
+export type PickSizes = Record<number, Size>;
 
 const API = `${import.meta.env.BASE_URL}api`;
 // Picks go out in batches: a few seconds after the first one, then at most once a minute.
@@ -25,46 +27,50 @@ function voterId() {
 
 const retryAt = () => Number(localStorage.getItem(RETRY_KEY)) || 0;
 
-const pendingVotes = (picks: Picks, sent: Picks) =>
-  Object.entries(picks)
-    .filter(([year, songId]) => sent[Number(year)] !== songId)
-    .map(([year, songId]) => ({ year: Number(year), songId }));
+const pendingVotes = (votes: Picks, sent: Picks) =>
+  Object.entries(votes)
+    .filter(([year, key]) => sent[Number(year)] !== key)
+    .map(([year, key]) => ({ year: Number(year), key }));
 
 // Picks live in localStorage; `sent` remembers which ones the server has, so failed votes retry later.
-export function useVotes(picks: Picks) {
+export function useVotes(picks: Picks, sizes: PickSizes) {
+  const votes = useMemo<Picks>(
+    () => Object.fromEntries(Object.entries(picks).map(([year, id]) => [year, voteKey(id, sizes[Number(year)])])),
+    [picks, sizes],
+  );
   // `base` is what the server had of ours when the stats were taken; anything since is added locally.
-  const [stats, setStats] = useState<{ years: Stats; base: Picks } | null>(null);
+  const [stats, setStats] = useState<{ votes: Stats; base: Picks } | null>(null);
   const [sent, setSent] = useStored<Picks>("uratuj.sent", {});
   const [attempt, setAttempt] = useState(0);
-  const current = useRef({ picks, sent, sending: false, failures: 0, nextAt: 0, gen: 0 });
-  current.current.picks = picks;
+  const current = useRef({ votes, sent, sending: false, failures: 0, nextAt: 0, gen: 0 });
+  current.current.votes = votes;
   current.current.sent = sent;
 
   useEffect(() => {
     // Without stats the game just hides the shares.
     fetch(`${API}/stats`, { signal: AbortSignal.timeout(TIMEOUT) })
       .then((r) => (r.ok ? r.json() : null))
-      .then((data) => data?.years && setStats({ years: data.years, base: current.current.sent }))
+      .then((data: StatsResponse | null) => data?.years && setStats({ votes: fromResponse(data), base: current.current.sent }))
       .catch(() => {});
   }, []);
 
   const send = useCallback(
     async (keepalive = false) => {
       const c = current.current;
-      const pending = pendingVotes(c.picks, c.sent);
+      const pending = pendingVotes(c.votes, c.sent);
       if (pending.length === 0 || c.sending) return;
       c.sending = true;
       const gen = c.gen;
       const markSent = () => {
         // Picks imported while the request was in flight already count as sent.
         if (current.current.gen !== gen) return;
-        setSent((s) => ({ ...s, ...Object.fromEntries(pending.map((v) => [v.year, v.songId])) }));
+        setSent((s) => ({ ...s, ...Object.fromEntries(pending.map((v) => [v.year, v.key])) }));
       };
       try {
         const res = await fetch(`${API}/votes`, {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ voterId: voterId(), votes: pending }),
+          body: JSON.stringify({ voterId: voterId(), votes: pending.map(({ year, key }) => ({ year, ...parseVote(key) })) }),
           keepalive,
           signal: AbortSignal.timeout(TIMEOUT),
         });
@@ -88,11 +94,11 @@ export function useVotes(picks: Picks) {
   );
 
   useEffect(() => {
-    if (pendingVotes(picks, sent).length === 0) return;
+    if (pendingVotes(votes, sent).length === 0) return;
     const wait = Math.max(FIRST_DELAY, current.current.nextAt - Date.now(), retryAt() - Date.now());
     const timer = setTimeout(() => void send(), wait);
     return () => clearTimeout(timer);
-  }, [picks, sent, attempt, send]);
+  }, [votes, sent, attempt, send]);
 
   useEffect(() => {
     // Leaving the tab may be the last chance to send, so it skips the minute gap but not a backoff.
@@ -110,7 +116,7 @@ export function useVotes(picks: Picks) {
     setStats((s) => (s ? { ...s, base: { ...s.base, ...imported } } : s));
   }, [setSent]);
 
-  const shown = useMemo(() => (stats ? withUnsent(stats.years, picks, stats.base) : null), [stats, picks]);
+  const shown = useMemo(() => (stats ? withUnsent(stats.votes, votes, stats.base) : null), [stats, votes]);
   return { stats: shown, adopt };
 }
 
@@ -120,23 +126,4 @@ function backOff(c: { failures: number }, serverWait: number) {
   // Jitter spreads out clients that all failed at the same moment.
   const jittered = Math.min(MAX_BACKOFF, wait) * (0.8 + Math.random() * 0.4);
   localStorage.setItem(RETRY_KEY, String(Date.now() + jittered));
-}
-
-// Counts picks the stats don't include yet, so a fresh save shows up in the shares at once.
-function withUnsent(stats: Stats, picks: Picks, sent: Picks): Stats {
-  const out: Stats = { ...stats };
-  for (const [key, songId] of Object.entries(picks)) {
-    const year = Number(key);
-    const old = sent[year];
-    if (old === songId) continue;
-    const y = { total: out[year]?.total ?? 0, counts: { ...out[year]?.counts } };
-    if (old && (y.counts[old] ?? 0) > 0) {
-      y.counts[old] -= 1;
-      y.total -= 1;
-    }
-    y.counts[songId] = (y.counts[songId] ?? 0) + 1;
-    y.total += 1;
-    out[year] = y;
-  }
-  return out;
 }

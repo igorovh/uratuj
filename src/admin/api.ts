@@ -5,7 +5,7 @@ export type AdminStats = {
   generatedAt: number;
   finishedYears: number;
   players: { total: number; active24h: number; active7d: number; new24h: number; new7d: number; finished: number };
-  votes: { total: number; last24h: number };
+  votes: { total: number; last24h: number; bySize: { size: number; n: number }[] };
   daily: { day: string; newPlayers: number; votes: number }[];
   yearsPerPlayer: number[];
   perYear: { year: number; votes: number; voted: number; songs: number; top: RankedSong[]; leaderShare: number }[];

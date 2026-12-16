@@ -14,7 +14,7 @@ Polska wersja [Save One Game](https://saveonegame.com) (autor oryginału: kushlo
 
 ## Jak grać
 
-1. Kliknij „Zaczynamy” albo wybierz rok.
+1. Wybierz, ile piosenek ma mieć każdy rok: 5, 10, 15 albo 20. Potem kliknij „Zaczynamy” albo wybierz rok.
 2. Słuchasz 30-sekundowych próbek. Piosenki odsłaniają się po kolei. Możesz kliknąć dowolną od razu albo włączyć szybki tryb, który pokazuje wszystkie naraz.
 3. Kliknij „Uratuj tę piosenkę”. Zobaczysz, jaki procent graczy wybrał każdą piosenkę z tego roku.
 4. Przejdź do następnego roku. Wybór możesz zmienić: wróć do roku i uratuj inną.
@@ -23,6 +23,7 @@ Polska wersja [Save One Game](https://saveonegame.com) (autor oryginału: kushlo
 ## Funkcje
 
 - 20 polskich przebojów na każdy rok od 1980 do 2026, z okładkami i 30-sekundowymi próbkami.
+- Krótsze wersje: top 5, 10 albo 15 piosenek z każdego roku według głosów graczy. Działają też w grze z czatem.
 - Anonimowe statystyki: jaki procent graczy uratował daną piosenkę.
 - Oś lat, skok do dowolnego roku i powrót do wcześniejszych wyborów.
 - Szybki tryb, sterowanie odtwarzaniem i głośnością.
@@ -65,7 +66,7 @@ To nie jest oficjalne notowanie, tylko nasz wybór.
 
 - Nie ma kont, ciasteczek ani reklam.
 - Wybory i ustawienia zostają w `localStorage` przeglądarki.
-- Na serwer trafia tylko rok, wybrana piosenka i losowy identyfikator przeglądarki. Serwer zapisuje go jako skrót SHA-256.
+- Na serwer trafia tylko rok, wybrana piosenka, wersja gry (5, 10, 15 albo 20) i losowy identyfikator przeglądarki. Serwer zapisuje go jako skrót SHA-256.
 - Adres IP służy tylko do limitów zapytań. Serwer trzyma go w pamięci jako skrót z losową solą i nigdy nie zapisuje go na dysku.
 - Odwiedziny liczy [Umami](https://umami.is) na własnym serwerze, bez ciasteczek.
 - Okładki i próbki ładują się prosto z serwerów Apple.
@@ -127,6 +128,27 @@ Skrypt `scripts/resolve-songs.mjs` pobiera z iTunes API okładki i adresy próbe
 
 Link do kasety zapisuje pozycję piosenki na liście danego roku. Kolejność dla każdej wersji linków jest zamrożona w `src/data/share-v*.json`, więc zmiany w `songs.json` nie psują starych linków. Nową wersję tworzy `node scripts/freeze-share-order.mjs <N>`, a potem trzeba podbić `CURRENT` w `src/share.ts`.
 
+### Krótsze wersje: top 5, 10 i 15
+
+Ranking piosenek każdego roku jest w `src/data/ranking.json`. Najpierw liczą się głosy graczy z wersji 20, bo tylko tam każda piosenka ma równe szanse, a przy remisie albo braku głosów wyświetlenia najpopularniejszego nagrania na YouTube (`data/youtube/views.json`). Gra używa zapisanego pliku, więc lista nie zmienia się w trakcie gry. Żeby ją odświeżyć, uruchom:
+
+```bash
+npm run views   # tylko po dodaniu piosenek; potrzebuje yt-dlp; -- --all pobiera wszystko od nowa
+npm run rank    # bierze aktualne głosy z uratuj.igor.ovh (inny adres: STATS_URL)
+```
+
+Przy każdym głosie serwer zapisuje wersję, w której padł. Głos liczy się w procentach tej wersji i krótszych, nigdy dłuższych: kto wybierał z 20 piosenek, widział też całe top 5, ale nie odwrotnie.
+
+### Tryb roboczy: skrócona lista
+
+Do ręcznego wyboru piosenek na skróconą wersję gry służy lokalna strona:
+
+```bash
+npm run curate
+```
+
+Otwiera się zwykły widok gry (domyślnie `http://localhost:3026/?roboczy`), z odtwarzaczem YouTube, przełącznikiem Apple Music i osią lat. Zamiast ratować jedną piosenkę, zaznaczasz kilka w każdym roku: przyciskiem przy piosence albo ikoną obok wiersza na liście. Każda zmiana od razu zapisuje się w `src/data/short-list.json` (`target` i lista wybranych `id` per rok, w kolejności z gry). Na razie gra nie korzysta jeszcze z tego pliku.
+
 ## Wdrożenie (Docker)
 
 `Dockerfile` buduje frontend w Node i uruchamia serwer w obrazie `oven/bun`. Głosy trzymaj na wolumenie `/data`.
@@ -143,7 +165,9 @@ Obraz ma healthcheck na `/api/health`. Produkcja działa na [Coolify](https://co
 ```
 data/raw/            listy piosenek na każdą dekadę
 scripts/             resolve-songs.mjs buduje src/data/songs.json,
-                     freeze-share-order.mjs zamraża kolejność dla linków
+                     find-views.mjs i rank-songs.mjs układają ranking do krótszych wersji,
+                     freeze-share-order.mjs zamraża kolejność dla linków,
+                     curate.mjs uruchamia grę w trybie roboczym (skrócona lista)
 server/index.ts      serwer Bun: API głosów, pliki statyczne, nagłówki bezpieczeństwa
 server/share.ts      tagi Open Graph i obrazek z okładkami dla /k/...
 server/og.ts         limit równoległych obrazków kaset i obrazek zastępczy
@@ -156,11 +180,14 @@ src/                 frontend w React
   Game.tsx           rok w grze: lista piosenek, odtwarzacz, oś lat
   Summary.tsx        Moja kaseta
   share.ts           kodowanie wyborów w linku do kasety
-  votes.ts           wysyłanie głosów i statystyki
+  votes.ts           wysyłanie głosów i pobieranie statystyk
+  voteStats.ts       procenty dla wersji 5, 10, 15 i 20
   chat.ts, useChat*.ts, ChatBar.tsx, ChatConnect.tsx
                      tryb „Graj z czatem” (Twitch i Kick)
   data/songs.json    gotowa lista piosenek
   data/share-v*.json zamrożona kolejność piosenek dla każdej wersji linków
+  data/ranking.json  kolejność piosenek według głosów i wyświetleń
+  data/short-list.json wybór piosenek z trybu roboczego
 public/              ikony, obrazek Open Graph, robots.txt, sitemap.xml
 Dockerfile
 ```
@@ -169,8 +196,8 @@ API serwera:
 
 | Metoda | Ścieżka | Opis |
 | --- | --- | --- |
-| `GET` | `/api/stats` | liczba głosów na każdą piosenkę w każdym roku |
-| `POST` | `/api/votes` | zapis głosów (`{ voterId, votes: [{ year, songId }] }`) |
+| `GET` | `/api/stats` | liczba głosów na każdą piosenkę w każdym roku: `years` z wersji 20, `shorter` osobno z wersji 5, 10 i 15 |
+| `POST` | `/api/votes` | zapis głosów (`{ voterId, votes: [{ year, songId, size }] }`); `size` to 5, 10, 15 albo 20, domyślnie 20 |
 | `GET` | `/api/health` | healthcheck |
 | `GET` | `/api/kick/channel/:kanał` | ID czatu i klucz Pushera dla kanału na Kicku (z cache) |
 | `GET` | `/k/:kod` | strona udostępnionej kasety z tagami Open Graph |

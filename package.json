@@ -8,9 +8,13 @@
     "build": "tsc -p . && vite build",
     "start": "bun server/index.ts",
     "typecheck:server": "tsc -p server",
+    "test": "bun test server",
     "preview": "vite preview",
     "songs": "node scripts/resolve-songs.mjs",
-    "review": "bun scripts/review.ts"
+    "views": "node scripts/find-views.mjs",
+    "rank": "node scripts/rank-songs.mjs",
+    "review": "bun scripts/review.ts",
+    "curate": "node scripts/curate.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",

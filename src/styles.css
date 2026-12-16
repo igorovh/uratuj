@@ -124,6 +124,7 @@ h3 {
 .edition:focus-visible,
 .icon-btn:focus-visible,
 .row-btn:focus-visible,
+.row-pick:focus-visible,
 .spot-cover:focus-visible,
 .tape-art:focus-visible,
 .year-cell:focus-visible,
@@ -939,14 +940,81 @@ h3 {
   justify-self: start;
 }
 
-/* Ten rows per side shrink with the viewport so the whole year still fits one screen. */
+/* Rows share the viewport's height so the whole year still fits one screen; shorter lists get bigger rows. */
 .tracklist {
-  --row-h: clamp(44px, calc((100dvh - 330px) / 10), 58px);
+  --taken: 330px;
+  --row-max: 58px;
+  --row-h: clamp(44px, calc((100dvh - var(--taken)) / var(--rows, 10)), var(--row-max));
+  --thumb: min(44px, var(--row-h) - 8px);
   grid-area: list;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--gap-columns);
   align-content: start;
+}
+
+.tracklist[data-size] {
+  --taken: 340px;
+}
+
+.tracklist[data-size="medium"] {
+  --row-max: 72px;
+  --thumb: calc(var(--row-h) - 12px);
+  --text-row: 1.32rem;
+}
+
+.tracklist[data-size="large"] {
+  --row-max: 108px;
+  --thumb: calc(var(--row-h) - 16px);
+  --text-row: var(--text-xl);
+}
+
+.tracklist[data-size="huge"] {
+  --row-max: 116px;
+  --thumb: calc(var(--row-h) - 16px);
+  --text-row: var(--text-3xl);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tracklist[data-size="large"] .row-title,
+.tracklist[data-size="huge"] .row-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  line-height: 1.08;
+}
+
+.tracklist[data-size="large"] .row-artist {
+  font-size: var(--text-md);
+}
+
+.tracklist[data-size="huge"] .row-artist {
+  font-size: var(--text-lg);
+}
+
+.tracklist[data-size="huge"] .row-btn {
+  column-gap: var(--space-md);
+}
+
+.tracklist[data-size="huge"] :is(.row-num, .row-share, .row-votes-count) {
+  font-size: var(--text-lg);
+}
+
+/* In big rows the saved tag goes under the artist, so it doesn't squeeze the title. */
+.tracklist[data-size="large"] .row-btn:has(.tag) > * {
+  grid-row: 1 / 3;
+}
+
+.tracklist[data-size="large"] .row-btn:has(.tag) > .row-text {
+  grid-area: 1 / 3;
+  align-self: end;
+}
+
+.tracklist[data-size="large"] .row-btn > .tag {
+  grid-area: 2 / 3;
+  place-self: start;
+  margin-top: var(--space-3xs);
 }
 
 .side {
@@ -998,11 +1066,11 @@ h3 {
 
 .row-btn {
   display: grid;
-  grid-template-columns: 1.75rem min(44px, var(--row-h, 58px) - 8px) minmax(0, 1fr) auto auto;
+  grid-template-columns: 1.75rem var(--thumb) minmax(0, 1fr) auto auto;
   align-items: center;
   column-gap: var(--space-sm);
   width: 100%;
-  min-height: var(--row-h, 58px);
+  min-height: var(--row-h);
   padding: 2px var(--space-xs) 2px 0;
   border: 0;
   background: transparent;
@@ -1024,6 +1092,58 @@ h3 {
   background: var(--color-paper-3);
 }
 
+/* Working mode: a row has a multi-select box beside the play button. */
+.row[data-curate="true"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+}
+
+.row[data-curate="true"] .row-btn {
+  min-width: 0;
+}
+
+.row[data-curate="true"][data-state="saved"] .row-btn {
+  background: color-mix(in oklab, var(--color-accent) 8%, transparent);
+}
+
+.row[data-curate="true"][data-state="saved"][data-focused="true"] .row-btn {
+  background: color-mix(in oklab, var(--color-accent) 16%, transparent);
+}
+
+.row-pick {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
+}
+
+.row-pick svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.row-pick:hover {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.row-pick[aria-pressed="true"] {
+  color: var(--color-accent);
+  background: color-mix(in oklab, var(--color-accent) 10%, transparent);
+}
+
 .row-num {
   justify-self: end;
   font-size: var(--text-sm);
@@ -1037,8 +1157,8 @@ h3 {
 }
 
 .row-thumb {
-  width: min(44px, var(--row-h, 58px) - 8px);
-  height: min(44px, var(--row-h, 58px) - 8px);
+  width: var(--thumb);
+  height: var(--thumb);
   background: var(--color-paper-2);
 }
 
@@ -1224,7 +1344,11 @@ h3 {
 
 /* Rows give up height so the chat strip still fits. */
 .year-sheet:has(> .chat-bar) .tracklist {
-  --row-h: clamp(44px, calc((100dvh - 400px) / 10), 55px);
+  --taken: 400px;
+}
+
+.year-sheet:has(> .chat-bar) .tracklist:not([data-size]) {
+  --row-max: 55px;
 }
 
 .chat-bar {
@@ -1337,6 +1461,12 @@ h3 {
   gap: var(--space-xs);
 }
 
+.chat-option .chat-choice {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+}
+
 .chat-choice-label {
   font-family: var(--font-display);
   font-size: var(--text-sm);
@@ -1375,7 +1505,7 @@ h3 {
 
 .row[data-chat="true"] .row-btn {
   position: relative;
-  grid-template-columns: 1.75rem 44px minmax(0, 1fr) auto auto auto;
+  grid-template-columns: 1.75rem var(--thumb) minmax(0, 1fr) auto auto auto;
 }
 
 .row-votes {
@@ -1467,6 +1597,7 @@ h3 {
 
 .chat-connect {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: var(--space-md);
   max-width: 40rem;
@@ -1541,6 +1672,7 @@ h3 {
 
 .chat-field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2xs);
   width: 100%;
 }
@@ -2155,6 +2287,39 @@ h3 {
 
   .tracklist {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The list scrolls here anyway, so the rows only grow a little. */
+  .tracklist[data-size] {
+    --row-h: 68px;
+  }
+
+  .tracklist[data-size="huge"] {
+    --row-h: 84px;
+    --text-row: var(--text-xl);
+  }
+
+  .tracklist[data-size="huge"] .row-artist {
+    font-size: var(--text-md);
+  }
+
+  .tracklist[data-size="huge"] .row-btn {
+    column-gap: var(--space-sm);
+  }
+
+  .tracklist[data-size] .row-btn:has(.tag) > * {
+    grid-row: 1 / 3;
+  }
+
+  .tracklist[data-size] .row-btn:has(.tag) > .row-text {
+    grid-area: 1 / 3;
+    align-self: end;
+  }
+
+  .tracklist[data-size] .row-btn > .tag {
+    grid-area: 2 / 3;
+    place-self: start;
+    margin-top: var(--space-3xs);
   }
 
   .year-sheet:has(> .chat-bar) {

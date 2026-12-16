@@ -44,8 +44,8 @@ function Privacy() {
 
       <h2>Co trafia na nasz serwer</h2>
       <p>
-        Żeby pokazać, ile osób wybrało daną piosenkę, wysyłamy tylko: rok, wybraną piosenkę i losowy numer wygenerowany w
-        Twojej przeglądarce. Z tego numeru nie da się ustalić, kim jesteś. Służy tylko do tego, żeby jedna osoba miała
+        Żeby pokazać, ile osób wybrało daną piosenkę, wysyłamy tylko: rok, wybraną piosenkę, liczbę piosenek w
+        Twojej wersji gry (5, 10, 15 albo 20) i losowy numer wygenerowany w Twojej przeglądarce. Z tego numeru nie da się ustalić, kim jesteś. Służy tylko do tego, żeby jedna osoba miała
         jeden głos na rok. Głosy trzymamy, dopóki działa gra.
       </p>
       <p>
@@ -169,7 +169,7 @@ function About() {
       <h2>Zasady</h2>
       <p>
         Przechodzisz przez lata od 1980 do 2026. W każdym roku słuchasz 20 polskich piosenek i ratujesz jedną. Reszta
-        przepada. Wybór możesz zmienić: wróć do roku i uratuj inną.
+        przepada. Na starcie możesz skrócić listę do 5, 10 albo 15 piosenek. Wybór możesz zmienić: wróć do roku i uratuj inną.
       </p>
       <p>
         Piosenki odsłaniają się po kolei. Możesz je zatrzymać, przejść do następnej albo kliknąć dowolną, także
@@ -180,6 +180,10 @@ function About() {
       <p>
         Gdy coś uratujesz, zobaczysz, jaki procent graczy wybrał każdą piosenkę z tego roku. Liczymy jeden głos na
         przeglądarkę na rok. Jeśli zmienisz zdanie, Twój głos przechodzi na nową piosenkę.
+      </p>
+      <p>
+        W krótszej wersji procenty liczymy z głosów osób, które wybierały z tej samej albo dłuższej listy. Głosy z krótszej
+        wersji nie liczą się w dłuższych, bo te osoby nie widziały wszystkich piosenek.
       </p>
 
       <h2>Skąd te piosenki</h2>
@@ -194,6 +198,13 @@ function About() {
       </p>
       <p>
         To nie jest oficjalne notowanie, tylko nasz wybór.
+      </p>
+
+      <h2>Krótsze wersje</h2>
+      <p>
+        Wersje z 5, 10 i 15 piosenkami mają te, które gracze najczęściej ratowali w wersji z 20. Gdy piosenki mają tyle samo głosów albo
+        nie mają ich wcale, wchodzi ta z większą liczbą wyświetleń na YouTube. Kolejność na liście nie zdradza wyniku. Listę
+        odświeżamy ręcznie co jakiś czas. Kaseta jest jedna dla wszystkich wersji.
       </p>
 
       <h2>Skąd pomysł</h2>

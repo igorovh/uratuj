@@ -174,7 +174,13 @@ function Dashboard({ stats }: { stats: AdminStats }) {
         <Kpi label={`Doszli do końca (≥${stats.finishedYears} lat)`} value={players.finished} />
         <Kpi label="Głosy" value={votes.total} />
         <Kpi label="Głosy 24 h" value={votes.last24h} />
+        {votes.bySize.map((v) => (
+          <Kpi key={v.size} label={`Głosy w wersji ${v.size}`} value={v.n} />
+        ))}
       </dl>
+      <p className="admin-note">
+        Tabele piosenek i lat niżej liczą tylko głosy z wersji 20, bo tam każda piosenka ma równe szanse.
+      </p>
 
       <Section title={`Streamerzy (${stats.chat.channels.length})`}>
         {stats.chat.latest.length ? (

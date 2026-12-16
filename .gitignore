@@ -3,3 +3,4 @@ dist
 *.log
 *.tsbuildinfo
 data/votes.sqlite*
+data/assets/

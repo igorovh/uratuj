@@ -1,5 +1,6 @@
 import { Database } from "bun:sqlite";
 import { join } from "node:path";
+import { SIZES } from "../src/data";
 import songs from "../src/data/songs.json";
 import { SHARE_CODE } from "../src/share";
 import { sharedHtml } from "./share";
@@ -100,7 +101,13 @@ async function handleVote(req: Request, server: Bun.Server<unknown>) {
   if (typeof voterId !== "string" || !VOTER_ID.test(voterId)) return json({ error: "voter" }, 400);
   if (!Array.isArray(votes) || votes.length === 0 || votes.length > 60) return json({ error: "votes" }, 400);
   const valid = votes.every(
-    (v) => v && typeof v.songId === "string" && Number.isInteger(v.year) && songYear.get(v.songId) === v.year,
+    (v) =>
+      v &&
+      typeof v.songId === "string" &&
+      Number.isInteger(v.year) &&
+      songYear.get(v.songId) === v.year &&
+      // Pages loaded before the shorter versions don't send a size.
+      (v.size === undefined || SIZES.includes(v.size)),
   );
   if (!valid) return json({ error: "song" }, 400);
 

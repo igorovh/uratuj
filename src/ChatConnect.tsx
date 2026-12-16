@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from "react";
+import { type FormEvent, type ReactNode, useState } from "react";
 import { siKick, siTwitch } from "simple-icons";
 import { PLATFORM_NAMES, type Platform, parseChannel } from "./chat";
 import type { ChatControl } from "./useChat";
@@ -10,10 +10,16 @@ const PLATFORMS: { id: Platform; icon: { path: string } }[] = [
 ];
 const ON_PLATFORM: Record<Platform, string> = { twitch: "na Twitchu", kick: "na Kicku" };
 
-type Props = { chat: ChatControl; startLabel: string; onStart: () => void; onClose: () => void };
+type Props = {
+  chat: ChatControl;
+  startLabel: string;
+  sizeChoice: ReactNode;
+  onStart: () => void;
+  onClose: () => void;
+};
 
 /** Picks the channel, connects, and waits for one chat message before the game starts. */
-export function ChatConnect({ chat, startLabel, onStart, onClose }: Props) {
+export function ChatConnect({ chat, startLabel, sizeChoice, onStart, onClose }: Props) {
   const { session, prefs, setPrefs, connect } = chat;
   const [input, setInput] = useState(prefs.channel);
   const [invalid, setInvalid] = useState(false);
@@ -93,6 +99,7 @@ export function ChatConnect({ chat, startLabel, onStart, onClose }: Props) {
             </p>
           )}
         </div>
+        {sizeChoice}
         {autoStart}
       </form>
     );
@@ -117,6 +124,7 @@ export function ChatConnect({ chat, startLabel, onStart, onClose }: Props) {
           Test połączenia: poproś czat, żeby ktoś napisał „1”. Gdy wiadomość dotrze, zobaczysz to tutaj.
         </p>
       )}
+      {sizeChoice}
       {autoStart}
       <div className="actions">
         {session.state === "error" ? (

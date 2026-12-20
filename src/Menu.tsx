@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { siKick, siTwitch } from "simple-icons";
 import type { Picks, Settings } from "./App";
-import { FIRST_YEAR, FULL_SIZE, LAST_YEAR, YEARS } from "./data";
+import { FIRST_YEAR, FULL_SIZE, LAST_YEAR, YEARS, findSong } from "./data";
 import { SizeChoice } from "./SizeChoice";
 import { YearGrid } from "./YearGrid";
 import { ThemeToggle } from "./ThemeToggle";
@@ -24,9 +24,11 @@ type Props = {
   chat: ChatControl;
   onStart: (year: number) => void;
   onSummary: () => void;
+  /** Shown once the tape is full, or while a duel is under way. */
+  onDuel?: () => void;
 };
 
-export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSummary }: Props) {
+export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSummary, onDuel }: Props) {
   const [choosingYear, setChoosingYear] = useState(false);
   const [withChat, setWithChat] = useState(false);
   const chatDialog = useRef<HTMLDialogElement>(null);
@@ -39,6 +41,11 @@ export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSum
   const saved = Object.keys(picks).length;
   const nextYear = YEARS.find((y) => !picks[y]);
   const startLabel = saved === 0 ? "Zaczynamy" : nextYear ? `Graj dalej od ${nextYear}` : "Zagraj jeszcze raz";
+  // The tape card shows the latest saved covers, newest on top.
+  const covers = YEARS.filter((y) => picks[y])
+    .slice(-4)
+    .map((y) => findSong(picks[y])?.art)
+    .filter((art): art is string => Boolean(art));
   const sizeChoice = <SizeChoice value={settings.size} onChange={(size) => setSettings({ ...settings, size })} />;
 
   return (
@@ -70,7 +77,11 @@ export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSum
             wybierz, a reszta przepada.
           </p>
           <div className="actions">
-            <button type="button" className="btn btn-primary" onClick={() => onStart(nextYear ?? FIRST_YEAR)}>
+            <button
+              type="button"
+              className={onDuel ? "btn" : "btn btn-primary"}
+              onClick={() => onStart(nextYear ?? FIRST_YEAR)}
+            >
               {startLabel}
             </button>
             <button
@@ -80,9 +91,6 @@ export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSum
               onClick={() => setChoosingYear((v) => !v)}
             >
               Wybierz rok
-            </button>
-            <button type="button" className="btn btn-text" onClick={onSummary} disabled={saved === 0}>
-              Moja kaseta <span className="btn-count">{saved} z {YEARS.length}</span>
             </button>
           </div>
           {sizeChoice}
@@ -99,6 +107,35 @@ export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSum
             ))}
             {chat.session ? `Grasz z czatem: ${chat.session.name}` : "Graj z czatem Twitch lub Kick"}
           </button>
+          {saved > 0 && (
+            <section className="tape-card" aria-labelledby="tape-card-title">
+              <ol className="tape-card-covers" aria-hidden="true">
+                {covers.map((art, i) => (
+                  <li key={i}>
+                    <img src={art.replace("600x600", "120x120")} alt="" width={120} height={120} />
+                  </li>
+                ))}
+              </ol>
+              <div className="tape-card-text">
+                <h2 className="tape-card-title" id="tape-card-title">
+                  Moja kaseta
+                </h2>
+                <p className="tape-card-count">
+                  {saved === YEARS.length ? `Komplet: ${saved} z ${YEARS.length} lat` : `${saved} z ${YEARS.length} lat`}
+                </p>
+              </div>
+              <div className="tape-card-actions">
+                {onDuel && (
+                  <button type="button" className="btn btn-primary" onClick={onDuel}>
+                    Pojedynek piosenek
+                  </button>
+                )}
+                <button type="button" className={onDuel ? "btn btn-text" : "btn"} onClick={onSummary}>
+                  Otwórz kasetę
+                </button>
+              </div>
+            </section>
+          )}
         </div>
         <Record year={nextYear ?? FIRST_YEAR} songs={settings.size ?? FULL_SIZE} />
       </main>
@@ -115,6 +152,7 @@ export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSum
             startLabel={startLabel}
             sizeChoice={sizeChoice}
             onStart={() => onStart(nextYear ?? FIRST_YEAR)}
+            onDuel={onDuel}
             onClose={() => setWithChat(false)}
           />
         )}

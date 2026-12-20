@@ -17,7 +17,7 @@ type Props = {
   onVolume: (volume: number) => void;
   onExit: () => void;
 } & (
-  | { shared?: false; onRestart: () => void; onJump: (year: number) => void }
+  | { shared?: false; onRestart: () => void; onJump: (year: number) => void; onDuel?: () => void }
   | { shared: true; onOwn: () => void; onImport: () => void }
 );
 
@@ -90,6 +90,11 @@ export function Summary(props: Props) {
                 <button type="button" className="btn btn-primary" onClick={share} disabled={saved === 0}>
                   {copied ? "Skopiowano link" : "Udostępnij kasetę"}
                 </button>
+                {props.onDuel && (
+                  <button type="button" className="btn" onClick={props.onDuel}>
+                    Pojedynek piosenek
+                  </button>
+                )}
                 <button
                   type="button"
                   className="btn"

@@ -15,11 +15,13 @@ type Props = {
   startLabel: string;
   sizeChoice: ReactNode;
   onStart: () => void;
+  /** Offered next to the start once the tape is full. */
+  onDuel?: () => void;
   onClose: () => void;
 };
 
 /** Picks the channel, connects, and waits for one chat message before the game starts. */
-export function ChatConnect({ chat, startLabel, sizeChoice, onStart, onClose }: Props) {
+export function ChatConnect({ chat, startLabel, sizeChoice, onStart, onDuel, onClose }: Props) {
   const { session, prefs, setPrefs, connect } = chat;
   const [input, setInput] = useState(prefs.channel);
   const [invalid, setInvalid] = useState(false);
@@ -117,7 +119,8 @@ export function ChatConnect({ chat, startLabel, sizeChoice, onStart, onClose }: 
         <p className="chat-connect-lead">Sprawdź nazwę kanału i spróbuj jeszcze raz.</p>
       ) : tested ? (
         <p className="chat-test" data-ok="true" role="status">
-          Połączenie działa stabilnie. Pierwsza wiadomość przyszła od <strong>{session.firstMessage!.user}</strong>.
+          Połączono, czat działa. Pierwsza wiadomość przyszła od <strong>{session.firstMessage!.user}</strong>. Kliknij „
+          {startLabel}”{onDuel ? " albo „Pojedynek piosenek”" : ""}.
         </p>
       ) : (
         <p className="chat-test" role="status">
@@ -132,11 +135,19 @@ export function ChatConnect({ chat, startLabel, sizeChoice, onStart, onClose }: 
             Zmień kanał
           </button>
         ) : tested ? (
-          <button type="button" className="btn btn-primary" onClick={onStart}>
-            {startLabel}
-          </button>
+          <>
+            <button type="button" className={onDuel ? "btn" : "btn btn-primary"} onClick={onStart}>
+              {startLabel}
+            </button>
+            {onDuel && (
+              <button type="button" className="btn btn-primary" onClick={onDuel}>
+                Pojedynek piosenek
+              </button>
+            )}
+          </>
         ) : (
-          <button type="button" className="btn" onClick={onStart}>
+          // Skipping the test only closes the dialog; the game starts from the menu.
+          <button type="button" className="btn" onClick={onClose}>
             Pomiń test
           </button>
         )}

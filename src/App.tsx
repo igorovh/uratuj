@@ -11,6 +11,8 @@ import { useTheme } from "./ThemeToggle";
 import { decodePicks } from "./share";
 import { useChat } from "./useChat";
 import { Curate } from "./Curate";
+import { Duel, DuelIntro } from "./Duel";
+import { type DuelSave, newDuel, sameEntrants } from "./knockout";
 
 export type Picks = Record<number, string>;
 export type Settings = {
@@ -24,7 +26,7 @@ export type Settings = {
   size?: Size;
 };
 
-type Screen = { name: "menu" } | { name: "game"; year: number } | { name: "summary" };
+type Screen = { name: "menu" } | { name: "game"; year: number } | { name: "summary" } | { name: "duel-intro" } | { name: "duel" };
 
 const INFO_ROUTES: Record<string, InfoTopic> = {
   "#/prywatnosc": "privacy",
@@ -46,6 +48,17 @@ export function App() {
   const [screen, setScreen] = useState<Screen>({ name: "menu" });
   const [picks, setPicks] = useStored<Picks>("uratuj.picks", {});
   const [sizes, setSizes] = useStored<PickSizes>("uratuj.sizes", {});
+  const [savedDuel, setDuel] = useStored<DuelSave | null>("uratuj.duel", null);
+  // The duel is offered once after the last year; later it is a button on the tape and in the menu.
+  const [duelOffered, setDuelOffered] = useStored("uratuj.duelOffered", false);
+  const tape = YEARS.flatMap((y) => (picks[y] ? [picks[y]] : []));
+  // A duel belongs to the tape it started from; changing a pick starts a new one.
+  const duel = sameEntrants(savedDuel, tape) ? savedDuel : null;
+  const startDuel = () => {
+    setDuel(newDuel(tape));
+    goTo({ name: "duel" });
+  };
+  const openDuel = () => (duel ? goTo({ name: "duel" }) : startDuel());
   const [settings, setSettings] = useStored<Settings>("uratuj.settings", {
     fast: false,
     volume: 0.7,
@@ -100,6 +113,7 @@ export function App() {
       adopt(shared);
       setPicks(shared);
       setSizes({});
+      setDuel(null);
       player.stop();
       history.replaceState(null, "", "/");
       setShared(null);
@@ -144,10 +158,32 @@ export function App() {
         onPrev={index > 0 ? () => goTo({ name: "game", year: YEARS[index - 1] }) : undefined}
         onNext={() => goTo(nextScreen)}
         onJump={(year) => goTo({ name: "game", year })}
-        onSummary={() => goTo({ name: "summary" })}
+        // Finishing the last year offers the duel before the tape.
+        onSummary={() => {
+          const offer = tape.length >= 2 && !duelOffered;
+          if (offer) setDuelOffered(true);
+          goTo({ name: offer ? "duel-intro" : "summary" });
+        }}
         onExit={() => goTo({ name: "menu" })}
       />
     );
+  }
+
+  const duelCommon = {
+    player,
+    settings,
+    theme,
+    setSettings,
+    onTape: () => goTo({ name: "summary" }),
+    onExit: () => goTo({ name: "menu" }),
+  };
+
+  if (screen.name === "duel-intro") {
+    return <DuelIntro {...duelCommon} songs={tape} save={duel} onStart={startDuel} onResume={openDuel} />;
+  }
+
+  if (screen.name === "duel" && duel) {
+    return <Duel {...duelCommon} chat={chat.session} save={duel} onChange={setDuel} onRestart={startDuel} />;
   }
 
   if (screen.name === "summary") {
@@ -162,9 +198,12 @@ export function App() {
         onRestart={() => {
           setPicks({});
           setSizes({});
+          setDuel(null);
+          setDuelOffered(false);
           goTo({ name: "game", year: YEARS[0] });
         }}
         onJump={(year) => goTo({ name: "game", year })}
+        onDuel={tape.length >= 2 ? () => goTo({ name: "duel-intro" }) : undefined}
         onExit={() => goTo({ name: "menu" })}
       />
     );
@@ -179,6 +218,7 @@ export function App() {
       chat={chat}
       onStart={(year) => goTo({ name: "game", year })}
       onSummary={() => goTo({ name: "summary" })}
+      onDuel={tape.length === YEARS.length || duel ? () => goTo({ name: "duel-intro" }) : undefined}
     />
   );
 }

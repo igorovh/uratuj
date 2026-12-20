@@ -28,6 +28,7 @@ Polska wersja [Save One Game](https://saveonegame.com) (autor oryginału: kushlo
 - Oś lat, skok do dowolnego roku i powrót do wcześniejszych wyborów.
 - Szybki tryb, sterowanie odtwarzaniem i głośnością.
 - Linki do całej piosenki w Apple Music, Spotify, YouTube i Tidal.
+- Pojedynek piosenek: po skończonej grze piosenki z kasety stają do pojedynków po dwie, aż zostanie jedna. Postęp zostaje w przeglądarce, ostatni wybór można cofnąć.
 - „Moja kaseta” z linkiem do udostępnienia (`/k/...`). Link pokazuje w komunikatorach i mediach społecznościowych podgląd z mozaiką okładek.
 - „Graj z czatem”: streamer łączy grę z czatem Twitcha albo Kicka, widzowie głosują, pisząc numer piosenki. Liczy się ostatni głos każdej osoby, a nieodkrytych piosenek nie da się wybrać.
 - Jasny i ciemny motyw, układ na telefon.

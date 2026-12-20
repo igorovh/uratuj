@@ -381,6 +381,80 @@ h3 {
   margin-top: var(--space-xs);
 }
 
+/* The tape on the cover: a few saved covers fanned out, the count and what to do with it. */
+.tape-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "covers text"
+    "covers actions";
+  align-items: center;
+  column-gap: var(--space-lg);
+  row-gap: var(--space-sm);
+  margin-top: var(--space-xs);
+  padding-top: var(--space-md);
+}
+
+.tape-card-covers {
+  grid-area: covers;
+  display: flex;
+  margin: 0;
+  padding: 0 0 0 4px;
+  list-style: none;
+}
+
+.tape-card-covers li {
+  width: 72px;
+  aspect-ratio: 1;
+  margin-left: -44px;
+  border: 2px solid var(--color-paper);
+  background: var(--color-paper-2);
+  rotate: calc((var(--n, 0) - 1.5) * 4deg);
+}
+
+.tape-card-covers li:first-child {
+  margin-left: 0;
+}
+
+.tape-card-covers li:nth-child(1) { --n: 0; }
+.tape-card-covers li:nth-child(2) { --n: 1; }
+.tape-card-covers li:nth-child(3) { --n: 2; }
+.tape-card-covers li:nth-child(4) { --n: 3; }
+
+.tape-card-covers img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tape-card-text {
+  grid-area: text;
+  display: grid;
+  gap: var(--space-3xs);
+  align-self: end;
+}
+
+.tape-card-title {
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
+.tape-card-count {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.tape-card-actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  align-self: start;
+}
+
 /* The record: tilted in 3D, the disc turns, the light on it stays put. */
 .deck {
   grid-column: 8 / 13;
@@ -2356,6 +2430,12 @@ h3 {
 }
 
 @media (max-width: 40rem) {
+  .tape-card {
+    grid-template-areas:
+      "covers text"
+      "actions actions";
+  }
+
   :root {
     --text-numeral: 4.5rem;
     --text-cover: 3.5rem;
@@ -2497,5 +2577,461 @@ h3 {
   .streaming-link {
     width: var(--hit);
     height: var(--hit);
+  }
+}
+
+/* Duel: two songs from the tape, one goes on */
+.duel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+  padding-bottom: 0;
+}
+
+/* What plays, along the bottom of the screen like the tape's top bar. */
+.duel-player {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  margin-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+  background: var(--color-paper);
+}
+
+
+.duel-sheet {
+  display: grid;
+  align-content: start;
+  gap: var(--space-md);
+}
+
+.duel-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  padding-top: var(--space-md);
+}
+
+.duel-round {
+  font-size: var(--text-year);
+  line-height: 0.82;
+  white-space: nowrap;
+}
+
+/* The whole duel as one ink rule that fills up. */
+.duel-meter {
+  height: 4px;
+  background: var(--color-rule);
+}
+
+.duel-meter::before {
+  content: "";
+  display: block;
+  width: calc(var(--done) * 100%);
+  height: 100%;
+  background: var(--color-ink);
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+.duel-pair {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: var(--space-lg);
+  padding-top: var(--space-sm);
+}
+
+/* "kontra" between the two covers, at their middle. */
+.duel-or {
+  align-self: start;
+  margin-top: calc(min(32rem, 100dvh - 500px) / 2 - 0.7em);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--text-xl);
+  color: var(--color-muted);
+}
+
+.duel-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-2xs);
+  min-width: 0;
+  text-align: center;
+  animation: row-in var(--dur-long) var(--ease-out) backwards;
+}
+
+.duel-card + .duel-card {
+  animation-delay: 60ms;
+}
+
+.duel-art {
+  position: relative;
+  display: block;
+  width: min(100%, 32rem, calc(100dvh - 500px));
+  min-width: 12rem;
+  aspect-ratio: 1;
+  margin-bottom: var(--space-sm);
+  padding: 0;
+  border: 0;
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.duel-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent);
+  outline-offset: -1px;
+}
+
+.duel-art:disabled {
+  cursor: not-allowed;
+}
+
+.duel-art:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.duel-card[data-playing="true"] .duel-art {
+  box-shadow: 0 0 0 3px var(--color-paper), 0 0 0 5px var(--color-ink);
+}
+
+.duel-year {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  color: var(--color-muted);
+}
+
+.duel-title {
+  max-width: 100%;
+  font-size: var(--text-2xl);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.duel-artist {
+  font-size: var(--text-lg);
+  color: var(--color-ink-2);
+}
+
+.duel-pick {
+  margin-top: var(--space-sm);
+}
+
+.duel-sheet > .chat-bar {
+  grid-area: auto;
+}
+
+/* Chat votes under a song: the number to type, the count, the share and a bar like the year's rows. */
+.duel-votes {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-self: stretch;
+  gap: var(--space-sm);
+  white-space: nowrap;
+  margin-top: var(--space-xs);
+  padding-bottom: var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  color: var(--color-ink-2);
+}
+
+.duel-vote-number {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  border: var(--rule-hair) solid var(--color-ink);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.duel-vote-share {
+  color: var(--color-muted);
+}
+
+.duel-vote-bar {
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: calc(var(--share) * 100%);
+  height: 3px;
+  background: var(--color-rule-2);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+.duel-votes[data-lead="true"] .duel-vote-number {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.duel-votes[data-lead="true"] .duel-vote-bar {
+  background: var(--color-accent);
+}
+
+/* The chat strip and the votes take room from the covers, so the duel still fits one screen. */
+@media (min-width: 40.0625rem) {
+  .duel:has(.chat-bar) :is(.duel-art, .duel-votes) {
+    width: min(100%, 32rem, calc(100dvh - 600px));
+  }
+
+  .duel:has(.chat-bar) .duel-votes {
+    justify-self: center;
+  }
+
+  .duel:has(.chat-bar) .duel-or {
+    margin-top: calc(min(32rem, 100dvh - 600px) / 2 - 0.7em);
+  }
+}
+
+.duel-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+
+.duel-kicker {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Offer after the last year: the tape's covers stack up beside the text. */
+.duel-intro {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+}
+
+.duel-intro-body {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  align-items: center;
+  padding-block: var(--space-2xl);
+}
+
+.duel-intro-text {
+  grid-column: 1 / 7;
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.duel-mosaic {
+  grid-column: 7 / 13;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.duel-mosaic li {
+  aspect-ratio: 1;
+  background: var(--color-paper-2);
+  animation: row-in var(--dur-long) var(--ease-out) calc(var(--i) * 18ms) backwards;
+}
+
+.duel-mosaic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The winner */
+.duel-result {
+  display: grid;
+  gap: var(--space-2xl);
+  padding-block: var(--space-xl) var(--space-2xl);
+}
+
+.duel-champion {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: var(--gap-columns);
+  align-items: center;
+}
+
+.duel-champion-art {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.duel-champion-text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.duel-champion-title {
+  font-size: var(--text-cover);
+  line-height: 0.92;
+  overflow-wrap: anywhere;
+}
+
+.duel-champion-artist {
+  font-size: var(--text-xl);
+  color: var(--color-ink-2);
+}
+
+.duel-note {
+  max-width: 44ch;
+  color: var(--color-muted);
+}
+
+.duel-champion-text > .player {
+  width: min(100%, 32rem);
+}
+
+.duel-path {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  padding-top: var(--space-md);
+  border-top: var(--rule-heavy) solid var(--color-ink);
+}
+
+.duel-stage {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duel-card,
+  .duel-mosaic li {
+    animation: none;
+  }
+}
+
+@media (max-width: 64rem) {
+  .duel-intro-body,
+  .duel-champion {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-xl);
+  }
+
+  .duel-intro-text,
+  .duel-mosaic {
+    grid-column: 1;
+  }
+
+  .duel-champion-art {
+    width: min(100%, 24rem);
+  }
+
+  .duel-path {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .duel-path .decade-name,
+  .duel-path .tape {
+    grid-column: 1;
+  }
+
+  .duel-path .decade-name {
+    position: static;
+    margin-bottom: var(--space-sm);
+  }
+}
+
+@media (max-width: 40rem) {
+  .duel-head {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    text-align: center;
+  }
+
+  .duel-round {
+    font-size: var(--text-3xl);
+  }
+
+  .duel-pair {
+    column-gap: var(--space-xs);
+  }
+
+  .duel-player .player {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: var(--space-xs);
+  }
+
+  .duel-player .player-now {
+    flex: 1 1 100%;
+  }
+
+  .duel-player .streaming {
+    display: none;
+  }
+
+  .duel-player .volume input {
+    width: 3.5rem;
+  }
+
+  .duel-or {
+    margin-top: calc((100vw - 2 * var(--gutter)) / 4 - 0.7em);
+    font-size: var(--text-sm);
+  }
+
+  .duel-art {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .duel-art .spot-play {
+    width: 40px;
+    height: 40px;
+  }
+
+  .duel-title {
+    font-size: var(--text-lg);
+  }
+
+  .duel-artist {
+    font-size: var(--text-sm);
+  }
+
+  .duel-votes {
+    gap: var(--space-xs);
+    font-size: var(--text-sm);
+  }
+
+  .duel-vote-number {
+    min-width: 1.75rem;
+    height: 1.75rem;
+    font-size: var(--text-md);
+  }
+
+  .duel-pick {
+    width: 100%;
+    justify-content: center;
+    padding-inline: var(--space-xs);
+  }
+
+  .duel-champion-title {
+    font-size: var(--text-3xl);
+  }
+
+  .duel-mosaic {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }

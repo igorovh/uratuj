@@ -86,8 +86,8 @@ function Privacy() {
 
       <h2>Kto jeszcze widzi Twój adres IP</h2>
       <p>
-        Ruch do strony przechodzi przez Cloudflare, który chroni ją przed atakami i przyspiesza ładowanie. Okładki i
-        30-sekundowe próbki ładują się prosto z serwerów Apple Music. Obie firmy widzą Twój adres IP, jak przy każdej
+        Ruch do strony przechodzi przez Cloudflare, który chroni ją przed atakami i przyspiesza ładowanie. Większość
+        okładek i zapasowe 30-sekundowe próbki ładują się prosto z serwerów Apple Music. Obie firmy widzą Twój adres IP, jak przy każdej
         stronie, która z nich korzysta. Ich zasady:{" "}
         <a href="https://www.cloudflare.com/pl-pl/privacypolicy/" rel="noreferrer">Cloudflare</a> i{" "}
         <a href="https://www.apple.com/pl/legal/privacy/" rel="noreferrer">Apple</a>.
@@ -100,7 +100,8 @@ function Privacy() {
       <p>
         Piosenki grają w odtwarzaczu YouTube. Gdy filmu nie ma albo nie działa, gra 30-sekundowa próbka z Apple Music.
         Pod okładką możesz też wybrać źródło „Apple Music”. Odtwarzacz YouTube ładuje się, gdy wejdziesz do roku w grze.
-        Wcześniej strona nie łączy się z YouTube.
+        Okładki piosenek, których nie ma w Apple Music, to miniatury z YouTube (i.ytimg.com). Gdy taka okładka się
+        wyświetli, serwery YouTube widzą Twój adres IP, tak jak przy okładkach z Apple.
       </p>
       <p>
         Używamy trybu rozszerzonej prywatności (youtube-nocookie.com). W tym trybie YouTube nie używa obejrzenia do
@@ -143,8 +144,8 @@ function Terms() {
 
       <h2>Muzyka i znaki towarowe</h2>
       <p>
-        Piosenki grają w oficjalnym odtwarzaczu YouTube, na zasadach YouTube. Okładki i zapasowe 30-sekundowe próbki
-        udostępnia Apple Music. Prawa do nagrań i okładek mają ich właściciele. Nazwy Spotify, YouTube,
+        Piosenki grają w oficjalnym odtwarzaczu YouTube, na zasadach YouTube. Większość okładek i zapasowe
+        30-sekundowe próbki udostępnia Apple Music, resztę okładek YouTube. Prawa do nagrań i okładek mają ich właściciele. Nazwy Spotify, YouTube,
         Apple Music i Tidal należą do ich właścicieli. Strona nie jest z nimi powiązana.
       </p>
       <p>
@@ -193,8 +194,9 @@ function About() {
       </p>
       <p>
         Kierowaliśmy się listami przebojów (m.in. Trójki, AirPlay i OLiS), festiwalem w Opolu i tym, co grało radio. Rok to
-        rok pierwszego wydania singla albo płyty i sprawdzaliśmy go głównie w Wikipedii. Piosenka musi być w Apple
-        Music, bo stamtąd są okładki i próbki. Dlatego brakuje kilku klasyków.
+        rok pierwszego wydania singla albo płyty i sprawdzaliśmy go głównie w Wikipedii. Piosenki grają z YouTube,
+        zwykle od refrenu. Gdy filmu nie ma albo nie działa, gra 30-sekundowa próbka z Apple Music. Okładki są z Apple
+        Music, a przy piosenkach, których tam nie ma, z YouTube.
       </p>
       <p>
         To nie jest oficjalne notowanie, tylko nasz wybór.

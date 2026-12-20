@@ -22,7 +22,7 @@ Polska wersja [Save One Game](https://saveonegame.com) (autor oryginału: kushlo
 
 ## Funkcje
 
-- 20 polskich przebojów na każdy rok od 1980 do 2026, z okładkami i 30-sekundowymi próbkami.
+- 20 polskich przebojów na każdy rok od 1980 do 2026, z okładkami. Piosenki grają z YouTube od refrenu, a gdy filmu nie ma, gra 30-sekundowa próbka z Apple Music.
 - Krótsze wersje: top 5, 10 albo 15 piosenek z każdego roku według głosów graczy. Działają też w grze z czatem.
 - Anonimowe statystyki: jaki procent graczy uratował daną piosenkę.
 - Oś lat, skok do dowolnego roku i powrót do wcześniejszych wyborów.
@@ -59,7 +59,7 @@ Kryteria:
 - popularność w serwisach streamingowych,
 - rok to rok pierwszego wydania singla albo płyty, sprawdzany głównie w Wikipedii,
 - jeden wykonawca ma najwyżej 2 piosenki w roku,
-- piosenka musi być w Apple Music, bo stamtąd są okładki i próbki. Dlatego brakuje kilku klasyków.
+- piosenka musi być na YouTube albo w Apple Music.
 
 To nie jest oficjalne notowanie, tylko nasz wybór.
 
@@ -70,7 +70,7 @@ To nie jest oficjalne notowanie, tylko nasz wybór.
 - Na serwer trafia tylko rok, wybrana piosenka, wersja gry (5, 10, 15 albo 20) i losowy identyfikator przeglądarki. Serwer zapisuje go jako skrót SHA-256.
 - Adres IP służy tylko do limitów zapytań. Serwer trzyma go w pamięci jako skrót z losową solą i nigdy nie zapisuje go na dysku.
 - Odwiedziny liczy [Umami](https://umami.is) na własnym serwerze, bez ciasteczek.
-- Okładki i próbki ładują się prosto z serwerów Apple.
+- Okładki i zapasowe próbki ładują się prosto z serwerów Apple, a okładki piosenek spoza Apple Music z serwerów YouTube.
 - W trybie „Graj z czatem” przeglądarka łączy się bezpośrednio z czatem Twitcha albo Kicka. Wiadomości z czatu nie trafiają na serwer gry.
 
 Pełna polityka prywatności jest w grze: [uratuj.igor.ovh/#/prywatnosc](https://uratuj.igor.ovh/#/prywatnosc).
@@ -216,7 +216,8 @@ Pull requesty z poprawkami list w `data/raw/` też są mile widziane. Podaj źr�
 ## Podziękowania
 
 - [Save One Game](https://saveonegame.com) od kushlord: pomysł i oryginalna gra. To nieoficjalna polska wersja, niezwiązana z autorami oryginału.
-- Apple Music / iTunes: okładki i 30-sekundowe próbki.
+- YouTube: teledyski i nagrania, z których grają piosenki.
+- Apple Music / iTunes: okładki i zapasowe 30-sekundowe próbki.
 
 ## Licencja
 

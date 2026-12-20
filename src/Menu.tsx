@@ -175,7 +175,7 @@ export function Menu({ picks, settings, theme, setSettings, chat, onStart, onSum
             <a href="#/prywatnosc">Prywatność</a>
             <a href="#/regulamin">Regulamin</a>
           </nav>
-          <p>Okładki i próbki: Apple Music.</p>
+          <p>Muzyka: YouTube i Apple Music.</p>
         </div>
       </footer>
     </div>

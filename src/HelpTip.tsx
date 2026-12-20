@@ -36,7 +36,7 @@ export function HelpTip() {
           <li>Przeboje z list przebojów (Trójka, od 2000 też AirPlay i OLiS), z Opola i z radia.</li>
           <li>Rok to pierwsze wydanie singla albo płyty, sprawdzone w Wikipedii.</li>
           <li>Różne gatunki, najwyżej 2 piosenki jednego wykonawcy w roku.</li>
-          <li>Utwór musi być w Apple Music, bo stamtąd są próbki. Dlatego brakuje kilku klasyków.</li>
+          <li>Piosenki grają z YouTube, zwykle od refrenu. Gdy filmu nie ma, gra próbka z Apple Music.</li>
         </ul>
         <span>To nasz wybór, nie oficjalne notowanie.</span>
         <a href="#/jak-to-dziala">Więcej w „Jak to działa”</a>

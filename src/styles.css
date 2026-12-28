@@ -1418,8 +1418,13 @@ h3 {
   padding-top: var(--space-2xs);
 }
 
+/* Leave a gap above the current year, which sits one line and 4px above its tick. */
 .year-sheet:has(> .chat-bar) .timeline {
-  padding-top: var(--space-2xs);
+  padding-top: calc(var(--space-md) + var(--text-xs) + var(--space-2xs));
+}
+
+.year-sheet > .chat-bar {
+  flex-wrap: wrap;
 }
 
 .game[data-chat="true"] {
@@ -2516,6 +2521,11 @@ h3 {
 
   .decade-name {
     top: 0;
+  }
+
+  .year-sheet:has(> .chat-bar) .timeline .tick[aria-current] .tick-label {
+    left: 50%;
+    translate: -50% 0;
   }
 
   .chat-voting {

@@ -83,7 +83,7 @@ export function ChatBar({ chat, round, saved }: Props) {
         : saved
           ? "Piosenka uratowana"
           : chat.voteStart === "revealed"
-            ? "Głosowanie ruszy po odkryciu wszystkich piosenek"
+            ? "Głosowanie po odkryciu całej listy"
             : "Głosowanie nie trwa";
 
   return (

@@ -1414,6 +1414,10 @@ h3 {
   padding-block: var(--space-xs);
 }
 
+.game[data-chat="true"] .status {
+  max-width: 60ch;
+}
+
 .year-sheet:has(> .chat-bar) .spot-actions {
   padding-top: var(--space-2xs);
 }
@@ -1438,6 +1442,24 @@ h3 {
 
 .year-sheet:has(> .chat-bar) .tracklist:not([data-size]) {
   --row-max: 55px;
+}
+
+/* Keep 20 tracks and the chat strip on a laptop screen without shrinking the buttons. */
+@media (min-width: 64.0625rem) and (max-height: 53rem) {
+  .game[data-chat="true"] .tracklist:not([data-size]) .row-artist {
+    line-height: 1.25;
+  }
+}
+
+@media (min-width: 64.0625rem) and (max-height: 50rem) {
+  .game[data-chat="true"] {
+    --text-year: 4.25rem;
+    padding-bottom: var(--space-sm);
+  }
+
+  .game[data-chat="true"] .topbar {
+    min-height: 52px;
+  }
 }
 
 .chat-bar {
@@ -2523,7 +2545,7 @@ h3 {
     top: 0;
   }
 
-  .year-sheet:has(> .chat-bar) .timeline .tick[aria-current] .tick-label {
+  .tick[aria-current="page"] .tick-label {
     left: 50%;
     translate: -50% 0;
   }

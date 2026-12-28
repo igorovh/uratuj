@@ -4,7 +4,7 @@ import { type Player, canPlay } from "./audio";
 import { type Song, YEARS, findSong, songsFor } from "./data";
 import { VideoSlot } from "./VideoSlot";
 import { siApplemusic, siYoutube } from "simple-icons";
-import { SongRow } from "./SongCard";
+import { formatShare, SongRow } from "./SongCard";
 import { StreamingLinks } from "./Streaming";
 import { PlayerBar } from "./PlayerBar";
 import { ThemeToggle } from "./ThemeToggle";
@@ -32,9 +32,6 @@ function YearCounter({ year, previous }: { year: number; previous?: number }) {
     </h1>
   );
 }
-
-// "z N osób" takes the genitive: "osoby" for 1, "osób" for every other count.
-const people = (n: number) => (n === 1 ? "osoby" : "osób");
 
 export type CurateMode = {
   selected: ReadonlySet<string>;
@@ -176,7 +173,7 @@ export function Game(props: Props) {
 
   const showShares = Boolean(pickedId && stats.total);
   const share = (id: string) => (showShares ? (stats.counts[id] ?? 0) / stats.total : null);
-  const sameChoice = picked && showShares ? Math.round(share(picked.id)! * 100) : null;
+  const sameChoice = picked ? share(picked.id) : null;
   const progress = `Odkryte: ${shownCount} z ${songs.length}.`;
   const intro = introPaused ? "Pauza. Naciśnij spację, żeby zacząć." : "Za chwilę pierwsza piosenka.";
   const status = curate
@@ -185,7 +182,9 @@ export function Game(props: Props) {
       }${curate.saveError ? " Nie zapisano zmian." : ""}`
     : picked
       ? `Uratowane: ${picked.artist}, „${picked.title}”.${
-          sameChoice !== null ? ` Tak samo wybrało ${sameChoice}% z ${stats.total} ${people(stats.total)}.` : ""
+          sameChoice !== null
+            ? ` Głosy graczy: ${formatShare(sameChoice)} (${stats.counts[picked.id] ?? 0} z ${stats.total}).`
+            : " Brak danych o głosach graczy."
         }`
       : shownCount === 0
         ? intro
@@ -407,7 +406,7 @@ export function Game(props: Props) {
                           showVotes
                             ? {
                                 count: round.counts[i],
-                                share: round.votes ? round.counts[i] / round.votes : 0,
+                                share: round.votes ? round.counts[i] / round.votes : null,
                                 lead: round.leaders.includes(i),
                               }
                             : undefined

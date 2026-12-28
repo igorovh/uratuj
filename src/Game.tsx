@@ -9,7 +9,7 @@ import { StreamingLinks } from "./Streaming";
 import { PlayerBar } from "./PlayerBar";
 import { ThemeToggle } from "./ThemeToggle";
 import { HelpTip } from "./HelpTip";
-import { type Stats, formatShare, yearStats } from "./voteStats";
+import { type Stats, type YearStats, formatShare, winningSong, yearStats } from "./voteStats";
 import type { ChatSession } from "./useChat";
 import { useChatRound } from "./useChatRound";
 import { ChatBar } from "./ChatBar";
@@ -30,6 +30,23 @@ function YearCounter({ year, previous }: { year: number; previous?: number }) {
         </span>
       ))}
     </h1>
+  );
+}
+
+function PickStatus({ picked, winner, stats }: { picked: Song; winner?: Song; stats: YearStats }) {
+  const describe = (song: Song) => {
+    const count = stats.counts[song.id] ?? 0;
+    return `„${song.title}”${stats.total ? ` (${formatShare(count / stats.total)})` : ""}`;
+  };
+  let result = "Brak danych o głosach graczy.";
+  if (winner) result = winner.id === picked.id ? "To też wybór graczy." : `Wybór graczy: ${describe(winner)}`;
+  else if (stats.total) result = "Gracze: remis.";
+  return (
+    <>
+      Twój wybór: {describe(picked)}
+      <br />
+      {result}
+    </>
   );
 }
 
@@ -75,11 +92,15 @@ export function Game(props: Props) {
   const [savedBefore] = useState(pickedId);
   const size = curate ? undefined : settings.size;
   const songs = useMemo(() => songsFor(year, size, savedBefore), [year, size, savedBefore]);
+  const songIds = useMemo(() => songs.map((song) => song.id), [songs]);
   const stats = useMemo(
-    () => yearStats(props.stats ?? null, year, songs.map((s) => s.id), size),
-    [props.stats, year, songs, size],
+    () => yearStats(props.stats ?? null, year, songIds, size),
+    [props.stats, year, songIds, size],
   );
   const picked = pickedId ? findSong(pickedId) : undefined;
+  const winnerId = picked ? winningSong(songIds, stats.counts) : null;
+  const winner = winnerId ? findSong(winnerId) : undefined;
+  const pendingWinner = useRef(false);
 
   const allShown = () => songs.map(() => true);
   // Which songs are uncovered; clicking a hidden one uncovers only that one.
@@ -142,6 +163,7 @@ export function Game(props: Props) {
   };
 
   const togglePause = () => {
+    pendingWinner.current = false;
     if (focus) player.toggle(focus);
     else setIntroPaused((paused) => !paused);
   };
@@ -162,19 +184,27 @@ export function Game(props: Props) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  // Saving keeps the player in the year, so the shares show up right away.
+  // Wait for the tally that includes this pick. A later interaction cancels the automatic play.
+  useLayoutEffect(() => {
+    if (!pendingWinner.current || !picked || !props.stats) return;
+    pendingWinner.current = false;
+    if (winner) {
+      setFocusId(winner.id);
+      if (player.playingId !== winner.id) play(winner);
+    } else if (player.loadedId !== picked.id) play(picked);
+  }, [picked, winner, props.stats, play, player.playingId, player.loadedId]);
+
   const save = (song: Song) => {
+    pendingWinner.current = !pickedId;
     onPick(song.id);
     // The pick settles the year, so the chat stops voting; the streamer can reopen it.
     round.stop();
     setFocusId(song.id);
     finishReveal();
-    if (player.loadedId !== song.id) player.play(song);
+    if ((pickedId || !props.stats) && player.loadedId !== song.id) play(song);
   };
 
   const showShares = Boolean(pickedId && stats.total);
-  const share = (id: string) => (showShares ? (stats.counts[id] ?? 0) / stats.total : null);
-  const sameChoice = picked ? share(picked.id) : null;
   const progress = `Odkryte: ${shownCount} z ${songs.length}.`;
   const intro = introPaused ? "Pauza. Naciśnij spację, żeby zacząć." : "Za chwilę pierwsza piosenka.";
   const status = curate
@@ -182,11 +212,7 @@ export function Game(props: Props) {
         curate.selected.size === curate.target ? " Cel osiągnięty." : ` Cel: ${curate.target}.`
       }${curate.saveError ? " Nie zapisano zmian." : ""}`
     : picked
-      ? `Uratowane: ${picked.artist}, „${picked.title}”.${
-          sameChoice !== null
-            ? ` Głosy graczy: ${formatShare(sameChoice)} (${stats.counts[picked.id] ?? 0} z ${stats.total}).`
-            : " Brak danych o głosach graczy."
-        }`
+      ? <PickStatus picked={picked} winner={winner} stats={stats} />
       : shownCount === 0
         ? intro
         : revealing
@@ -202,7 +228,14 @@ export function Game(props: Props) {
   const secondSide = burst.findIndex((i) => i >= half);
 
   return (
-    <div className="page game" data-chat={Boolean(chat)} data-backward={year < (previousYear ?? year)}>
+    <div
+      className="page game"
+      data-chat={Boolean(chat)}
+      data-backward={year < (previousYear ?? year)}
+      onClickCapture={() => {
+        pendingWinner.current = false;
+      }}
+    >
       <header className="topbar">
         <button type="button" className="btn btn-text" onClick={onExit}>
           Menu
@@ -235,7 +268,7 @@ export function Game(props: Props) {
         <div className="year-head">
           <YearCounter year={year} previous={previousYear} />
           <div className="head-text">
-            <p className="status" aria-live="polite">
+            <p className="status" data-saved={Boolean(picked)} aria-live="polite">
               {status}
             </p>
           </div>
@@ -395,7 +428,11 @@ export function Game(props: Props) {
                         current={revealing && i === focusIndex}
                         focused={focus?.id === song.id}
                         playing={player.playingId === song.id}
-                        share={share(song.id)}
+                        result={
+                          showShares
+                            ? { count: stats.counts[song.id] ?? 0, total: stats.total, winner: song.id === winnerId }
+                            : undefined
+                        }
                         state={
                           curate
                             ? curate.selected.has(song.id)

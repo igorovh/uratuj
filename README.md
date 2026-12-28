@@ -16,7 +16,7 @@ Polska wersja [Save One Game](https://saveonegame.com) (autor oryginału: kushlo
 
 1. Wybierz, ile piosenek ma mieć każdy rok: 5, 10, 15 albo 20. Potem kliknij „Zaczynamy” albo wybierz rok.
 2. Pierwsza piosenka odsłania się sama. Ty decydujesz, kiedy przełączyć na kolejną. Kliknij przycisk „Następna piosenka” lub dowolną pozycję na liście. „Pokaż wszystkie” odsłania cały rok.
-3. Kliknij „Uratuj tę piosenkę”. Zobaczysz, jaki procent graczy wybrał każdą piosenkę z tego roku.
+3. Kliknij „Uratuj tę piosenkę”. Na małych okładkach zobaczysz wyniki graczy. Zagra zwycięzca głosowania, a na kasecie zostanie Twój wybór. Przy remisie gra nie zmieni piosenki.
 4. Przejdź do następnego roku. Wybór możesz zmienić: wróć do roku i uratuj inną.
 5. Na końcu dostajesz „Moją kasetę”: wszystkie uratowane piosenki w jednym miejscu. Udostępnij ją linkiem.
 

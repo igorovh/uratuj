@@ -16,8 +16,8 @@ type Props = {
   current: boolean;
   focused: boolean;
   playing: boolean;
-  /** Null before the pick or when player stats are unavailable. */
-  share: number | null;
+  /** Shown on the thumbnail after the player saves a pick. */
+  result?: { count: number; total: number; winner: boolean };
   state: "open" | "saved" | "lost";
   /** Working mode: label for the saved tag, and a multi-select button next to the row. */
   savedTag?: string;
@@ -33,7 +33,7 @@ function ShareBar({ share }: { share: number }) {
 }
 
 export function SongRow(props: Props) {
-  const { song, number, style, shown, bigArt, current, focused, playing, share, state, savedTag, onToggle, votes, onPlay, onReveal } = props;
+  const { song, number, style, shown, bigArt, current, focused, playing, result, state, savedTag, onToggle, votes, onPlay, onReveal } = props;
   if (!shown) {
     return (
       <li className="row row-hidden" style={style}>
@@ -56,7 +56,9 @@ export function SongRow(props: Props) {
   }
 
   const tag = state === "saved" ? savedTag ?? "uratowana" : null;
-  const resultsId = share !== null || votes ? `song-results-${number}` : undefined;
+  const resultId = result ? `song-players-${number}` : undefined;
+  const chatId = votes ? `song-chat-${number}` : undefined;
+  const label = result && `${result.winner ? "Wybór graczy" : "Gracze"}: ${result.count} z ${result.total}`;
   const chatCount = votes && votesLabel(votes.count);
   const action = playing ? "Zatrzymaj piosenkę" : "Posłuchaj piosenki";
   return (
@@ -67,7 +69,7 @@ export function SongRow(props: Props) {
       data-current={current}
       data-focused={focused}
       data-curate={Boolean(onToggle)}
-      data-compare={Boolean(votes) && share !== null}
+      data-winner={result?.winner}
       data-lead={votes?.lead}
     >
       <button
@@ -76,15 +78,21 @@ export function SongRow(props: Props) {
         onClick={onPlay}
         aria-pressed={playing}
         aria-label={`${action} nr ${number}: ${song.artist}, ${song.title}${tag ? `, ${tag}` : ""}`}
-        aria-describedby={resultsId}
+        aria-describedby={[resultId, chatId].filter(Boolean).join(" ") || undefined}
       >
         <span className="row-num num" aria-hidden="true">
           {number}
         </span>
-        <span className="row-thumb" aria-hidden="true">
+        <span className="row-thumb">
           {song.art && <img src={song.art.replace("600x600", bigArt ? "240x240" : "120x120")} alt="" width={120} height={120} />}
-          {playing && (
-            <svg viewBox="0 0 24 24">
+          {result ? (
+            <span className="row-share num" id={resultId} title={label}>
+              <span className="visually-hidden">{label}, </span>
+              <strong>{formatShare(result.count / result.total)}</strong>
+              <ShareBar share={result.count / result.total} />
+            </span>
+          ) : playing && (
+            <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M7 5h4v14H7zM13 5h4v14h-4z" />
             </svg>
           )}
@@ -96,27 +104,16 @@ export function SongRow(props: Props) {
             {tag && <span className="tag">{tag}</span>}
           </span>
         </span>
-        {resultsId && (
-          <span className="row-results num" id={resultsId}>
-            {share !== null && (
-              <span className="row-share">
-                <span>Gracze</span>
-                <strong>{formatShare(share)}</strong>
-                <ShareBar share={share} />
-              </span>
-            )}
-            {votes && (
-              <span className="row-votes" title={`Czat: ${chatCount}`}>
-                <span>
-                  Czat{votes.share !== null && <span aria-hidden="true">: {votes.count}</span>}
-                </span>
-                {votes.share !== null && <strong>{formatShare(votes.share)}</strong>}
-                <span className={votes.share === null ? "row-no-votes" : "visually-hidden"}>
-                  {chatCount}{votes.lead ? ", prowadzi" : ""}
-                </span>
-                {votes.share !== null && <ShareBar share={votes.share} />}
-              </span>
-            )}
+        {votes && (
+          <span className="row-votes num" id={chatId} title={`Czat: ${chatCount}`}>
+            <span>
+              Czat{votes.share !== null && <span aria-hidden="true">: {votes.count}</span>}
+            </span>
+            {votes.share !== null && <strong>{formatShare(votes.share)}</strong>}
+            <span className={votes.share === null ? "row-no-votes" : "visually-hidden"}>
+              {chatCount}{votes.lead ? ", prowadzi" : ""}
+            </span>
+            {votes.share !== null && <ShareBar share={votes.share} />}
           </span>
         )}
       </button>

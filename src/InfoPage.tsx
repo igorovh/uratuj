@@ -180,8 +180,10 @@ function About() {
 
       <h2>Statystyki</h2>
       <p>
-        Gdy coś uratujesz, zobaczysz, jaki procent graczy wybrał każdą piosenkę z tego roku. Liczymy jeden głos na
-        przeglądarkę na rok. Jeśli zmienisz zdanie, Twój głos przechodzi na nową piosenkę.
+        Po zapisaniu wyboru na małych okładkach zobaczysz, jaki procent graczy wybrał każdą piosenkę.
+        Usłyszysz utwór z największą liczbą głosów. Przy remisie zostajemy przy Twoim wyborze.
+        Na kasecie zapisujemy Twoją piosenkę. Jeśli zmienisz zdanie, Twój głos przechodzi na nową piosenkę.
+        Liczymy jeden głos na przeglądarkę na rok.
       </p>
       <p>
         W krótszej wersji procenty liczymy z głosów osób, które wybierały z tej samej albo dłuższej listy. Głosy z krótszej

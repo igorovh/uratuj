@@ -15,6 +15,13 @@ export function formatShare(share: number) {
   return `${percent}%`;
 }
 
+/** Old songs can still have votes. Only a clear winner on this list gets played. */
+export function winningSong(songIds: string[], counts: YearStats["counts"]) {
+  const max = Math.max(0, ...songIds.map((id) => counts[id] ?? 0));
+  const leaders = songIds.filter((id) => counts[id] === max);
+  return max > 0 && leaders.length === 1 ? leaders[0] : null;
+}
+
 /** A vote as remembered in the browser: the bare song ID in the full version, "id@5" in a shorter one. */
 export const voteKey = (songId: string, size: Size = FULL_SIZE) => (size === FULL_SIZE ? songId : `${songId}@${size}`);
 

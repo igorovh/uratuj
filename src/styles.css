@@ -842,6 +842,10 @@ h3 {
   align-content: center;
 }
 
+.game .status[data-saved="true"] {
+  max-width: none;
+}
+
 .spotlight {
   grid-area: spot;
   display: grid;
@@ -1418,10 +1422,6 @@ h3 {
   padding-block: var(--space-xs);
 }
 
-.game[data-chat="true"] .status {
-  max-width: 60ch;
-}
-
 .year-sheet:has(> .chat-bar) .spot-actions {
   padding-top: var(--space-2xs);
 }
@@ -1618,47 +1618,46 @@ h3 {
   color: var(--color-muted);
 }
 
-.row-results {
-  display: flex;
-  gap: var(--space-xs);
-  text-align: center;
-  white-space: nowrap;
+.row-share {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr clamp(3px, calc(var(--thumb) * 0.06), 6px);
+  background: rgb(9 9 12 / 66%);
+  color: white;
+  font-size: clamp(0.875rem, calc(var(--thumb) * 0.4), var(--text-3xl));
+  font-variation-settings: "wdth" 82, "opsz" 24;
 }
 
-.row-share,
+.row-share strong {
+  place-self: center;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 1px 3px #000;
+}
+
+.row[data-winner="true"] .row-share {
+  color: #a4ffcd;
+  background: rgb(0 43 23 / 82%);
+  outline: 2px solid var(--color-accent);
+}
+
 .row-votes {
   display: grid;
   grid-template-rows: auto 1fr 3px;
-  min-width: max(3.5rem, 10cqi);
+  min-width: max(3.75rem, 12cqi);
   gap: var(--space-3xs);
   font-size: clamp(var(--text-xs), 2cqi, var(--text-sm));
+  text-align: center;
+  white-space: nowrap;
   line-height: 1;
   color: var(--color-ink-2);
 }
 
-.row-results > :only-child {
-  min-width: max(4.5rem, 14cqi);
-}
-
-.row-share + .row-votes {
-  padding-left: var(--space-xs);
-  border-left: var(--rule-hair) solid var(--color-rule);
-  box-sizing: content-box;
-  color: var(--color-muted);
-}
-
-.row-share strong,
 .row-votes strong {
   align-self: center;
-  font-size: clamp(var(--text-lg), 3.5cqi, var(--text-2xl));
-  font-weight: 800;
-  color: var(--color-ink);
-}
-
-.row-share + .row-votes strong {
   font-size: clamp(var(--text-md), 3cqi, var(--text-xl));
   font-weight: 600;
-  color: var(--color-ink-2);
 }
 
 .row-no-votes {
@@ -1685,6 +1684,14 @@ h3 {
   transition: transform var(--dur-short) var(--ease-out);
 }
 
+.row-share .row-bar {
+  background: rgb(255 255 255 / 28%);
+}
+
+.row-share .row-bar::before {
+  background: currentColor;
+}
+
 .row-votes .row-bar::before {
   background: var(--color-muted);
 }
@@ -1705,49 +1712,6 @@ h3 {
     grid-template-columns: 1.5rem var(--thumb) minmax(0, 1fr) auto;
     column-gap: 2cqi;
     padding-right: var(--space-2xs);
-  }
-
-  .row-results {
-    gap: var(--space-2xs);
-  }
-
-  .row-share + .row-votes {
-    padding-left: var(--space-2xs);
-  }
-}
-
-/* On phones, put the comparison below the title so both names stay readable. */
-@media (max-width: 29rem) {
-  .row[data-compare="true"] .row-btn {
-    row-gap: 6px;
-    padding-block: var(--space-xs);
-  }
-
-  .row[data-compare="true"] .row-text {
-    grid-column: 3 / -1;
-  }
-
-  .row[data-compare="true"] .row-results {
-    display: grid;
-    grid-column: 2 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-xs);
-    text-align: left;
-  }
-
-  .row[data-compare="true"] .row-results > span {
-    grid-template-columns: auto 1fr;
-    grid-template-rows: auto 3px;
-    align-items: center;
-  }
-
-  .row[data-compare="true"] :is(strong, .row-no-votes) {
-    justify-self: end;
-  }
-
-  .row[data-compare="true"] .row-bar {
-    grid-column: 1 / -1;
-    align-self: stretch;
   }
 }
 

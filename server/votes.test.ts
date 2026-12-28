@@ -1,7 +1,7 @@
 import { Database } from "bun:sqlite";
 import { beforeEach, expect, test } from "bun:test";
 import { FULL_SIZE, type Size, songsFor } from "../src/data";
-import { type Stats, type StatsResponse, formatShare, fromResponse, voteKey, withUnsent, yearStats } from "../src/voteStats";
+import { type Stats, type StatsResponse, formatShare, fromResponse, voteKey, winningSong, withUnsent, yearStats } from "../src/voteStats";
 import { flushVotes, openVotes, queueVotes, rebuildStats, statsResponse } from "./votes";
 
 const YEAR = 1980;
@@ -27,6 +27,15 @@ const shares = async (ids: string[], size: Size) => yearStats(fromResponse(await
 
 test("rounded shares distinguish a single vote from no votes and unanimity", () => {
   expect([0, 1 / 1000, 2 / 3, 999 / 1000, 1].map(formatShare)).toEqual(["0%", "<1%", "67%", ">99%", "100%"]);
+});
+
+test("only a clear winner on the current list can take over playback", () => {
+  const counts = { [top5[0]]: 502, [top5[1]]: 501, [outside]: 2000 };
+  expect(winningSong(top5, counts)).toBe(top5[0]);
+  expect(winningSong(top5, {})).toBeNull();
+  const tied = withUnsent({ 20: { [YEAR]: counts } }, { [YEAR]: voteKey(top5[1], 5) }, {});
+  expect(winningSong(top5, yearStats(tied, YEAR, top5, 5).counts)).toBeNull();
+  expect(winningSong(top5, { ...counts, [top5[1]]: 502, [top5[4]]: 503 })).toBe(top5[4]);
 });
 
 test("a vote counts in its own version and in shorter ones, never in longer ones", async () => {

@@ -1,0 +1,201 @@
+/* The counter rolls only the digits that changed. The previous digit sits one turn behind. */
+.game {
+  --direction: 1;
+}
+
+.game[data-backward="true"] {
+  --direction: -1;
+}
+
+.year {
+  display: flex;
+  flex: none;
+  overflow: clip;
+}
+
+.year [data-roll="true"] {
+  position: relative;
+  animation: year-roll 540ms cubic-bezier(0.22, 0.72, 0.16, 1) backwards;
+}
+
+.year [data-roll="true"]::before {
+  content: attr(data-from);
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(-100% * var(--direction)));
+}
+
+.year span:nth-child(2) { animation-delay: 45ms; }
+.year span:nth-child(3) { animation-delay: 90ms; }
+.year span:nth-child(4) { animation-delay: 135ms; }
+
+@keyframes year-roll {
+  from { transform: translateY(calc(100% * var(--direction))); }
+  72% { transform: translateY(calc(-5% * var(--direction))); }
+}
+
+.tick[aria-current="page"]::before {
+  transform-origin: bottom;
+  animation: needle 520ms var(--ease-out) backwards;
+}
+
+.tick[aria-current="page"] .tick-label {
+  animation: rise var(--dur-short) var(--ease-out) 180ms backwards;
+}
+
+@keyframes needle {
+  from { transform: translateX(calc((100% + var(--tick-gap)) * var(--jump))) scaleY(0.5); }
+  65% { transform: translateX(0) scaleY(0.8); }
+}
+
+/* The record occupies the existing intro, before the first track is revealed. */
+.spot-waiting {
+  animation: drop-record 650ms var(--ease-out) backwards;
+}
+
+.spot-waiting .record-label {
+  animation: cue-record 880ms var(--ease-out) backwards;
+}
+
+@keyframes drop-record {
+  from {
+    opacity: 0;
+    transform: translateX(calc(24% * var(--direction))) scale(0.86);
+  }
+}
+
+@keyframes cue-record {
+  from { transform: rotate(calc(-160deg * var(--direction))); }
+}
+
+/* Animate the artwork, never the player slot or the buttons' hit areas. */
+.spot-cover img,
+.duel-card .duel-art img,
+.duel-champion-art img,
+.tape-card-covers li {
+  animation: sleeve var(--dur-long) var(--ease-out) backwards;
+}
+
+.duel-card:first-child { --direction: -1; }
+.duel-card:last-child .duel-art img { animation-delay: 65ms; }
+.duel-champion-art img { animation-duration: 640ms; }
+.tape-card-covers li { animation-delay: calc(var(--n) * 55ms); }
+
+@keyframes sleeve {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateX(calc(14% * var(--direction, 1))) rotateY(calc(36deg * var(--direction, 1))) rotate(4deg) scale(0.92);
+  }
+  72% { transform: perspective(900px) rotateY(-2deg) rotate(-0.7deg); }
+}
+
+.spot-title,
+.spot-artist,
+.year-head .status,
+.summary-head,
+.duel-intro-text,
+.duel-champion-text,
+.duel-card .duel-title,
+.confirm[open],
+.year-picker,
+.decade {
+  animation: rise 340ms var(--ease-out) backwards;
+}
+
+.spot-artist { animation-delay: 55ms; }
+.decade { animation-delay: 90ms; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* A diagonal wave across the two sides of the list, in track order on phones. */
+.tracklist .row {
+  --enter: calc(var(--step) * 38ms);
+}
+
+@media (max-width: 64rem) {
+  .tracklist .row {
+    --enter: calc(var(--index) * 23ms);
+  }
+}
+
+.row-mock {
+  transform-origin: left;
+  animation: cue-track 300ms var(--ease-out) var(--enter) backwards;
+}
+
+@keyframes cue-track {
+  from { opacity: 0; transform: scaleX(0.35); }
+}
+
+.row:not(.row-hidden) .row-thumb,
+.duel-mosaic li {
+  transform-origin: left center;
+  animation: flip-cover var(--dur-long) var(--ease-out) var(--enter, 0ms) backwards;
+}
+
+.duel-mosaic li {
+  --enter: calc(var(--i) * 13ms);
+}
+
+@keyframes flip-cover {
+  from { opacity: 0; transform: perspective(320px) rotateY(-86deg); }
+  68% { transform: perspective(320px) rotateY(9deg); }
+}
+
+.row:not(.row-hidden) .row-text {
+  animation: track-in 360ms var(--ease-out) calc(var(--enter) + 35ms) backwards;
+}
+
+@keyframes track-in {
+  from { opacity: 0; transform: translateX(var(--space-sm)); }
+}
+
+.row .tag {
+  animation: stamp 380ms var(--ease-out) backwards;
+}
+
+@keyframes stamp {
+  from { opacity: 0; transform: rotate(-12deg) scale(1.42); }
+  46% { opacity: 1; transform: rotate(2deg) scale(0.92); }
+}
+
+.row[data-state="saved"] .row-thumb {
+  position: relative;
+}
+
+.row[data-state="saved"] .row-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-accent);
+  pointer-events: none;
+  opacity: 0;
+  animation: press 520ms var(--ease-out) 100ms;
+}
+
+@keyframes press {
+  from { opacity: 1; }
+  to { transform: scale(1.35); }
+}
+
+.spot-text[data-saved="true"] .spot-title {
+  position: relative;
+}
+
+.spot-text[data-saved="true"] .spot-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  opacity: 0;
+  pointer-events: none;
+  animation: mark-track 640ms var(--ease-in-out);
+}
+
+@keyframes mark-track {
+  from { opacity: 0.3; transform: translateX(-100%); }
+  50% { opacity: 0.22; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(100%); }
+}

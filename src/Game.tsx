@@ -1,5 +1,4 @@
-import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Picks, Settings } from "./App";
 import { type Player, canPlay } from "./audio";
 import { type Song, YEARS, findSong, songsFor } from "./data";
@@ -18,17 +17,22 @@ import { ChatBar } from "./ChatBar";
 const INTRO_MS = 1100;
 // Songs without a preview, or a preview the browser refused to autoplay, still move on.
 const NO_AUDIO_MS = 6000;
-const CASCADE_MS = 40;
 const SOURCES = [
   { source: "youtube", label: "YouTube", icon: siYoutube },
   { source: "apple", label: "Apple Music", icon: siApplemusic },
 ] as const;
 
-// Swaps the year inside a view transition; the page turn itself lives in styles.css.
-function turnPage(direction: "next" | "prev", go: () => void) {
-  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return go();
-  document.documentElement.dataset.turn = direction;
-  document.startViewTransition(() => flushSync(go));
+function YearCounter({ year, previous }: { year: number; previous?: number }) {
+  const from = previous?.toString();
+  return (
+    <h1 className="year" aria-label={String(year)}>
+      {String(year).split("").map((digit, i) => (
+        <span key={i} aria-hidden="true" data-from={from?.[i]} data-roll={digit !== from?.[i]}>
+          {digit}
+        </span>
+      ))}
+    </h1>
+  );
 }
 
 // "z N osób" takes the genitive: "osoby" for 1, "osób" for every other count.
@@ -43,6 +47,7 @@ export type CurateMode = {
 
 type Props = {
   year: number;
+  previousYear?: number;
   picks: Picks;
   stats?: Stats | null;
   settings: Settings;
@@ -52,8 +57,6 @@ type Props = {
   chat: ChatSession | null;
   curate?: CurateMode;
   onPick: (id: string) => void;
-  onPrev?: () => void;
-  onNext: () => void;
   onJump: (year: number) => void;
   onSummary: () => void;
   onExit: () => void;
@@ -62,13 +65,16 @@ type Props = {
 type Target = number | "summary";
 
 export function Game(props: Props) {
-  const { year, picks, settings, theme, setSettings, player, chat, curate, onPick, onExit } = props;
-  const go = (target: Target) =>
-    target === "summary"
-      ? curate
-        ? props.onExit()
-        : turnPage("next", props.onSummary)
-      : turnPage(target < year ? "prev" : "next", () => props.onJump(target));
+  const { year, previousYear, picks, settings, theme, setSettings, player, chat, curate, onPick, onExit } = props;
+  const go = (target: Target) => {
+    if (target !== "summary") return props.onJump(target);
+    if (curate) return onExit();
+    props.onSummary();
+  };
+  // The timeline can be several screens below the year on phones.
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [year]);
   const pickedId = curate ? undefined : picks[year];
   // A song saved in a longer version stays listed for the whole visit, even after switching to another one.
   const [savedBefore] = useState(pickedId);
@@ -87,8 +93,8 @@ export function Game(props: Props) {
   );
   // Song the automatic reveal is on; -1 during the year intro.
   const [current, setCurrent] = useState(-1);
-  // Songs uncovered together (fast mode, "show all", save) enter in this order.
-  const [burst, setBurst] = useState<number[]>([]);
+  // Stagger only songs revealed together. A single tap should always respond immediately.
+  const [burst, setBurst] = useState(() => revealed.flatMap((shown, i) => (shown ? [i] : [])));
   const [paused, setPaused] = useState(false);
   const [focusId, setFocusId] = useState<string | null>(null);
   // Where the player tried to go without saving a song; asks before leaving the year.
@@ -177,7 +183,7 @@ export function Game(props: Props) {
   }, [current, revealing, paused, songs]);
 
   const finishReveal = () => {
-    setBurst(revealed.flatMap((v, i) => (v ? [] : [i])));
+    if (revealing) setBurst(revealed.flatMap((shown, i) => (shown ? [] : [i])));
     setRevealed(allShown());
     setPaused(false);
   };
@@ -279,9 +285,10 @@ export function Game(props: Props) {
   const rowSize = songs.length <= 6 ? "huge" : songs.length <= 11 ? "large" : songs.length <= 16 ? "medium" : undefined;
   const half = rowSize === "huge" ? songs.length : Math.ceil(songs.length / 2);
   const sides = [songs.slice(0, half), songs.slice(half)].filter((side) => side.length > 0);
+  const secondSide = burst.findIndex((i) => i >= half);
 
   return (
-    <div className="page game" data-chat={Boolean(chat)}>
+    <div className="page game" data-chat={Boolean(chat)} data-backward={year < (previousYear ?? year)}>
       <header className="topbar">
         <button type="button" className="btn btn-text" onClick={onExit}>
           Menu
@@ -312,7 +319,7 @@ export function Game(props: Props) {
 
       <main className="year-sheet">
         <div className="year-head">
-          <h1 className="year">{year}</h1>
+          <YearCounter year={year} previous={previousYear} />
           <div className="head-text">
             <p className="status" aria-live="polite">
               {status}
@@ -337,7 +344,7 @@ export function Game(props: Props) {
                   disabled={!canPlay(focus)}
                 >
                   {focus.art ? (
-                    <img src={focus.art} alt="" width={600} height={600} fetchPriority="high" />
+                    <img key={focus.id} src={focus.art} alt="" width={600} height={600} fetchPriority="high" />
                   ) : (
                     <span className="spot-fallback">{focus.artist}</span>
                   )}
@@ -348,7 +355,7 @@ export function Game(props: Props) {
                   </span>
                 </button>
               )}
-              <div className="spot-text">
+              <div className="spot-text" key={focus.id} data-saved={focus.id === pickedId}>
                 <h2 className="spot-title">{focus.title}</h2>
                 <p className="spot-artist">{focus.artist}</p>
               </div>
@@ -430,7 +437,13 @@ export function Game(props: Props) {
             </>
           ) : (
             <div className="spot-cover spot-waiting">
-              <span>Piosenka 1 z {songs.length}</span>
+              <div className="record-disc" aria-hidden="true" />
+              <div className="record-sheen" aria-hidden="true" />
+              <span className="record-label">
+                <span>Piosenka</span>
+                <span className="record-hole" />
+                <strong className="num">1 z {songs.length}</strong>
+              </span>
             </div>
           )}
         </section>
@@ -444,12 +457,17 @@ export function Game(props: Props) {
                 <ol className="rows" start={s * half + 1}>
                   {side.map((song, j) => {
                     const i = s * half + j;
+                    const order = burst.indexOf(i);
+                    const step = s && secondSide > 0 ? order - secondSide + 1.5 : order;
                     return (
                       <SongRow
                         key={song.id}
                         song={song}
                         number={i + 1}
-                        style={{ "--enter": `${Math.max(0, burst.indexOf(i)) * CASCADE_MS}ms` } as CSSProperties}
+                        style={{
+                          "--step": revealed[i] ? Math.max(0, step) : j + s * 1.5,
+                          "--index": revealed[i] ? Math.max(0, order) : i,
+                        } as CSSProperties}
                         shown={revealed[i]}
                         bigArt={Boolean(rowSize)}
                         current={revealing && i === current}
@@ -572,7 +590,7 @@ export function Game(props: Props) {
 
         {chat && <ChatBar chat={chat} round={round} saved={Boolean(pickedId)} />}
 
-        <nav className="timeline" aria-label="Lata">
+        <nav className="timeline" aria-label="Lata" style={{ "--jump": (previousYear ?? year) - year } as CSSProperties}>
           <ol>
             {YEARS.map((y) => (
               <li key={y}>

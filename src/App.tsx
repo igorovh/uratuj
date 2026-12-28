@@ -26,7 +26,12 @@ export type Settings = {
   size?: Size;
 };
 
-type Screen = { name: "menu" } | { name: "game"; year: number } | { name: "summary" } | { name: "duel-intro" } | { name: "duel" };
+type Screen =
+  | { name: "menu" }
+  | { name: "game"; year: number; previousYear?: number }
+  | { name: "summary" }
+  | { name: "duel-intro" }
+  | { name: "duel" };
 
 const INFO_ROUTES: Record<string, InfoTopic> = {
   "#/prywatnosc": "privacy",
@@ -135,13 +140,11 @@ export function App() {
   }
 
   if (screen.name === "game") {
-    const index = YEARS.indexOf(screen.year);
-    const nextScreen: Screen =
-      index < YEARS.length - 1 ? { name: "game", year: YEARS[index + 1] } : { name: "summary" };
     return (
       <Game
         key={screen.year}
         year={screen.year}
+        previousYear={screen.previousYear}
         picks={picks}
         stats={stats}
         settings={settings}
@@ -155,9 +158,7 @@ export function App() {
           setPicks((p) => ({ ...p, [screen.year]: id }));
           setSizes((s) => ({ ...s, [screen.year]: settings.size ?? FULL_SIZE }));
         }}
-        onPrev={index > 0 ? () => goTo({ name: "game", year: YEARS[index - 1] }) : undefined}
-        onNext={() => goTo(nextScreen)}
-        onJump={(year) => goTo({ name: "game", year })}
+        onJump={(year) => goTo({ name: "game", year, previousYear: screen.year })}
         // Finishing the last year offers the duel before the tape.
         onSummary={() => {
           const offer = tape.length >= 2 && !duelOffered;

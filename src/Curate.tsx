@@ -17,6 +17,7 @@ type Props = {
 // Working mode of the game: the normal year view, but every song can be marked for the shortened list.
 export function Curate({ settings, theme, setSettings, player, onExit }: Props) {
   const [loaded, setLoaded] = useState(false);
+  const [previousYear, setPreviousYear] = useState<number>();
   const [year, setYear] = useState<number | null>(() => {
     const stored = Number(localStorage.getItem("uratuj.curate.year"));
     return YEARS.includes(stored) ? stored : null;
@@ -104,6 +105,7 @@ export function Curate({ settings, theme, setSettings, player, onExit }: Props) 
 
   const jump = (next: number) => {
     player.stop();
+    setPreviousYear(year ?? undefined);
     setYear(next);
     localStorage.setItem("uratuj.curate.year", String(next));
   };
@@ -124,11 +126,11 @@ export function Curate({ settings, theme, setSettings, player, onExit }: Props) 
     );
   }
 
-  const index = YEARS.indexOf(year);
   return (
     <Game
       key={year}
       year={year}
+      previousYear={previousYear}
       picks={markers}
       settings={settings}
       theme={theme}
@@ -137,8 +139,6 @@ export function Curate({ settings, theme, setSettings, player, onExit }: Props) 
       chat={null}
       curate={{ selected: new Set(picks[year] ?? []), target, saveError, onToggle: toggle }}
       onPick={() => {}}
-      onPrev={index > 0 ? () => jump(YEARS[index - 1]) : undefined}
-      onNext={() => jump(index < YEARS.length - 1 ? YEARS[index + 1] : year)}
       onJump={jump}
       onSummary={onExit}
       onExit={onExit}

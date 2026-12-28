@@ -14,8 +14,7 @@ export type Player = {
   source: "apple" | "youtube" | null;
   element: Media;
   video: YouTubeClip;
-  /** `clip` stops a YouTube song 30 s after its start, as the timed reveal needs; Apple previews are 30 s anyway. */
-  play: (song: Song, clip?: boolean) => void;
+  play: (song: Song) => void;
   toggle: (song: Song) => void;
   pause: () => void;
   resume: () => void;
@@ -27,7 +26,7 @@ export type Player = {
 
 export const canPlay = (song: Song) => Boolean(song.youtube || song.preview);
 
-const FORWARDED = ["timeupdate", "durationchange", "loadedmetadata", "seeked", "emptied", "ended", "play", "pause", "userplay", "userpause"];
+const FORWARDED = ["timeupdate", "durationchange", "loadedmetadata", "seeked", "emptied", "ended", "play", "pause"];
 
 // Re-emits the events of whichever source is active, so listeners don't care where the sound comes from.
 class Output extends EventTarget implements Media {
@@ -82,20 +81,28 @@ export function usePlayer(volume: number, source: "youtube" | "apple"): Player {
   const out = output.current;
 
   const playApple = useCallback(
-    (song: Song) => {
+    (song: Song, resume = false) => {
       const el = out.audio;
       out.use(el);
       setSource("apple");
       if (el.src !== song.preview) el.src = song.preview!;
-      el.currentTime = 0;
-      // Rejected when the browser blocks autoplay; the card still shows, the user can press play.
-      el.play().catch(() => setPlayingId(null));
+      else if (el.error) el.load();
+      if (!resume || el.ended) el.currentTime = 0;
+      el.play().catch(() => {
+        // Switching songs or sources can reject an earlier play request.
+        if (out.active === el && el.paused && current.current?.id === song.id) setPlayingId(null);
+      });
     },
     [out],
   );
 
   useEffect(() => {
     const onEnd = () => setPlayingId(null);
+    const onAudioError = () => {
+      if (out.active !== out.audio) return;
+      out.audio.pause();
+      setPlayingId(null);
+    };
     // Pausing or playing in YouTube's own controls updates the buttons too.
     const onPause = () => {
       if (out.active === out.video) setPlayingId(null);
@@ -106,21 +113,20 @@ export function usePlayer(volume: number, source: "youtube" | "apple"): Player {
     // A removed, blocked or region-locked video plays the Apple preview instead.
     const onVideoError = () => {
       const song = current.current;
-      if (song?.preview) {
+      if (out.active !== out.video || !song) return;
+      if (song.preview) {
         setPlayingId(song.id);
         playApple(song);
-      } else {
-        // Nothing to fall back on: end the song so the reveal moves on instead of waiting.
-        setPlayingId(null);
-        out.dispatchEvent(new Event("ended"));
-      }
+      } else setPlayingId(null);
     };
     out.addEventListener("ended", onEnd);
+    out.audio.addEventListener("error", onAudioError);
     out.video.addEventListener("pause", onPause);
     out.video.addEventListener("play", onPlay);
     out.video.addEventListener("error", onVideoError);
     return () => {
       out.removeEventListener("ended", onEnd);
+      out.audio.removeEventListener("error", onAudioError);
       out.video.removeEventListener("pause", onPause);
       out.video.removeEventListener("play", onPlay);
       out.video.removeEventListener("error", onVideoError);
@@ -144,7 +150,7 @@ export function usePlayer(volume: number, source: "youtube" | "apple"): Player {
   }, [out]);
 
   const play = useCallback(
-    (song: Song, clip = false) => {
+    (song: Song) => {
       if (!canPlay(song)) return stop();
       current.current = song;
       setLoadedId(song.id);
@@ -152,7 +158,7 @@ export function usePlayer(volume: number, source: "youtube" | "apple"): Player {
       if (song.youtube && !(preferred.current === "apple" && song.preview)) {
         out.use(out.video);
         setSource("youtube");
-        out.video.load(song.youtube, clip);
+        out.video.load(song.youtube);
         out.video.play();
       } else playApple(song);
     },
@@ -169,8 +175,8 @@ export function usePlayer(volume: number, source: "youtube" | "apple"): Player {
     if (!song) return;
     setPlayingId(song.id);
     if (out.active === out.video) out.video.play();
-    else out.audio.play().catch(() => setPlayingId(null));
-  }, [out]);
+    else playApple(song, true);
+  }, [out, playApple]);
 
   const toggle = useCallback(
     (song: Song) => {

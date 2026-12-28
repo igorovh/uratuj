@@ -173,8 +173,9 @@ function About() {
         przepada. Na starcie możesz skrócić listę do 5, 10 albo 15 piosenek. Wybór możesz zmienić: wróć do roku i uratuj inną.
       </p>
       <p>
-        Piosenki odsłaniają się po kolei. Możesz je zatrzymać, przejść do następnej albo kliknąć dowolną, także
-        nieodkrytą. Szybki tryb pokazuje wszystkie od razu.
+        Pierwsza piosenka odsłania się sama. Gdy nagranie się skończy, gra czeka na Twój wybór. W każdej chwili możesz
+        użyć przycisków odtwarzacza albo kliknąć dowolną piosenkę na liście, nawet zakrytą. W szybkim trybie od razu
+        widzisz wszystkie piosenki.
       </p>
 
       <h2>Statystyki</h2>

@@ -15,14 +15,14 @@ Polska wersja [Save One Game](https://saveonegame.com) (autor oryginału: kushlo
 ## Jak grać
 
 1. Wybierz, ile piosenek ma mieć każdy rok: 5, 10, 15 albo 20. Potem kliknij „Zaczynamy” albo wybierz rok.
-2. Słuchasz 30-sekundowych próbek. Piosenki odsłaniają się po kolei. Możesz kliknąć dowolną od razu albo włączyć szybki tryb, który pokazuje wszystkie naraz.
+2. Pierwsza piosenka odsłania się sama. Ty decydujesz, kiedy przełączyć na kolejną. Kliknij przycisk „Następna piosenka” lub dowolną pozycję na liście. „Pokaż wszystkie” odsłania cały rok.
 3. Kliknij „Uratuj tę piosenkę”. Zobaczysz, jaki procent graczy wybrał każdą piosenkę z tego roku.
 4. Przejdź do następnego roku. Wybór możesz zmienić: wróć do roku i uratuj inną.
 5. Na końcu dostajesz „Moją kasetę”: wszystkie uratowane piosenki w jednym miejscu. Udostępnij ją linkiem.
 
 ## Funkcje
 
-- 20 polskich przebojów na każdy rok od 1980 do 2026, z okładkami. Piosenki grają z YouTube od refrenu, a gdy filmu nie ma, gra 30-sekundowa próbka z Apple Music.
+- 20 polskich przebojów na każdy rok od 1980 do 2026, z okładkami. Na YouTube możesz słuchać do końca nagrania, zwykle od refrenu. Gdy filmu nie ma lub nie działa, gra 30-sekundowa próbka z Apple Music.
 - Krótsze wersje: top 5, 10 albo 15 piosenek z każdego roku według głosów graczy. Działają też w grze z czatem.
 - Anonimowe statystyki: jaki procent graczy uratował daną piosenkę.
 - Oś lat, skok do dowolnego roku i powrót do wcześniejszych wyborów.

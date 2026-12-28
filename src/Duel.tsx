@@ -10,6 +10,7 @@ import { VideoSlot } from "./VideoSlot";
 import { ChatChannel, ChatStatus, votesLabel } from "./ChatBar";
 import type { ChatSession } from "./useChat";
 import { useDuelChat } from "./useDuelChat";
+import { formatShare } from "./voteStats";
 
 type Common = {
   player: Player;
@@ -261,9 +262,9 @@ export function Duel(props: Props) {
                     {votes.numbers[side]}
                   </span>
                   <span className="num">{votesLabel(votes.counts[side])}</span>
-                  <span className="duel-vote-share num">
-                    {votes.total ? Math.round((votes.counts[side] / votes.total) * 100) : 0}%
-                  </span>
+                  {votes.total > 0 && (
+                    <span className="duel-vote-share num">{formatShare(votes.counts[side] / votes.total)}</span>
+                  )}
                   <span
                     className="duel-vote-bar"
                     style={{ "--share": votes.total ? votes.counts[side] / votes.total : 0 } as CSSProperties}

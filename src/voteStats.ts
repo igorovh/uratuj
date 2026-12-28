@@ -8,6 +8,13 @@ export type StatsResponse = { years: Record<number, YearStats>; shorter?: Stats 
 
 type Votes = Record<number, string>;
 
+export function formatShare(share: number) {
+  const percent = Math.round(share * 100);
+  if (percent === 0 && share > 0) return "<1%";
+  if (percent === 100 && share < 1) return ">99%";
+  return `${percent}%`;
+}
+
 /** A vote as remembered in the browser: the bare song ID in the full version, "id@5" in a shorter one. */
 export const voteKey = (songId: string, size: Size = FULL_SIZE) => (size === FULL_SIZE ? songId : `${songId}@${size}`);
 

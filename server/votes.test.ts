@@ -1,7 +1,7 @@
 import { Database } from "bun:sqlite";
 import { beforeEach, expect, test } from "bun:test";
 import { FULL_SIZE, type Size, songsFor } from "../src/data";
-import { type Stats, type StatsResponse, fromResponse, voteKey, withUnsent, yearStats } from "../src/voteStats";
+import { type Stats, type StatsResponse, formatShare, fromResponse, voteKey, withUnsent, yearStats } from "../src/voteStats";
 import { flushVotes, openVotes, queueVotes, rebuildStats, statsResponse } from "./votes";
 
 const YEAR = 1980;
@@ -24,6 +24,10 @@ async function stats() {
 }
 
 const shares = async (ids: string[], size: Size) => yearStats(fromResponse(await stats()), YEAR, ids, size);
+
+test("rounded shares distinguish a single vote from no votes and unanimity", () => {
+  expect([0, 1 / 1000, 2 / 3, 999 / 1000, 1].map(formatShare)).toEqual(["0%", "<1%", "67%", ">99%", "100%"]);
+});
 
 test("a vote counts in its own version and in shorter ones, never in longer ones", async () => {
   vote(1, top5[0], 20);

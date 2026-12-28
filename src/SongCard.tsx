@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { votesLabel } from "./ChatBar";
 import type { Song } from "./data";
+import { formatShare } from "./voteStats";
 
 /** Chat votes for one song in the current round. */
 export type RowVotes = { count: number; share: number | null; lead: boolean };
@@ -26,13 +27,6 @@ type Props = {
   onPlay: () => void;
   onReveal: () => void;
 };
-
-export function formatShare(share: number) {
-  const percent = Math.round(share * 100);
-  if (percent === 0 && share > 0) return "<1%";
-  if (percent === 100 && share < 1) return ">99%";
-  return `${percent}%`;
-}
 
 function ShareBar({ share }: { share: number }) {
   return <span className="row-bar" style={{ "--share": share } as CSSProperties} aria-hidden="true" />;

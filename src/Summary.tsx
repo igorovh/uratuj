@@ -5,7 +5,7 @@ import { YEARS, findSong, songsFor } from "./data";
 import { PlayerBar } from "./PlayerBar";
 import { sharePath } from "./share";
 import { StreamingLinks } from "./Streaming";
-import { type Stats, yearStats } from "./voteStats";
+import { type Stats, formatShare, yearStats } from "./voteStats";
 import type { PickSizes } from "./votes";
 
 type Props = {
@@ -141,7 +141,7 @@ export function Summary(props: Props) {
                         {player.loadedId === song.id && <StreamingLinks song={song} />}
                         {part !== null ? (
                           <span className="tape-share num" title="Tyle osób uratowało tę samą piosenkę">
-                            {Math.round(part * 100)}%
+                            {formatShare(part)}
                           </span>
                         ) : null}
                       </>

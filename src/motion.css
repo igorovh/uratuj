@@ -161,8 +161,12 @@
   46% { opacity: 1; transform: rotate(2deg) scale(0.92); }
 }
 
-.row[data-state="saved"] .row-thumb {
-  position: relative;
+.row-share .row-bar::before {
+  animation: tally var(--dur-long) var(--ease-out) var(--enter) backwards;
+}
+
+@keyframes tally {
+  from { transform: scaleX(0); }
 }
 
 .row[data-state="saved"] .row-thumb::after {

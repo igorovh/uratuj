@@ -73,7 +73,7 @@ export function SongRow(props: Props) {
       data-current={current}
       data-focused={focused}
       data-curate={Boolean(onToggle)}
-      data-chat={Boolean(votes)}
+      data-compare={Boolean(votes) && share !== null}
       data-lead={votes?.lead}
     >
       <button

@@ -1644,6 +1644,7 @@ h3 {
   padding-left: var(--space-xs);
   border-left: var(--rule-hair) solid var(--color-rule);
   box-sizing: content-box;
+  color: var(--color-muted);
 }
 
 .row-share strong,
@@ -1712,6 +1713,41 @@ h3 {
 
   .row-share + .row-votes {
     padding-left: var(--space-2xs);
+  }
+}
+
+/* On phones, put the comparison below the title so both names stay readable. */
+@media (max-width: 29rem) {
+  .row[data-compare="true"] .row-btn {
+    row-gap: 6px;
+    padding-block: var(--space-xs);
+  }
+
+  .row[data-compare="true"] .row-text {
+    grid-column: 3 / -1;
+  }
+
+  .row[data-compare="true"] .row-results {
+    display: grid;
+    grid-column: 2 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-xs);
+    text-align: left;
+  }
+
+  .row[data-compare="true"] .row-results > span {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 3px;
+    align-items: center;
+  }
+
+  .row[data-compare="true"] :is(strong, .row-no-votes) {
+    justify-self: end;
+  }
+
+  .row[data-compare="true"] .row-bar {
+    grid-column: 1 / -1;
+    align-self: stretch;
   }
 }
 

@@ -1,8 +1,5 @@
 // One YouTube player for the whole app, shown where a VideoSlot sits. Songs play from `start` to the end.
 const HOST = "https://www.youtube-nocookie.com";
-// A load that hasn't started gets a play nudge, then one reload; after that the Apple preview takes over.
-const NUDGE_MS = 2000;
-const RETRY_MS = 4000;
 const START_TIMEOUT_MS = 7000;
 const DOCK = { width: 356, height: 200 };
 
@@ -55,12 +52,12 @@ function loadApi() {
 export class YouTubeClip extends EventTarget {
   paused = true;
   video: Video | null = null;
+  issue: "manual" | number | null = null;
   private player: YTPlayer | null = null;
   private creating = false;
   private volume = 100;
   private started = false;
   private startedAt = 0;
-  private nudged = 0;
   private poll = 0;
   private host: HTMLDivElement | null = null;
   private slot: HTMLElement | null = null;
@@ -89,6 +86,7 @@ export class YouTubeClip extends EventTarget {
 
   play() {
     if (!this.video) return;
+    this.issue = null;
     this.paused = false;
     this.startedAt = performance.now();
     this.show();
@@ -97,8 +95,7 @@ export class YouTubeClip extends EventTarget {
       if (this.player.getPlayerState() === ENDED || !this.started) this.reload();
       else this.player.playVideo();
     } else void this.create();
-    this.nudged = 0;
-    this.tick();
+    if (!this.paused) this.tick();
   }
 
   pause() {
@@ -110,6 +107,7 @@ export class YouTubeClip extends EventTarget {
   }
 
   stop() {
+    if (this.issue === "manual") this.player?.pauseVideo();
     this.pause();
     this.video = null;
     this.started = false;
@@ -134,14 +132,17 @@ export class YouTubeClip extends EventTarget {
     this.show();
   }
 
-  /** Gives up on this video: -1 no API, -2 never started, -3 sound blocked, else YouTube's error code. */
+  /** -1 means the script failed, -2 means no player, positive codes come from YouTube. */
   private fail(code: number) {
+    if (!this.video) return;
+    this.issue = code;
     this.pause();
     this.started = false;
     this.dispatchEvent(new CustomEvent("error", { detail: code }));
   }
 
   private resumeFromPlayer() {
+    this.issue = null;
     this.paused = false;
     this.started = true;
     this.emit("play");
@@ -152,6 +153,13 @@ export class YouTubeClip extends EventTarget {
     this.paused = true;
     clearInterval(this.poll);
     this.emit("pause");
+  }
+
+  private waitForPlay() {
+    // A slow frame can still report PLAYING later. Leave it intact for the user's next click.
+    if (!this.video || this.paused) return;
+    this.issue = "manual";
+    this.pausedByPlayer();
   }
 
   private reload() {
@@ -203,9 +211,7 @@ export class YouTubeClip extends EventTarget {
           if (e.data === PAUSED && !this.paused && this.started) this.pausedByPlayer();
           if (e.data === ENDED && !this.paused) this.finish();
         },
-        onAutoplayBlocked: () => {
-          if (this.video && !this.paused) this.fail(-3);
-        },
+        onAutoplayBlocked: () => this.waitForPlay(),
         onError: (e) => this.fail(e.data),
       },
     });
@@ -215,17 +221,9 @@ export class YouTubeClip extends EventTarget {
     clearInterval(this.poll);
     this.poll = window.setInterval(() => {
       if (this.paused) return;
-      if (!this.started && this.player) {
-        const waited = performance.now() - this.startedAt;
-        // Loads sometimes sit on a black frame until someone presses play; do that for the player, then reload once.
-        if (waited > NUDGE_MS && this.nudged === 0) {
-          this.nudged = 1;
-          this.player.playVideo();
-        } else if (waited > RETRY_MS && this.nudged === 1) {
-          this.nudged = 2;
-          this.player.loadVideoById({ videoId: this.video!.id, startSeconds: this.video!.start });
-        } else if (waited > START_TIMEOUT_MS) return this.fail(-2);
-      } else if (!this.started && performance.now() - this.startedAt > START_TIMEOUT_MS) return this.fail(-2);
+      if (!this.started && performance.now() - this.startedAt > START_TIMEOUT_MS) {
+        return this.player ? this.waitForPlay() : this.fail(-2);
+      }
       this.emit("timeupdate");
     }, 200);
   }

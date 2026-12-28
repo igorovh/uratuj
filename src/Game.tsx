@@ -116,6 +116,7 @@ export function Game(props: Props) {
   const focus = songs.find((s) => s.id === focusId) ?? picked ?? (revealing ? undefined : songs[0]);
   const focusPlaying = Boolean(focus) && player.playingId === focus?.id;
   const focusIndex = focus ? songs.indexOf(focus) : -1;
+  const videoIssue = focus?.youtube && player.loadedId === focus.id && settings.source !== "apple" ? player.video.issue : null;
   const { play } = player;
   const playAt = useCallback(
     (i: number) => {
@@ -311,7 +312,13 @@ export function Game(props: Props) {
                 </button>
                 {/* A source the song doesn't have is greyed out; the one that actually plays is marked. */}
                 <div className="source-toggle" role="group" aria-label="Źródło dźwięku">
-                  <span>Źródło</span>
+                  <span className="source-note" role="status">
+                    {videoIssue === "manual" ? (
+                      <button type="button" className="link-btn" onClick={togglePause}>Uruchom YT</button>
+                    ) : videoIssue ? (
+                      videoIssue < 0 ? "Brak łączności z YT" : `Błąd YT: ${videoIssue}`
+                    ) : "Źródło"}
+                  </span>
                   {SOURCES.map(({ source, label, icon }) => {
                     const has = (s: "youtube" | "apple") => (s === "youtube" ? Boolean(focus.youtube) : Boolean(focus.preview));
                     const active = player.loadedId === focus.id ? player.source : null;

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Picks } from "./App";
-import type { Size } from "./data";
+import type { Ranking, Size } from "./data";
+import { rankSongs } from "./ranking";
 import { useStored } from "./storage";
 import { type Stats, type StatsResponse, fromResponse, parseVote, voteKey, withUnsent } from "./voteStats";
 
@@ -39,20 +40,37 @@ export function useVotes(picks: Picks, sizes: PickSizes) {
     [picks, sizes],
   );
   // `base` is what the server had of ours when the stats were taken; anything since is added locally.
-  const [stats, setStats] = useState<{ votes: Stats; base: Picks } | null>(null);
+  const [stats, setStats] = useState<{ votes: Stats; base: Picks; ranking: Ranking } | null>();
+  const [session, setSession] = useState(0);
   const [sent, setSent] = useStored<Picks>("uratuj.sent", {});
   const [attempt, setAttempt] = useState(0);
   const current = useRef({ votes, sent, sending: false, failures: 0, nextAt: 0, gen: 0 });
   current.current.votes = votes;
   current.current.sent = sent;
 
+  const restart = () => {
+    setStats(undefined);
+    setSession((n) => n + 1);
+  };
+
   useEffect(() => {
-    // Without stats the game just hides the shares.
+    let ignore = false;
     fetch(`${API}/stats`, { signal: AbortSignal.timeout(TIMEOUT) })
       .then((r) => (r.ok ? r.json() : null))
-      .then((data: StatsResponse | null) => data?.years && setStats({ votes: fromResponse(data), base: current.current.sent }))
-      .catch(() => {});
-  }, []);
+      .then((data: StatsResponse | null) => {
+        if (ignore) return;
+        // Local votes change the percentages but never the song numbers in a running game.
+        setStats(
+          data?.years ? { votes: fromResponse(data), base: current.current.sent, ranking: rankSongs(data.years) } : null,
+        );
+      })
+      .catch(() => {
+        if (!ignore) setStats(null);
+      });
+    return () => {
+      ignore = true;
+    };
+  }, [session]);
 
   const send = useCallback(
     async (keepalive = false) => {
@@ -117,7 +135,7 @@ export function useVotes(picks: Picks, sizes: PickSizes) {
   }, [setSent]);
 
   const shown = useMemo(() => (stats ? withUnsent(stats.votes, votes, stats.base) : null), [stats, votes]);
-  return { stats: shown, adopt };
+  return { stats: shown, ranking: stats?.ranking, loading: stats === undefined, adopt, restart };
 }
 
 function backOff(c: { failures: number }, serverWait: number) {

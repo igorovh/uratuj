@@ -1,6 +1,7 @@
 import { Database } from "bun:sqlite";
 import { beforeEach, expect, test } from "bun:test";
 import { FULL_SIZE, type Size, songsFor } from "../src/data";
+import { rankSongs } from "../src/ranking";
 import { type Stats, type StatsResponse, formatShare, fromResponse, voteKey, winningSong, withUnsent, yearStats } from "../src/voteStats";
 import { flushVotes, openVotes, queueVotes, rebuildStats, statsResponse } from "./votes";
 
@@ -24,6 +25,41 @@ async function stats() {
 }
 
 const shares = async (ids: string[], size: Size) => yearStats(fromResponse(await stats()), YEAR, ids, size);
+
+test("short lists use this session's top songs and keep a previous pick exactly once", () => {
+  const ranking = { [YEAR]: [...full].reverse() };
+  const ids = (size: Size, keep?: string) => songsFor(YEAR, size, keep, ranking).map((song) => song.id);
+  for (const size of [5, 10, 15] as const) {
+    expect(ids(size).sort()).toEqual(full.slice(-size).sort());
+    expect(ids(size, full[0]).sort()).toEqual([full[0], ...full.slice(-size)].sort());
+    expect(ids(size, full.at(-1))).toEqual(ids(size));
+  }
+  expect(ids(20)).toEqual(full);
+});
+
+test("1995 uses full ballots, breaks ties by views and keeps the displayed order until a new session", () => {
+  const mys = "1995-myslovitz-krotka-piosenka-o-milosci";
+  const swing = "1995-elektryczne-gitary-hustawka";
+  const counts = {
+    "1995-removed": 100,
+    "1995-liroy-scyzoryk": 9,
+    "1995-varius-manx-pocaluj-noc": 8,
+    "1995-hey-list": 7,
+    "1995-bayer-full-wszyscy-polacy-to-jedna-rodzina": 6,
+    [mys]: 5,
+    [swing]: 4,
+  };
+  const years = { 1995: { total: 139, counts } };
+  const session = rankSongs(years);
+  const titles = (ranking: typeof session) => songsFor(1995, 5, undefined, ranking).map((song) => song.title);
+  const first = ["Pocałuj noc", "Scyzoryk", "List", "Wszyscy Polacy to jedna rodzina", "Krótka piosenka o miłości"];
+  expect(titles(session)).toEqual(first);
+
+  // Huśtawka has more YouTube views, so one more vote wins the tie for fifth place.
+  counts[swing]++;
+  expect(titles(rankSongs(years))).toEqual(["Pocałuj noc", "Scyzoryk", "Huśtawka", "List", "Wszyscy Polacy to jedna rodzina"]);
+  expect(titles(session)).toEqual(first);
+});
 
 test("rounded shares distinguish a single vote from no votes and unanimity", () => {
   expect([0, 1 / 1000, 2 / 3, 999 / 1000, 1].map(formatShare)).toEqual(["0%", "<1%", "67%", ">99%", "100%"]);

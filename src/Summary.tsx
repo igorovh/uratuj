@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Picks } from "./App";
 import { type Player, canPlay } from "./audio";
-import { YEARS, findSong, songsFor } from "./data";
+import { type Ranking, YEARS, findSong, songsFor } from "./data";
 import { PlayerBar } from "./PlayerBar";
 import { sharePath } from "./share";
 import { StreamingLinks } from "./Streaming";
@@ -11,6 +11,7 @@ import type { PickSizes } from "./votes";
 type Props = {
   picks: Picks;
   sizes?: PickSizes;
+  ranking?: Ranking;
   stats: Stats | null;
   player: Player;
   volume: number;
@@ -25,7 +26,7 @@ const DECADES = [1980, 1990, 2000, 2010, 2020];
 const decadeName = (d: number) => `Lata ${String(d).slice(2)}.`;
 
 export function Summary(props: Props) {
-  const { picks, sizes, stats, player, volume, onVolume, onExit } = props;
+  const { picks, sizes, ranking, stats, player, volume, onVolume, onExit } = props;
   const [copied, setCopied] = useState(false);
   const rows = useMemo(
     () =>
@@ -33,11 +34,11 @@ export function Summary(props: Props) {
         const song = picks[year] ? findSong(picks[year]) : undefined;
         if (!song) return { year, song, part: null };
         // Each share comes from the version the song was saved in.
-        const list = songsFor(year, sizes?.[year], song.id).map((s) => s.id);
+        const list = songsFor(year, sizes?.[year], song.id, ranking).map((s) => s.id);
         const { total, counts } = yearStats(stats, year, list, sizes?.[year]);
         return { year, song, part: total ? (counts[song.id] ?? 0) / total : null };
       }),
-    [picks, sizes, stats],
+    [picks, sizes, ranking, stats],
   );
   const saved = rows.filter((r) => r.song).length;
 

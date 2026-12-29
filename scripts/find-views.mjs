@@ -1,4 +1,4 @@
-// Writes data/youtube/views.json: views of the most watched recording of every song, the tie-breaker for `npm run rank`.
+// Writes data/youtube/views.json: views of the most watched recording of every song, used to break ranking ties.
 // Needs yt-dlp on PATH. Songs that already have views are skipped; pass --all to look everything up again.
 import { execFile } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";

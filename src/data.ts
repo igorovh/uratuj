@@ -1,4 +1,4 @@
-import ranking from "./data/ranking.json";
+import fallbackRanking from "./data/ranking.json";
 import rawSongs from "./data/songs.json";
 
 export type Song = {
@@ -27,12 +27,13 @@ for (const song of songs) {
 export const SIZES = [5, 10, 15, 20] as const;
 export type Size = (typeof SIZES)[number];
 export const FULL_SIZE: Size = 20;
+export type Ranking = Readonly<Record<number, readonly string[]>>;
 
 /** The year's `size` top songs, in the usual order so the list doesn't give the ranking away; `keep` always stays in. */
-export function songsFor(year: number, size: Size = FULL_SIZE, keep?: string): Song[] {
-  const top = new Set((ranking as Record<string, string[]>)[year]?.slice(0, size));
+export function songsFor(year: number, size: Size = FULL_SIZE, keep?: string, ranking: Ranking = fallbackRanking): Song[] {
   const all = (byYear.get(year) ?? []).slice(0, FULL_SIZE);
-  const chosen = size === FULL_SIZE ? all : all.filter((s) => top.has(s.id) || s.id === keep);
+  const top = size === FULL_SIZE ? null : new Set(ranking[year]?.slice(0, size));
+  const chosen = top ? all.filter((s) => top.has(s.id) || s.id === keep) : all;
   const seen = new Set<string>();
   const firsts: Song[] = [];
   const repeats: Song[] = [];

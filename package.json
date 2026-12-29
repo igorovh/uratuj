@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "songs": "node scripts/resolve-songs.mjs",
     "views": "node scripts/find-views.mjs",
-    "rank": "node scripts/rank-songs.mjs",
+    "rank": "bun scripts/rank-songs.ts",
     "review": "bun scripts/review.ts",
     "curate": "node scripts/curate.mjs"
   },

@@ -131,11 +131,13 @@ Link do kasety zapisuje pozycję piosenki na liście danego roku. Kolejność dl
 
 ### Krótsze wersje: top 5, 10 i 15
 
-Ranking piosenek każdego roku jest w `src/data/ranking.json`. Najpierw liczą się głosy graczy z wersji 20, bo tylko tam każda piosenka ma równe szanse, a przy remisie albo braku głosów wyświetlenia najpopularniejszego nagrania na YouTube (`data/youtube/views.json`). Gra używa zapisanego pliku, więc lista nie zmienia się w trakcie gry. Żeby ją odświeżyć, uruchom:
+Przy otwarciu strony i po wybraniu „Od nowa” gra układa listy dla wszystkich lat z wyników `/api/stats`. Liczą się tylko głosy z wersji z 20 piosenkami, bo tam każdy utwór ma równe szanse. Przy remisie lub braku głosów decydują wyświetlenia najpopularniejszego nagrania na YouTube (`data/youtube/views.json`).
+
+Listy pozostają takie same do końca sesji, także po powrocie do menu. Jeśli uratowana wcześniej piosenka wypadła z rankingu, gra pokazuje ją dodatkowo. Gdy nie uda się pobrać wyników, gra używa zapasowego rankingu z `src/data/ranking.json`.
 
 ```bash
 npm run views   # tylko po dodaniu piosenek; potrzebuje yt-dlp; -- --all pobiera wszystko od nowa
-npm run rank    # bierze aktualne głosy z uratuj.igor.ovh (inny adres: STATS_URL)
+npm run rank    # opcjonalnie: odświeża zapasowy ranking z uratuj.igor.ovh (inny adres: STATS_URL)
 ```
 
 Przy każdym głosie serwer zapisuje wersję, w której padł. Głos liczy się w procentach tej wersji i krótszych, nigdy dłuższych: kto wybierał z 20 piosenek, widział też całe top 5, ale nie odwrotnie.
@@ -166,7 +168,7 @@ Obraz ma healthcheck na `/api/health`. Produkcja działa na [Coolify](https://co
 ```
 data/raw/            listy piosenek na każdą dekadę
 scripts/             resolve-songs.mjs buduje src/data/songs.json,
-                     find-views.mjs i rank-songs.mjs układają ranking do krótszych wersji,
+                     find-views.mjs zbiera wyświetlenia, rank-songs.ts zapisuje ranking zapasowy,
                      freeze-share-order.mjs zamraża kolejność dla linków,
                      curate.mjs uruchamia grę w trybie roboczym (skrócona lista)
 server/index.ts      serwer Bun: API głosów, pliki statyczne, nagłówki bezpieczeństwa
@@ -183,11 +185,12 @@ src/                 frontend w React
   share.ts           kodowanie wyborów w linku do kasety
   votes.ts           wysyłanie głosów i pobieranie statystyk
   voteStats.ts       procenty dla wersji 5, 10, 15 i 20
+  ranking.ts         wybór piosenek do krótszych wersji na podstawie głosów z wersji 20
   chat.ts, useChat*.ts, ChatBar.tsx, ChatConnect.tsx
                      tryb „Graj z czatem” (Twitch i Kick)
   data/songs.json    gotowa lista piosenek
   data/share-v*.json zamrożona kolejność piosenek dla każdej wersji linków
-  data/ranking.json  kolejność piosenek według głosów i wyświetleń
+  data/ranking.json  ranking zapasowy na wypadek braku statystyk
   data/short-list.json wybór piosenek z trybu roboczego
 public/              ikony, obrazek Open Graph, robots.txt, sitemap.xml
 Dockerfile

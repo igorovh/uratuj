@@ -207,9 +207,12 @@ function About() {
 
       <h2>Krótsze wersje</h2>
       <p>
-        Wersje z 5, 10 i 15 piosenkami mają te, które gracze najczęściej ratowali w wersji z 20. Gdy piosenki mają tyle samo głosów albo
-        nie mają ich wcale, wchodzi ta z większą liczbą wyświetleń na YouTube. Kolejność na liście nie zdradza wyniku. Listę
-        odświeżamy ręcznie co jakiś czas. Kaseta jest jedna dla wszystkich wersji.
+        Wersje z 5, 10 i 15 piosenkami zawierają utwory najczęściej ratowane w wersji z 20. Przy remisie decyduje
+        liczba wyświetleń na YouTube. Kolejność na liście nie zdradza wyniku. Kaseta jest jedna dla wszystkich wersji.
+      </p>
+      <p>
+        Gra układa listy, gdy otwierasz stronę lub wybierasz „Od nowa”. W trakcie gry listy się nie zmieniają.
+        Jeśli nie uda się pobrać wyników, gra skorzysta z zapasowego rankingu.
       </p>
 
       <h2>Skąd pomysł</h2>

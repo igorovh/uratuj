@@ -1,7 +1,7 @@
 import { type CSSProperties, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Picks, Settings } from "./App";
 import { type Player, canPlay } from "./audio";
-import { type Song, YEARS, findSong, songsFor } from "./data";
+import { type Ranking, type Song, YEARS, findSong, songsFor } from "./data";
 import { VideoSlot } from "./VideoSlot";
 import { siApplemusic, siYoutube } from "simple-icons";
 import { SongRow } from "./SongCard";
@@ -61,6 +61,7 @@ type Props = {
   year: number;
   previousYear?: number;
   picks: Picks;
+  ranking?: Ranking;
   stats?: Stats | null;
   settings: Settings;
   theme: "light" | "dark";
@@ -91,7 +92,7 @@ export function Game(props: Props) {
   // A song saved in a longer version stays listed for the whole visit, even after switching to another one.
   const [savedBefore] = useState(pickedId);
   const size = curate ? undefined : settings.size;
-  const songs = useMemo(() => songsFor(year, size, savedBefore), [year, size, savedBefore]);
+  const songs = useMemo(() => songsFor(year, size, savedBefore, props.ranking), [year, size, savedBefore, props.ranking]);
   const songIds = useMemo(() => songs.map((song) => song.id), [songs]);
   const stats = useMemo(
     () => yearStats(props.stats ?? null, year, songIds, size),

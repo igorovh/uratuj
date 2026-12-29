@@ -70,7 +70,7 @@ export function App() {
   });
   const player = usePlayer(settings.volume, settings.source ?? "youtube");
   const theme = useTheme(settings.theme);
-  const { stats, adopt } = useVotes(picks, sizes);
+  const { stats, ranking, loading, adopt, restart } = useVotes(picks, sizes);
   const topic = useHashTopic();
   const chat = useChat();
   // A shared tape lives only in the URL and never touches the visitor's own picks.
@@ -140,12 +140,29 @@ export function App() {
   }
 
   if (screen.name === "game") {
+    // Chat votes and reveals refer to row numbers. Mount a short round only once its list is fixed.
+    const short = (settings.size ?? FULL_SIZE) < FULL_SIZE;
+    if (short && loading) {
+      return (
+        <div className="page">
+          <header className="topbar">
+            <button type="button" className="btn btn-text" onClick={() => goTo({ name: "menu" })}>
+              Menu
+            </button>
+          </header>
+          <p className="status" role="status">
+            Wczytuję ranking piosenek…
+          </p>
+        </div>
+      );
+    }
     return (
       <Game
         key={screen.year}
         year={screen.year}
         previousYear={screen.previousYear}
         picks={picks}
+        ranking={short ? ranking : undefined}
         stats={stats}
         settings={settings}
         theme={theme}
@@ -192,11 +209,13 @@ export function App() {
       <Summary
         picks={picks}
         sizes={sizes}
+        ranking={ranking}
         stats={stats}
         player={player}
         volume={settings.volume}
         onVolume={(volume) => setSettings({ ...settings, volume })}
         onRestart={() => {
+          restart();
           setPicks({});
           setSizes({});
           setDuel(null);
